@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useAuth } from "@/components/AuthProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useHydrated } from "@/lib/useHydrated";
-import { canSell, usePharmacyOf } from "@/lib/pharmacy/pharmacyStore";
+import { canEditProfile, canSell, usePharmacyOf } from "@/lib/pharmacy/pharmacyStore";
 import PharmacyRegisterForm from "./PharmacyRegisterForm";
 
 const STATUS_ICON = { pending: "🕒", verified: "✅", rejected: "⚠️", suspended: "⛔" };
 
-// Each tool gets its own page in a later commit; set `href` when that page exists
+// Each tool gets its own page in a later commit; set `href` when that page exists.
+// `early` tools can be used while the pharmacy waits for verification.
 const TOOLS = [
-  { icon: "🏪", label: "ph_tool_profile", href: null },
+  { icon: "🏪", label: "ph_tool_profile", href: "/pharmacy/profile", early: true },
   { icon: "💊", label: "ph_tool_stock", href: null },
   { icon: "📦", label: "ph_tool_orders", href: null },
   { icon: "⭐", label: "ph_tool_reviews", href: null },
@@ -45,13 +46,15 @@ function StatusBanner({ pharmacy }) {
   );
 }
 
-function Tools({ unlocked }) {
+function Tools({ pharmacy }) {
   const { t } = useLanguage();
+  const verified = canSell(pharmacy);
   return (
     <div className="panel">
       <h3>{t("ph_tools")}</h3>
       <ul className="ph-tools">
         {TOOLS.map((tool) => {
+          const unlocked = verified || (tool.early && canEditProfile(pharmacy));
           const open = unlocked && tool.href;
           const body = (
             <>
@@ -90,6 +93,11 @@ export default function PharmacyDashboard() {
     body = (
       <>
         <StatusBanner pharmacy={pharmacy} />
+        {canEditProfile(pharmacy) && (!pharmacy.hours || !pharmacy.location) && (
+          <div className="form-info ph-gap">
+            {t("ph_profile_missing")} <Link href="/pharmacy/profile">{t("ph_tool_profile")} →</Link>
+          </div>
+        )}
         {pharmacy.status === "rejected" ? (
           <PharmacyRegisterForm user={user} existing={pharmacy} />
         ) : (
@@ -105,7 +113,7 @@ export default function PharmacyDashboard() {
                 ))}
               </dl>
             </div>
-            <Tools unlocked={canSell(pharmacy)} />
+            <Tools pharmacy={pharmacy} />
           </div>
         )}
       </>
@@ -116,6 +124,7 @@ export default function PharmacyDashboard() {
     <div className="wrap ph-page">
       <div className="sec-head">
         <div><h2>🏪 {pharmacy?.name ?? t("my_pharmacy")}</h2></div>
+        {canSell(pharmacy) && <Link className="btn btn-soft" href={`/pharmacies/${pharmacy.id}`}>{t("ph_view_public")}</Link>}
       </div>
       {body}
     </div>

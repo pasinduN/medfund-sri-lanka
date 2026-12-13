@@ -13,6 +13,9 @@ export const REJECT_REASONS = ["ph_r_licence", "ph_r_details", "ph_r_other"];
 // Only verified pharmacies can list medicines and take orders
 export const canSell = (pharmacy) => pharmacy?.status === "verified";
 
+// A pharmacy can fill in its shop profile while it waits for verification
+export const canEditProfile = (pharmacy) => ["pending", "verified"].includes(pharmacy?.status);
+
 function readRaw() {
   try {
     return localStorage.getItem(STORAGE_KEY) ?? "";

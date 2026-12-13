@@ -1,4 +1,6 @@
-// Demo pharmacies until the backend is ready. Names and licence numbers are made up.
+import { ALL_DAY, DEFAULT_HOURS } from "./hours";
+
+// Demo pharmacies until the backend is ready. Names, licence numbers and pins are made up.
 // ph1 belongs to the demo pharmacy login (u4); the others have no login.
 export const DEMO_PHARMACIES = [
   {
@@ -15,6 +17,9 @@ export const DEMO_PHARMACIES = [
     reason: "",
     submittedOn: "2026-11-02",
     reviewedOn: "2026-11-04",
+    location: { lat: 6.0329, lng: 80.2168 },
+    hours: { ...DEFAULT_HOURS, sun: { open: "09:00", close: "13:00" } },
+    delivery: { districts: ["Galle", "Matara"], fee: 350 },
   },
   {
     id: "ph2",
@@ -30,6 +35,9 @@ export const DEMO_PHARMACIES = [
     reason: "",
     submittedOn: "2026-11-05",
     reviewedOn: "2026-11-06",
+    location: { lat: 7.2906, lng: 80.6337 },
+    hours: { mon: ALL_DAY, tue: ALL_DAY, wed: ALL_DAY, thu: ALL_DAY, fri: ALL_DAY, sat: ALL_DAY, sun: ALL_DAY },
+    delivery: null,
   },
   {
     id: "ph3",
@@ -45,5 +53,8 @@ export const DEMO_PHARMACIES = [
     reason: "",
     submittedOn: "2026-12-10",
     reviewedOn: null,
+    location: null,
+    hours: null,
+    delivery: null,
   },
 ];

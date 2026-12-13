@@ -61,7 +61,7 @@ function PharmacyRow({ pharmacy }) {
   return (
     <div className="ph-admin-row">
       <div className="who">
-        <b>{pharmacy.name}</b> · {pharmacy.district}
+        <b>{pharmacy.status === "verified" ? <Link href={`/pharmacies/${pharmacy.id}`}>{pharmacy.name}</Link> : pharmacy.name}</b> · {pharmacy.district}
         <small>Licence {pharmacy.licenceNo} · {pharmacy.pharmacistName} ({pharmacy.pharmacistRegNo})</small>
         <small>{pharmacy.address} · {pharmacy.phone} · sent {pharmacy.submittedOn}</small>
         {pharmacy.status === "rejected" && <small>Reason: {t(pharmacy.reason)}</small>}
