@@ -649,6 +649,14 @@ export const dictionary = {
   pp_pickup_only: { en: "Pickup only, no delivery", si: "ෆාමසියෙන් ඇවිත් ගන්න විතරයි, delivery නෑ", ta: "கடையில் பெற்றுக்கொள்ள மட்டும், டெலிவரி இல்லை" },
   pp_licence: { en: "NMRA licence {no}", si: "NMRA බලපත්‍රය {no}", ta: "NMRA உரிமம் {no}" },
   pp_hours_unknown: { en: "Opening hours not added yet.", si: "විවෘත වෙලාවල් තාම දාලා නෑ.", ta: "திறந்திருக்கும் நேரம் இன்னும் சேர்க்கப்படவில்லை." },
+    // ---------- Pharmacy list ----------
+  nav_pharmacies: { en: "Pharmacies", si: "ෆාමසි", ta: "மருந்தகங்கள்" },
+  ph_list_sub: { en: "Verified pharmacies on MedFund. Open ones are shown first.", si: "MedFund එකේ තහවුරු කළ ෆාමසි. දැන් විවෘත ඒවා මුලින්ම පේනවා.", ta: "MedFund இல் சரிபார்க்கப்பட்ட மருந்தகங்கள். திறந்திருப்பவை முதலில் காட்டப்படும்." },
+  ph_all_lanka: { en: "All of Sri Lanka", si: "සම්පූර්ණ ලංකාව", ta: "இலங்கை முழுவதும்" },
+  ph_search_name: { en: "Search by pharmacy name", si: "ෆාමසියේ නමින් හොයන්න", ta: "மருந்தகப் பெயரால் தேடு" },
+  ph_list_empty: { en: "No verified pharmacies match this search yet.", si: "මේ සෙවුමට ගැළපෙන තහවුරු කළ ෆාමසි තාම නෑ.", ta: "இந்தத் தேடலுக்குப் பொருந்தும் சரிபார்க்கப்பட்ட மருந்தகங்கள் இன்னும் இல்லை." },
+  ph_card_delivers: { en: "Delivers", si: "Delivery තියෙනවා", ta: "டெலிவரி உண்டு" },
+  ph_card_pickup: { en: "Pickup only", si: "ෆාමසියෙන් ගන්න විතරයි", ta: "கடையில் மட்டும்" },
 };
 
 export function translate(key, lang) {

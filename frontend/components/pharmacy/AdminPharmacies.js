@@ -71,7 +71,8 @@ function PharmacyRow({ pharmacy }) {
   );
 }
 
-export default function AdminPharmacies() {
+// `embedded` shows just the lists, for the Pharmacies tab inside the admin dashboard
+export default function AdminPharmacies({ embedded = false }) {
   const { user } = useAuth();
   const hydrated = useHydrated();
   const pharmacies = usePharmacies();
@@ -100,6 +101,8 @@ export default function AdminPharmacies() {
       </>
     );
   }
+
+  if (embedded) return body;
 
   return (
     <div className="wrap ph-page">

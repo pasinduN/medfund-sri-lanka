@@ -6,12 +6,14 @@ import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 import AdminReviewQueue from "./AdminReviewQueue";
 import AdminActionDialog from "./AdminActionDialog";
+import AdminPharmacies from "./pharmacy/AdminPharmacies";
 import ProgressBar from "./ProgressBar";
 import { allAccounts } from "@/lib/demoAuth";
 import { closeCampaign, raisedSoFar, readCampaignRecord, saveRecord as saveCampaign } from "@/lib/campaignStore";
 import { readDonorRecord, saveDonor } from "@/lib/donorStore";
 import { clearHold, setHold, useHolds } from "@/lib/moderationStore";
 import { notify } from "@/lib/notificationStore";
+import { usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { formatDate, todayISO } from "@/lib/dates";
 import { formatRs } from "@/lib/format";
 
@@ -26,6 +28,7 @@ export default function AdminDashboard({ applications, patients }) {
   const { lang, t } = useLanguage();
   const { user } = useAuth();
   const holds = useHolds();
+  const pharmacies = usePharmacies();
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [tab, setTab] = useState("patients");
   const [dialog, setDialog] = useState(null);
@@ -63,6 +66,7 @@ export default function AdminDashboard({ applications, patients }) {
     .map((account) => ({ account, record: readDonorRecord(account.id) }))
     .filter(({ record }) => record?.status === "removed");
   const newDonors = donorAccounts.filter(({ record }) => record.verified === false);
+  const newPharmacies = pharmacies.filter((p) => p.status === "pending");
 
   // ---------- campaign actions ----------
   // TODO: PATCH /api/admin/campaigns/{id} — the backend also records which admin did it, for the audit log
@@ -123,6 +127,7 @@ export default function AdminDashboard({ applications, patients }) {
     ["Close requests", closeRequests.length],
     ["Campaigns on hold", Object.values(holds).filter((h) => h.status === "paused").length],
     ["Donors to verify", newDonors.length],
+    ["Pharmacies to verify", newPharmacies.length],
   ];
 
   return (
@@ -140,9 +145,12 @@ export default function AdminDashboard({ applications, patients }) {
         <button role="tab" aria-selected={tab === "donors"} className={tab === "donors" ? "on" : ""} onClick={() => setTab("donors")}>
           🩸 Donors {newDonors.length > 0 && <span className="dr-count">{newDonors.length}</span>}
         </button>
+        <button role="tab" aria-selected={tab === "pharmacies"} className={tab === "pharmacies" ? "on" : ""} onClick={() => setTab("pharmacies")}>
+          🏪 Pharmacies {newPharmacies.length > 0 && <span className="dr-count">{newPharmacies.length}</span>}
+        </button>
       </div>
 
-      {tab === "patients" ? (
+      {tab === "patients" && (
         <>
           <div className="sec-head"><h2>Close requests</h2></div>
           {closeRequests.length === 0 && <p className="muted-sm admin-empty">No close requests right now.</p>}
@@ -192,7 +200,9 @@ export default function AdminDashboard({ applications, patients }) {
 
           <AdminReviewQueue applications={applications} />
         </>
-      ) : (
+      )}
+
+      {tab === "donors" && (
         <>
           <div className="sec-head"><h2>New donor registrations</h2></div>
           {newDonors.length === 0 && <p className="muted-sm admin-empty">Every donor is verified.</p>}
@@ -251,6 +261,8 @@ export default function AdminDashboard({ applications, patients }) {
           <p className="muted-sm admin-empty">The sample donors in the public directory join this list once the backend is connected.</p>
         </>
       )}
+
+      {tab === "pharmacies" && <AdminPharmacies embedded />}
 
       {dialog?.type === "pause" && (
         <AdminActionDialog

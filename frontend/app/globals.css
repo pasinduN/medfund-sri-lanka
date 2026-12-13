@@ -738,3 +738,44 @@ main{animation:fade .35s ease}
 @media (max-width:600px){
   .ph-actions .btn{flex:1 1 100%;justify-content:center}
 }
+/* ---------- Pharmacy list ---------- */
+.ph-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.ph-filters select,.ph-filters input{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit}
+.ph-filters input{flex:1;min-width:200px}
+.admin-tabs + .form-info{margin-top:18px}
+@media (max-width:600px){.ph-filters select{flex:1 1 100%}}
+/* ---------- Compact pharmacy rows, admin tabs & stats ---------- */
+.ph-rows{list-style:none;margin:0;padding:4px 0}
+.ph-row{display:flex;align-items:center;gap:10px 16px;padding:12px 20px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.ph-rows li:first-child .ph-row{border-top:0}
+.ph-row:hover{background:color-mix(in srgb,var(--green) 6%,transparent)}
+.ph-row-name{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0}
+.ph-row-name b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-tick{flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:.7rem;font-weight:800}
+.ph-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.86rem;color:var(--muted)}
+.ph-row-meta .ph-open{padding:2px 10px;font-size:.8rem}
+.ph-row-go{font-size:1.4rem;line-height:1;color:var(--muted)}
+
+/* three admin tabs side by side */
+.admin-tabs{display:flex;gap:4px;width:100%;max-width:640px}
+.admin-tabs button{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+
+/* five stat boxes in one row on big screens */
+.admin-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+
+@media (max-width:760px){
+  .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* the odd box out takes the full last row */
+  .admin-stats > :last-child:nth-child(odd){grid-column:1 / -1}
+}
+@media (max-width:600px){
+  .ph-row{flex-wrap:wrap;padding:12px 16px;gap:6px 10px}
+  .ph-row-name{flex:1 1 calc(100% - 30px)}
+  .ph-row-meta{order:3;flex:1 1 100%}
+  .admin-tabs button{padding:10px 4px;font-size:.84rem;gap:4px}
+  .admin-tabs .dr-count{padding:0 6px;font-size:.7rem}
+}
+@media (max-width:400px){
+  .admin-tabs{gap:2px}
+  .admin-tabs button{padding:9px 3px;font-size:.78rem;gap:3px}
+}

@@ -13,6 +13,7 @@ import NotificationBell from "./NotificationBell";
 const links = [
   { href: "/patients", key: "nav_patients" },
   { href: "/donors", key: "nav_donors" },
+  { href: "/pharmacies", key: "nav_pharmacies" },
 ];
 
 export default function Header() {

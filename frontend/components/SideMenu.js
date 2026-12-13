@@ -15,6 +15,7 @@ import { useNotifications } from "@/lib/notificationStore";
 const BROWSE = [
   { href: "/patients", key: "nav_patients", icon: "🏥", mobileOnly: true },
   { href: "/donors", key: "nav_donors", icon: "🩸", mobileOnly: true },
+  { href: "/pharmacies", key: "nav_pharmacies", icon: "🏪", mobileOnly: true },
   { href: "/#how", key: "nav_how", icon: "ℹ️" },
 ];
 
@@ -101,7 +102,11 @@ export default function SideMenu({ open, onClose }) {
 
         {user && (
           <>
-            <MenuLink item={{ href: "/profile", key: "my_profile", icon: "👤" }} pathname={pathname} onNavigate={onClose} />
+            <MenuLink
+              item={user.role === "pharmacy" ? { href: "/pharmacy", key: "my_pharmacy", icon: "🏪" } : { href: "/profile", key: "my_profile", icon: "👤" }}
+              pathname={pathname}
+              onNavigate={onClose}
+            />
             <MenuLink item={{ href: "/notifications", key: "notifications", icon: "🔔", count: unread }} pathname={pathname} onNavigate={onClose} />
           </>
         )}

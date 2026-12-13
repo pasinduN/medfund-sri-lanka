@@ -6,16 +6,16 @@ import { canSell, usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { DAY_ORDER, is24h, openState, todayKey } from "@/lib/pharmacy/hours";
 import { mapsDirectionsUrl, mapsViewUrl } from "@/lib/pharmacy/maps";
 
-function OpenBadge({ hours }) {
+// `short` leaves out the closing time, for tight spaces like list rows
+export function OpenBadge({ hours, short = false }) {
   const { t } = useLanguage();
   const state = openState(hours);
   if (!state) return null;
   if (!state.open) return <span className="ph-open closed">🔴 {t("pp_closed_now")}</span>;
-  return (
-    <span className="ph-open">
-      🟢 {state.allDay ? t("pp_open_24h") : `${t("pp_open_now")} · ${t("pp_closes").replace("{time}", state.closes)}`}
-    </span>
-  );
+  let text = t("pp_open_now");
+  if (state.allDay) text = t("pp_open_24h");
+  else if (!short) text += ` · ${t("pp_closes").replace("{time}", state.closes)}`;
+  return <span className="ph-open">🟢 {text}</span>;
 }
 
 function HoursTable({ hours }) {
