@@ -8,6 +8,9 @@ import { useAuth } from "./AuthProvider";
 import { initials } from "@/lib/format";
 import { DEMO_ACCOUNTS, DEMO_OTP, DEMO_PASSWORD, loginWithEmail, sendOtp, verifyOtp } from "@/lib/demoAuth";
 
+// where each role lands after logging in; everyone else goes home
+const HOME_BY_ROLE = { admin: "/admin", pharmacy: "/pharmacy" };
+
 export default function LoginForm() {
   const { t } = useLanguage();
   const { user, logIn, logOut } = useAuth();
@@ -36,7 +39,7 @@ export default function LoginForm() {
 
   const finish = (account) => {
     logIn(account);
-    router.push(account.role === "admin" ? "/admin" : "/");
+    router.push(HOME_BY_ROLE[account.role] ?? "/");
   };
 
   const switchMethod = (next) => {

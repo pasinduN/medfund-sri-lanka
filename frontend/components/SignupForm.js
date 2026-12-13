@@ -10,7 +10,15 @@ import { notify } from "@/lib/notificationStore";
 const ROLES = [
   { value: "donor", icon: "🤝", label: "role_donor", hint: "role_donor_hint" },
   { value: "patient", icon: "🏥", label: "role_patient_pick", hint: "role_patient_hint" },
+  { value: "pharmacy", icon: "🏪", label: "role_pharmacy_pick", hint: "role_pharmacy_hint" },
 ];
+
+// where each role goes right after signing up
+const NEXT_STEP = {
+  donor: { href: "/register-donor", label: "nav_regdonor" },
+  patient: { href: "/register-patient", label: "start_campaign" },
+  pharmacy: { href: "/pharmacy", label: "ph_register_btn" },
+};
 
 export default function SignupForm() {
   const { t } = useLanguage();
@@ -52,15 +60,15 @@ export default function SignupForm() {
   };
 
   if (account) {
-    const isDonor = account.role === "donor";
+    const next = NEXT_STEP[account.role];
     return (
       <div className="success">
         <div className="ring">✓</div>
         <h3>{t("signup_done").replace("{name}", account.name.split(" ")[0])}</h3>
         <p>{t("signup_done_note").replace("{otp}", DEMO_OTP)}</p>
         <div className="success-actions">
-          <Link className="btn btn-green" href={isDonor ? "/register-donor" : "/register-patient"}>
-            {t(isDonor ? "nav_regdonor" : "start_campaign")}
+          <Link className="btn btn-green" href={next.href}>
+            {t(next.label)}
           </Link>
           <Link className="btn btn-soft" href="/">{t("go_home")}</Link>
         </div>

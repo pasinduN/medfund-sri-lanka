@@ -673,3 +673,42 @@ main{animation:fade .35s ease}
 
 /* ---------- removed donors ---------- */
 .closed-pill{background:var(--urgent-soft) !important;color:var(--urgent) !important}
+/* ---------- Pharmacy ---------- */
+.role-tag.pharmacy{background:var(--green-soft);color:var(--green)}
+.ph-page{padding:32px 0 64px}
+.ph-page .sec-head{margin-bottom:18px}
+.ph-page .panel + .panel,.ph-page .form-info + .panel{margin-top:18px}
+.ph-status{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin-bottom:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.ph-status .ic{font-size:1.5rem;line-height:1.2}
+.ph-status b{display:block;margin-bottom:2px}
+.ph-status p{margin:0;color:var(--muted);font-size:.93rem}
+.ph-status.pending{border-color:#e0a82e;background:color-mix(in srgb,#e0a82e 12%,var(--card))}
+.ph-status.verified{border-color:var(--green);background:var(--green-soft)}
+.ph-status.rejected,.ph-status.suspended{border-color:var(--urgent);background:var(--urgent-soft)}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.ph-grid .panel + .panel{margin-top:0}
+.ph-facts{margin:12px 0 0;display:grid;gap:10px}
+.ph-fact{display:grid;grid-template-columns:150px 1fr;gap:12px;font-size:.94rem}
+.ph-fact dt{color:var(--muted)}
+.ph-fact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ph-tools{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.ph-tools li,.ph-tools li a{display:flex;align-items:center;gap:12px}
+.ph-tools li{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.ph-tools li a{flex:1;color:inherit;text-decoration:none}
+.ph-tools li.locked{opacity:.6}
+.ph-tools small{margin-left:auto;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.ph-admin-group h3{margin-bottom:4px}
+.ph-admin-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.ph-admin-row:first-of-type{border-top:0}
+.ph-admin-row .who{flex:1;min-width:220px}
+.ph-admin-row .who small{display:block;color:var(--muted);font-size:.85rem}
+.ph-admin-row .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ph-admin-row select{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+@media (max-width:760px){
+  .ph-grid{grid-template-columns:1fr}
+  .ph-fact{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:600px){
+  .ph-admin-row .acts{width:100%}
+  .ph-admin-row .acts .btn,.ph-admin-row .acts select{flex:1;justify-content:center}
+}
