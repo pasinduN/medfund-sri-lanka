@@ -4,10 +4,12 @@
 // TODO: the backend builds this list from the NMRA registered products list; barcodes come from the packs
 
 // otc = no prescription · rx = prescription needed · controlled = never sold online
+// `image` is optional: a picture in public/medicines/, e.g. image: "/medicines/panadol.jpg".
+// Without one, an icon for the form (tablet, syrup…) is shown instead.
 export const CATEGORIES = ["otc", "rx", "controlled"];
 
 export const MEDICINES = [
-  { id: "m01", brand: "Panadol", generic: "Paracetamol", strength: "500 mg", form: "tablet", pack: "Card of 12 tablets", category: "otc", barcode: "DEMO-0001" },
+  { id: "m01", brand: "Panadol", generic: "Paracetamol", strength: "500 mg", form: "tablet", pack: "Card of 12 tablets", category: "otc", barcode: "DEMO-0001", image: "/medicines/panadol.jpg" },
   { id: "m02", brand: "Piriton", generic: "Chlorphenamine", strength: "4 mg", form: "tablet", pack: "Card of 10 tablets", category: "otc", barcode: "DEMO-0002" },
   { id: "m03", brand: "Jeevanee", generic: "Oral rehydration salts", strength: "", form: "sachet", pack: "1 sachet", category: "otc", barcode: "DEMO-0003" },
   { id: "m04", brand: "Amoxil", generic: "Amoxicillin", strength: "500 mg", form: "capsule", pack: "Card of 10 capsules", category: "rx", barcode: "DEMO-0004" },

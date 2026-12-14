@@ -6,9 +6,9 @@ export const metadata = {
 
 const text = (value) => (typeof value === "string" ? value : "");
 
-// ?q=panadol, ?m=m01 and ?district=Galle open the page already filled in,
+// ?q=panadol and ?district=Galle open the page already filled in,
 // so other pages and apps can link straight to a search
 export default async function MedicinesPage({ searchParams }) {
-  const { q, m, district } = await searchParams;
-  return <MedicineSearch initialQuery={text(q)} initialMedicine={text(m)} initialDistrict={text(district)} />;
+  const { q, district } = await searchParams;
+  return <MedicineSearch initialQuery={text(q)} initialDistrict={text(district)} />;
 }
