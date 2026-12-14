@@ -782,6 +782,23 @@ export const dictionary = {
     // ---------- Medicine browsing ----------
   ms_browse_title: { en: "Available now", si: "දැන් ලබාගත හැකි බෙහෙත්", ta: "இப்போது கிடைப்பவை" },
   ms_none_yet: { en: "No pharmacy has added medicines yet.", si: "තාම කිසිම ෆාමසියක් බෙහෙත් දාලා නෑ.", ta: "எந்த மருந்தகமும் இன்னும் மருந்துகளைச் சேர்க்கவில்லை." },
+    // ---------- Medicine photos & requests ----------
+  photo_add: { en: "Add photo", si: "Photo දාන්න", ta: "புகைப்படம் சேர்" },
+  photo_change: { en: "Change photo", si: "Photo වෙනස් කරන්න", ta: "புகைப்படத்தை மாற்று" },
+  photo_remove: { en: "Remove photo", si: "Photo අයින් කරන්න", ta: "புகைப்படத்தை நீக்கு" },
+  photo_err_type: { en: "Please choose a JPG, PNG or WebP photo.", si: "කරුණාකර JPG, PNG හෝ WebP photo එකක් තෝරන්න.", ta: "JPG, PNG அல்லது WebP புகைப்படத்தைத் தேர்ந்தெடுக்கவும்." },
+  photo_err_size: { en: "This photo is too big (over 8 MB).", si: "මේ photo එක ලොකු වැඩියි (8 MB ට වැඩියි).", ta: "இந்தப் புகைப்படம் மிகப் பெரியது (8 MB க்கு மேல்)." },
+  photo_err_read: { en: "We couldn't open this photo. Try another one.", si: "මේ photo එක open කරන්න බැරි වුණා. වෙන එකක් තෝරන්න.", ta: "இந்தப் புகைப்படத்தைத் திறக்க முடியவில்லை. வேறொன்றை முயற்சிக்கவும்." },
+  photo_err_full: { en: "Storage is full in this demo. Remove some photos and try again.", si: "මේ demo එකේ storage පිරිලා. Photos කිහිපයක් අයින් කරලා ආයෙත් බලන්න.", ta: "இந்த டெமோவில் சேமிப்பிடம் நிரம்பியுள்ளது. சில புகைப்படங்களை நீக்கி மீண்டும் முயற்சிக்கவும்." },
+  req_not_here: { en: "Not here?", si: "මෙතන නැද්ද?", ta: "இங்கே இல்லையா?" },
+  req_open: { en: "Ask MedFund to add it", si: "MedFund එකට එකතු කරන්න කියන්න", ta: "சேர்க்குமாறு MedFund இடம் கேள்" },
+  req_p: { en: "Tell us about the medicine. MedFund checks it and adds it to the list, then you can add it to your stock.", si: "බෙහෙත ගැන කියන්න. MedFund එක පරීක්ෂා කරලා ලැයිස්තුවට එකතු කළාම ඔබේ stock එකට දාන්න පුළුවන්.", ta: "மருந்தைப் பற்றிச் சொல்லுங்கள். MedFund சரிபார்த்து பட்டியலில் சேர்த்த பின் உங்கள் இருப்பில் சேர்க்கலாம்." },
+  req_brand: { en: "Name on the box", si: "පෙට්ටියේ තියෙන නම", ta: "பெட்டியில் உள்ள பெயர்" },
+  req_strength: { en: "Strength", si: "ප්‍රමාණය (strength)", ta: "வலிமை" },
+  req_form: { en: "Type", si: "වර්ගය", ta: "வகை" },
+  req_pack: { en: "Pack size", si: "පැකට් එකේ ප්‍රමාණය", ta: "பொதி அளவு" },
+  req_send: { en: "Send to MedFund", si: "MedFund එකට යවන්න", ta: "MedFund க்கு அனுப்பு" },
+  req_sent: { en: "Sent. We'll let you know when it's added.", si: "යැව්වා. එකතු කළාම අපි ඔබට කියන්නම්.", ta: "அனுப்பப்பட்டது. சேர்த்தவுடன் தெரிவிப்போம்." },
 };
 
 export function translate(key, lang) {

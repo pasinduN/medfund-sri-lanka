@@ -6,9 +6,12 @@ import { useAuth } from "@/components/AuthProvider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useHydrated } from "@/lib/useHydrated";
 import { canSell, usePharmacyOf } from "@/lib/pharmacy/pharmacyStore";
-import { getMedicine, medicineName, searchCatalog } from "@/lib/pharmacy/medicineCatalog";
+import { FORMS, getMedicine, medicineName, searchCatalog } from "@/lib/pharmacy/medicineCatalog";
+import { addCatalogRequests } from "@/lib/pharmacy/catalogRequests";
+import { notifyAdmins } from "@/lib/notificationStore";
 import { STOCK_RULES, confirmStock, daysSince, freshness, updateStock, usePharmacyStock } from "@/lib/pharmacy/stockStore";
 import StockFileUpload from "./StockFileUpload";
+import PhotoPicker from "./PhotoPicker";
 
 // reuses the colours of the pharmacy status banner
 const BANNER_LOOK = { fresh: "verified", stale: "pending", hidden: "suspended" };
@@ -43,12 +46,65 @@ function FreshnessBanner({ pharmacyId, stock }) {
   );
 }
 
-function AddMedicine({ pharmacyId, listed }) {
+// For a medicine that isn't in the MedFund list yet: the pharmacy describes it and the admin adds it
+function RequestMedicine({ pharmacy, initialName, onClose }) {
+  const { t } = useLanguage();
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = new FormData(e.target);
+    const row = Object.fromEntries(["brand", "strength", "form", "pack"].map((k) => [k, String(form.get(k) ?? "").trim()]));
+    if (!row.brand) return;
+    if (addCatalogRequests(pharmacy, [row]) > 0) notifyAdmins("catalog_request", { name: pharmacy.name, count: 1 });
+    setSent(true);
+  };
+
+  if (sent) {
+    return (
+      <div className="form-info">
+        ✓ {t("req_sent")} <button type="button" className="linkbtn" onClick={onClose}>{t("st_cancel")}</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="st-request formgrid" onSubmit={handleSubmit}>
+      <p className="hint full">{t("req_p")}</p>
+      <div className="field">
+        <label htmlFor="rq-brand">{t("req_brand")}</label>
+        <input id="rq-brand" name="brand" required defaultValue={initialName} />
+      </div>
+      <div className="field">
+        <label htmlFor="rq-strength">{t("req_strength")}</label>
+        <input id="rq-strength" name="strength" placeholder="500 mg" />
+      </div>
+      <div className="field">
+        <label htmlFor="rq-form">{t("req_form")}</label>
+        <select id="rq-form" name="form" defaultValue="tablet">
+          {FORMS.map((f) => <option key={f} value={f}>{t(`med_form_${f}`)}</option>)}
+        </select>
+      </div>
+      <div className="field">
+        <label htmlFor="rq-pack">{t("req_pack")}</label>
+        <input id="rq-pack" name="pack" placeholder="Card of 10 tablets" />
+      </div>
+      <div className="field full st-request-actions">
+        <button type="submit" className="btn btn-blue">{t("req_send")}</button>
+        <button type="button" className="btn btn-soft" onClick={onClose}>{t("st_cancel")}</button>
+      </div>
+    </form>
+  );
+}
+
+function AddMedicine({ pharmacy, listed }) {
   const { t } = useLanguage();
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState(null);
   const [price, setPrice] = useState("");
+  const [photo, setPhoto] = useState(null);
   const [error, setError] = useState("");
+  const [requesting, setRequesting] = useState(false);
 
   const matches = searchCatalog(query).slice(0, 6);
 
@@ -56,7 +112,9 @@ function AddMedicine({ pharmacyId, listed }) {
     setQuery("");
     setPicked(null);
     setPrice("");
+    setPhoto(null);
     setError("");
+    setRequesting(false);
   };
 
   const handleAdd = (e) => {
@@ -66,7 +124,11 @@ function AddMedicine({ pharmacyId, listed }) {
       setError(t("st_err_price"));
       return;
     }
-    updateStock(pharmacyId, [{ medicineId: picked.id, price: amount, inStock: true }], "manual");
+    const change = { medicineId: picked.id, price: amount, inStock: true, ...(photo && { image: photo }) };
+    if (!updateStock(pharmacy.id, [change], "manual")) {
+      setError(t("photo_err_full"));
+      return;
+    }
     reset();
   };
 
@@ -75,6 +137,7 @@ function AddMedicine({ pharmacyId, listed }) {
       <h3>{t("st_add_title")}</h3>
       {picked ? (
         <form className="st-picked" onSubmit={handleAdd}>
+          <PhotoPicker medicine={picked} image={photo} onChange={setPhoto} />
           <div>
             <b>{medicineName(picked)}</b> <CategoryTag category={picked.category} />
             <small>{picked.generic} · {t(`med_form_${picked.form}`)} · {picked.pack}</small>
@@ -87,6 +150,8 @@ function AddMedicine({ pharmacyId, listed }) {
           <button type="button" className="btn btn-soft" onClick={reset}>{t("st_cancel")}</button>
           {error && <div className="form-error" role="alert">{error}</div>}
         </form>
+      ) : requesting ? (
+        <RequestMedicine pharmacy={pharmacy} initialName={query.trim()} onClose={reset} />
       ) : (
         <>
           <input
@@ -99,7 +164,6 @@ function AddMedicine({ pharmacyId, listed }) {
           />
           {query.trim() && (
             <ul className="st-suggest">
-              {matches.length === 0 && <li className="hint">{t("st_no_match")}</li>}
               {matches.map((m) => (
                 <li key={m.id}>
                   <button type="button" disabled={listed.has(m.id)} onClick={() => setPicked(m)}>
@@ -108,6 +172,12 @@ function AddMedicine({ pharmacyId, listed }) {
                   </button>
                 </li>
               ))}
+              <li>
+                <button type="button" className="st-not-listed" onClick={() => setRequesting(true)}>
+                  <span>{matches.length === 0 ? t("st_no_match") : t("req_not_here")}</span>
+                  <small>➕ {t("req_open")}</small>
+                </button>
+              </li>
             </ul>
           )}
           <p className="hint">{t("st_bulk_hint")}</p>
@@ -132,6 +202,11 @@ function StockRow({ pharmacyId, medicine, item }) {
 
   return (
     <li className="st-row">
+      <PhotoPicker
+        medicine={medicine}
+        image={item.image}
+        onChange={(image) => updateStock(pharmacyId, [{ medicineId: medicine.id, image }], "manual")}
+      />
       <div className="st-name">
         <b>{medicineName(medicine)}</b> <CategoryTag category={medicine.category} />
         <small>{medicine.pack}</small>
@@ -221,7 +296,7 @@ export default function PharmacyStockManager() {
       <>
         <FreshnessBanner pharmacyId={pharmacy.id} stock={stock} />
         <StockFileUpload pharmacy={pharmacy} stock={stock} />
-        <AddMedicine pharmacyId={pharmacy.id} listed={new Set(Object.keys(stock.items))} />
+        <AddMedicine pharmacy={pharmacy} listed={new Set(Object.keys(stock.items))} />
         <StockList pharmacyId={pharmacy.id} stock={stock} />
       </>
     );

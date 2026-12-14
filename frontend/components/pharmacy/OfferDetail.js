@@ -58,7 +58,7 @@ export default function OfferDetail({ medicineId, pharmacyId }) {
       <Link className="linkbtn od-back" href="/medicines">{t("ms_back")}</Link>
 
       <div className="panel od-product">
-        <MedicineImage medicine={medicine} size={240} />
+        <MedicineImage medicine={medicine} image={item.image} size={240} />
         <div className="od-info">
           <h2>{medicineName(medicine)}</h2>
           <p className="hint">{medicine.generic} · {t(`med_form_${medicine.form}`)} · {medicine.pack}</p>

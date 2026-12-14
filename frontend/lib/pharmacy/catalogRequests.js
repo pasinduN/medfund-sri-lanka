@@ -56,7 +56,9 @@ export function addCatalogRequests(pharmacy, rows) {
       accountId: pharmacy.accountId,
       brand: row.brand,
       strength: row.strength,
-      barcode: row.barcode,
+      barcode: row.barcode ?? "",
+      form: row.form ?? "",
+      pack: row.pack ?? "",
       sentOn: todayISO(),
       status: "open",
     }))

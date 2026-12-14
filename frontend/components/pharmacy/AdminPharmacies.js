@@ -92,6 +92,7 @@ function CatalogRequests() {
         <div key={r.id} className="ph-admin-row">
           <div className="who">
             <b>{[r.brand, r.strength].filter(Boolean).join(" ") || "No name"}</b>
+            {(r.form || r.pack) && <small>{[r.form, r.pack].filter(Boolean).join(" · ")}</small>}
             <small>Barcode {r.barcode || "—"} · from {r.pharmacyName} · sent {r.sentOn}</small>
           </div>
           <div className="acts">

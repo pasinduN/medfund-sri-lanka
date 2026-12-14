@@ -895,3 +895,18 @@ main{animation:fade .35s ease}
 .med-group h3{display:inline-flex;padding:5px 14px;border-radius:999px;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue-deep,var(--blue))}
 .od-product{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 7%,var(--card)),var(--green-soft))}
 .od-product .med-img{background:var(--card)}
+
+/* ---------- Medicine photos & new-medicine requests ---------- */
+.photo-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.photo-pick .med-img{width:72px;flex:none;border:1px solid var(--line);border-radius:12px}
+.photo-pick .med-img.placeholder{font-size:1.8rem}
+.photo-actions{display:grid;gap:2px;font-size:.84rem}
+.photo-actions .linkbtn{cursor:pointer;text-align:left}
+.photo-remove{color:var(--urgent)}
+.photo-error{flex:1 1 100%;color:var(--urgent);font-size:.8rem}
+.st-not-listed span{color:var(--blue-deep,var(--blue));font-weight:600}
+.st-request{margin-top:10px;padding:14px;border:1px dashed color-mix(in srgb,var(--blue) 40%,var(--line));border-radius:14px}
+.st-request-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:600px){
+  .st-row .photo-pick{flex:1 1 100%}
+}

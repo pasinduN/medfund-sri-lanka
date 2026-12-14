@@ -13,7 +13,7 @@ export default function MedicineCard({ offer, km = 0 }) {
   const { medicine, pharmacy, item, state } = offer;
   return (
     <Link href={`/medicines/${medicine.id}/${pharmacy.id}`} className="med-card">
-      <MedicineImage medicine={medicine} />
+      <MedicineImage medicine={medicine} image={item.image} />
       <span className="med-card-body">
         <b className="med-card-name">{medicineName(medicine)}</b>
         <small>{medicine.pack}</small>

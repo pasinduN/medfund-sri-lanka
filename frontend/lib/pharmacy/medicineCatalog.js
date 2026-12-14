@@ -4,8 +4,10 @@
 // TODO: the backend builds this list from the NMRA registered products list; barcodes come from the packs
 
 // otc = no prescription · rx = prescription needed · controlled = never sold online
-// `image` is optional: a picture in public/medicines/, e.g. image: "/medicines/panadol.jpg".
-// Without one, an icon for the form (tablet, syrup…) is shown instead.
+// `image` is optional: a picture in public/medicine-images/, e.g. image: "/medicine-images/panadol.jpg".
+// (Not public/medicines/ — that would clash with the /medicines pages.)
+// A pharmacy's own photo of its pack is shown before this one; with neither, an icon for the form.
+export const FORMS = ["tablet", "capsule", "syrup", "injection", "inhaler", "sachet", "drops", "cream"];
 export const CATEGORIES = ["otc", "rx", "controlled"];
 
 export const MEDICINES = [

@@ -55,15 +55,16 @@ export function freshness(stock) {
 }
 
 // The one way stock changes, whatever the source. Each change is
-// { medicineId, price?, inStock? } or { medicineId, remove: true }.
+// { medicineId, price?, inStock?, image? } or { medicineId, remove: true }; image: null removes the photo.
 // Any update also counts as the pharmacy confirming that its list is correct.
+// Returns false if the browser refused to save (in the demo, usually because photos filled the storage).
 export function updateStock(pharmacyId, changes, source) {
   const saved = savedById(readRaw());
   const current = saved[pharmacyId] ?? DEMO_STOCK[pharmacyId] ?? EMPTY;
   const items = { ...current.items };
   const now = new Date().toISOString();
 
-  for (const { medicineId, remove, price, inStock } of changes) {
+  for (const { medicineId, remove, price, inStock, image } of changes) {
     if (remove) {
       delete items[medicineId];
       continue;
@@ -73,6 +74,7 @@ export function updateStock(pharmacyId, changes, source) {
       ...before,
       ...(price !== undefined && { price }),
       ...(inStock !== undefined && { inStock }),
+      ...(image !== undefined && { image }),
       updatedOn: now,
     };
   }
@@ -81,9 +83,10 @@ export function updateStock(pharmacyId, changes, source) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
-    // storage blocked — the change is lost when the page reloads
+    return false;
   }
   listeners.forEach((listener) => listener());
+  return true;
 }
 
 export const confirmStock = (pharmacyId) => updateStock(pharmacyId, [], "confirm");
