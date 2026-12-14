@@ -8,6 +8,7 @@ import { useHydrated } from "@/lib/useHydrated";
 import { canSell, usePharmacyOf } from "@/lib/pharmacy/pharmacyStore";
 import { getMedicine, medicineName, searchCatalog } from "@/lib/pharmacy/medicineCatalog";
 import { STOCK_RULES, confirmStock, daysSince, freshness, updateStock, usePharmacyStock } from "@/lib/pharmacy/stockStore";
+import StockFileUpload from "./StockFileUpload";
 
 // reuses the colours of the pharmacy status banner
 const BANNER_LOOK = { fresh: "verified", stale: "pending", hidden: "suspended" };
@@ -109,7 +110,7 @@ function AddMedicine({ pharmacyId, listed }) {
               ))}
             </ul>
           )}
-          <p className="hint">{t("st_bulk_soon")}</p>
+          <p className="hint">{t("st_bulk_hint")}</p>
         </>
       )}
     </div>
@@ -219,6 +220,7 @@ export default function PharmacyStockManager() {
     body = (
       <>
         <FreshnessBanner pharmacyId={pharmacy.id} stock={stock} />
+        <StockFileUpload pharmacy={pharmacy} stock={stock} />
         <AddMedicine pharmacyId={pharmacy.id} listed={new Set(Object.keys(stock.items))} />
         <StockList pharmacyId={pharmacy.id} stock={stock} />
       </>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Bricolage_Grotesque, Instrument_Sans, Noto_Sans_Sinhala } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,7 +29,10 @@ export default function RootLayout({ children }) {
           <LanguageProvider>
             <AuthProvider>
               <DonateProvider>
-                <Header />
+                {/* Header reads the URL, which pages like /pharmacies/[id] only know at runtime */}
+                <Suspense fallback={<header><div className="wrap nav" /></header>}>
+                  <Header />
+                </Suspense>
                 <main>{children}</main>
                 <Footer />
               </DonateProvider>

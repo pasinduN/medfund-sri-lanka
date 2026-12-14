@@ -8,6 +8,7 @@ import { useHydrated } from "@/lib/useHydrated";
 import { todayISO } from "@/lib/dates";
 import { notify } from "@/lib/notificationStore";
 import { REJECT_REASONS, savePharmacy, usePharmacies } from "@/lib/pharmacy/pharmacyStore";
+import { setCatalogRequestStatus, useCatalogRequests } from "@/lib/pharmacy/catalogRequests";
 
 const NMRA_LIST_URL = "https://www.nmra.gov.lk/announcements/list-of-licensed-retail-pharmacies-in-sri-lanka";
 
@@ -71,6 +72,38 @@ function PharmacyRow({ pharmacy }) {
   );
 }
 
+// Medicines pharmacies uploaded that aren't in the MedFund list yet.
+// TODO: "Added" will open a form that creates the catalog entry once the backend is ready;
+// in the demo the entry is added by hand in lib/pharmacy/medicineCatalog.js
+function CatalogRequests() {
+  const open = useCatalogRequests().filter((r) => r.status === "open");
+
+  const resolve = (request, status) => {
+    setCatalogRequestStatus(request.id, status);
+    const name = [request.brand, request.strength].filter(Boolean).join(" ");
+    if (request.accountId) notify(request.accountId, status === "added" ? "catalog_added" : "catalog_dismissed", { name });
+  };
+
+  return (
+    <section className="panel ph-admin-group">
+      <h3>Medicines to add to the list ({open.length})</h3>
+      {open.length === 0 && <p>Nothing here.</p>}
+      {open.map((r) => (
+        <div key={r.id} className="ph-admin-row">
+          <div className="who">
+            <b>{[r.brand, r.strength].filter(Boolean).join(" ") || "No name"}</b>
+            <small>Barcode {r.barcode || "—"} · from {r.pharmacyName} · sent {r.sentOn}</small>
+          </div>
+          <div className="acts">
+            <button className="btn btn-green" onClick={() => resolve(r, "added")}>✓ Added to list</button>
+            <button className="btn btn-soft" onClick={() => resolve(r, "dismissed")}>✕ Dismiss</button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 // `embedded` shows just the lists, for the Pharmacies tab inside the admin dashboard
 export default function AdminPharmacies({ embedded = false }) {
   const { user } = useAuth();
@@ -98,6 +131,7 @@ export default function AdminPharmacies({ embedded = false }) {
             </section>
           );
         })}
+        <CatalogRequests />
       </>
     );
   }

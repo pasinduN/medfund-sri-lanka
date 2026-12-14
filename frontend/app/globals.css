@@ -820,3 +820,24 @@ main{animation:fade .35s ease}
   .st-list-head input{flex:1 1 100%}
   .st-toggle{flex:1;min-width:0}
 }
+/* ---------- Stock file upload ---------- */
+.up-steps{margin:8px 0 14px;padding-left:20px;display:grid;gap:4px;color:var(--muted);font-size:.92rem}
+.up-pick{cursor:pointer}
+.up-preview{display:grid;gap:12px;margin-top:4px}
+.up-summary{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0;font-weight:700}
+.up-summary .ok{color:var(--green)}
+.up-summary .warn{color:#b7791f}
+.up-summary .bad{color:var(--urgent)}
+.up-list{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.up-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding:9px 12px;font-size:.9rem}
+.up-list li + li{border-top:1px solid var(--line)}
+.up-list li span:first-child{flex:1 1 200px}
+.up-new{margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:.72rem;font-style:normal;font-weight:700}
+.up-problems{border-color:var(--urgent)}
+.up-problems li span:last-child{color:var(--urgent)}
+.up-unmatched{display:grid;gap:8px;justify-items:start}
+.up-unmatched .up-list{width:100%}
+.up-full{align-items:flex-start}
+.up-full small{display:block;color:var(--urgent);font-size:.82rem}
+.up-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:600px){.up-actions .btn,.up-pick{flex:1 1 100%;justify-content:center}}
