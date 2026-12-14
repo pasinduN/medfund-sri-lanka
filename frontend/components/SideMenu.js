@@ -15,6 +15,7 @@ import { useNotifications } from "@/lib/notificationStore";
 const BROWSE = [
   { href: "/patients", key: "nav_patients", icon: "🏥", mobileOnly: true },
   { href: "/donors", key: "nav_donors", icon: "🩸", mobileOnly: true },
+  { href: "/medicines", key: "nav_medicines", icon: "💊", mobileOnly: true },
   { href: "/pharmacies", key: "nav_pharmacies", icon: "🏪", mobileOnly: true },
   { href: "/#how", key: "nav_how", icon: "ℹ️" },
 ];
