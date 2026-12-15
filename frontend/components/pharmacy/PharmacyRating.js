@@ -1,10 +1,16 @@
 "use client";
 
 import { useLanguage } from "@/components/LanguageProvider";
+import { summarise, usePharmacyReviews } from "@/lib/pharmacy/reviewStore";
 
-// Ratings arrive with reviews in the next commit; until then every pharmacy shows as new.
-// Cards and pages use this one component, so only this file changes then.
-export default function PharmacyRating() {
+// "⭐ 4.7 (3)" on cards and pages, or "⭐ New" before anyone has reviewed the pharmacy
+export default function PharmacyRating({ pharmacy }) {
   const { t } = useLanguage();
-  return <span className="ph-rating new">⭐ {t("rating_new")}</span>;
+  const { average, count } = summarise(usePharmacyReviews(pharmacy.id));
+  if (count === 0) return <span className="ph-rating new">⭐ {t("rating_new")}</span>;
+  return (
+    <span className="ph-rating" aria-label={t("rating_aria").replace("{avg}", average).replace("{n}", count)}>
+      ⭐ {average.toFixed(1)} <small>({count})</small>
+    </span>
+  );
 }

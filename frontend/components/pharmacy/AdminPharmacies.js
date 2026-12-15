@@ -9,6 +9,7 @@ import { todayISO } from "@/lib/dates";
 import { notify } from "@/lib/notificationStore";
 import { REJECT_REASONS, savePharmacy, usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { setCatalogRequestStatus, useCatalogRequests } from "@/lib/pharmacy/catalogRequests";
+import { setReviewStatus, useAllReviews } from "@/lib/pharmacy/reviewStore";
 
 const NMRA_LIST_URL = "https://www.nmra.gov.lk/announcements/list-of-licensed-retail-pharmacies-in-sri-lanka";
 
@@ -105,6 +106,31 @@ function CatalogRequests() {
   );
 }
 
+// Reviews customers flagged. Hiding one removes it from the pharmacy's page and its average.
+function ReportedReviews({ pharmacies }) {
+  const reported = useAllReviews().filter((r) => r.status === "reported");
+  const nameOf = (id) => pharmacies.find((p) => p.id === id)?.name ?? id;
+  return (
+    <section className="panel ph-admin-group">
+      <h3>Reported reviews ({reported.length})</h3>
+      {reported.length === 0 && <p>Nothing here.</p>}
+      {reported.map((r) => (
+        <div key={r.id} className="ph-admin-row">
+          <div className="who">
+            <b>{"★".repeat(r.stars)} · {r.userName}</b>
+            <small>“{r.text || "No text"}”</small>
+            <small>About {nameOf(r.pharmacyId)} · {r.date}</small>
+          </div>
+          <div className="acts">
+            <button className="btn btn-soft" onClick={() => setReviewStatus(r, "hidden")}>🙈 Hide review</button>
+            <button className="btn btn-green" onClick={() => setReviewStatus(r, "shown")}>✓ Keep it</button>
+          </div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 // `embedded` shows just the lists, for the Pharmacies tab inside the admin dashboard
 export default function AdminPharmacies({ embedded = false }) {
   const { user } = useAuth();
@@ -133,6 +159,7 @@ export default function AdminPharmacies({ embedded = false }) {
           );
         })}
         <CatalogRequests />
+        <ReportedReviews pharmacies={pharmacies} />
       </>
     );
   }

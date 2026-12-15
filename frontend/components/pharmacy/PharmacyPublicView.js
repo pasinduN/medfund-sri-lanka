@@ -5,6 +5,8 @@ import { useHydrated } from "@/lib/useHydrated";
 import { canSell, usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { DAY_ORDER, is24h, openState, todayKey } from "@/lib/pharmacy/hours";
 import { mapsDirectionsUrl, mapsViewUrl } from "@/lib/pharmacy/maps";
+import PharmacyRating from "./PharmacyRating";
+import PharmacyReviews from "./PharmacyReviews";
 
 // `short` leaves out the closing time, for tight spaces like list rows
 export function OpenBadge({ hours, short = false }) {
@@ -61,6 +63,7 @@ export default function PharmacyPublicView({ id }) {
         <h2>🏪 {pharmacy.name}</h2>
         <div className="ph-public-tags">
           <span className="vbadge">✓ {t("pp_verified")}</span>
+          <PharmacyRating pharmacy={pharmacy} />
           <span>📍 {pharmacy.district}</span>
           <OpenBadge hours={pharmacy.hours} />
         </div>
@@ -87,6 +90,10 @@ export default function PharmacyPublicView({ id }) {
           <h3>{t("ph_hours")}</h3>
           <HoursTable hours={pharmacy.hours} />
         </div>
+      </div>
+
+      <div id="reviews" className="pp-reviews">
+        <PharmacyReviews pharmacy={pharmacy} />
       </div>
     </div>
   );

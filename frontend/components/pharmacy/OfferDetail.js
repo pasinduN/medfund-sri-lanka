@@ -10,6 +10,7 @@ import { groupByDistance, offersFor } from "@/lib/pharmacy/availability";
 import { mapsDirectionsUrl, mapsViewUrl } from "@/lib/pharmacy/maps";
 import MedicineImage from "./MedicineImage";
 import PharmacyRating from "./PharmacyRating";
+import PharmacyReviews from "./PharmacyReviews";
 import { OpenBadge } from "./PharmacyPublicView";
 
 const OTHERS_SHOWN = 5;
@@ -103,10 +104,7 @@ export default function OfferDetail({ medicineId, pharmacyId }) {
           </div>
         </div>
 
-        <div className="panel">
-          <h3>⭐ {t("od_reviews")}</h3>
-          <p className="hint">{t("od_reviews_soon")}</p>
-        </div>
+        <PharmacyReviews pharmacy={pharmacy} limit={3} />
       </div>
 
       {others.length > 0 && (
