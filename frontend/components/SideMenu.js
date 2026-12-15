@@ -108,6 +108,7 @@ export default function SideMenu({ open, onClose }) {
               pathname={pathname}
               onNavigate={onClose}
             />
+            <MenuLink item={{ href: "/orders", key: "mo_title", icon: "📦" }} pathname={pathname} onNavigate={onClose} />
             <MenuLink item={{ href: "/notifications", key: "notifications", icon: "🔔", count: unread }} pathname={pathname} onNavigate={onClose} />
           </>
         )}

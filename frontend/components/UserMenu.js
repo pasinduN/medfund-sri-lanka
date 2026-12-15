@@ -56,6 +56,9 @@ export default function UserMenu() {
           ) : (
             <Link role="menuitem" href="/profile" onClick={() => setOpen(false)}>👤 {t("my_profile")}</Link>
           )}
+          {user.role !== "pharmacy" && (
+            <Link role="menuitem" href="/orders" onClick={() => setOpen(false)}>📦 {t("mo_title")}</Link>
+          )}
           {user.role === "admin" && (
             <>
               <Link role="menuitem" href="/admin" onClick={() => setOpen(false)}>🛡️ {t("admin_review")}</Link>

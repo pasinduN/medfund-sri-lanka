@@ -1,0 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
+import { addToCart } from "@/lib/pharmacy/cartStore";
+import { MAX_QTY } from "@/lib/pharmacy/orderConfig";
+
+export function QtyStepper({ value, onChange, label }) {
+  return (
+    <span className="qty" role="group" aria-label={label}>
+      <button type="button" onClick={() => onChange(value - 1)} disabled={value <= 1} aria-label="−1">−</button>
+      <b aria-live="polite">{value}</b>
+      <button type="button" onClick={() => onChange(value + 1)} disabled={value >= MAX_QTY} aria-label="+1">+</button>
+    </span>
+  );
+}
+
+// Quantity + "Add to cart" on a medicine page. Controlled medicines never reach here.
+export default function AddToCart({ medicine, pharmacy, inStock }) {
+  const { t } = useLanguage();
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+
+  if (!inStock) return <button className="btn btn-green" disabled>🛒 {t("st_out")}</button>;
+
+  return (
+    <div className="add-cart">
+      <QtyStepper value={qty} onChange={(n) => { setQty(n); setAdded(false); }} label={t("cart_qty")} />
+      <button
+        className="btn btn-green"
+        onClick={() => setAdded(addToCart(medicine.id, pharmacy.id, qty))}
+      >
+        🛒 {t("cart_add")}
+      </button>
+      {added && (
+        <span className="add-cart-done" role="status">
+          ✓ {t("cart_added")} <Link href="/cart">{t("cart_view")} →</Link>
+        </span>
+      )}
+    </div>
+  );
+}

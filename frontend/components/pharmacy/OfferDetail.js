@@ -11,6 +11,7 @@ import { mapsDirectionsUrl, mapsViewUrl } from "@/lib/pharmacy/maps";
 import MedicineImage from "./MedicineImage";
 import PharmacyRating from "./PharmacyRating";
 import PharmacyReviews from "./PharmacyReviews";
+import AddToCart from "./AddToCart";
 import { OpenBadge } from "./PharmacyPublicView";
 
 const OTHERS_SHOWN = 5;
@@ -70,12 +71,9 @@ export default function OfferDetail({ medicineId, pharmacyId }) {
           {state === "stale" && <p className="ms-stale">⚠ {t("ms_stale").replace("{n}", days)}</p>}
           <CategoryNote category={medicine.category} />
           <div className="ph-actions">
-            {medicine.category !== "controlled" && (
-              <button className="btn btn-green" disabled title={t("od_order_soon")}>🛒 {t("od_order")}</button>
-            )}
+            {medicine.category !== "controlled" && <AddToCart medicine={medicine} pharmacy={pharmacy} inStock={item.inStock} />}
             <a className="btn btn-blue" href={`tel:${pharmacy.phone}`}>{t("pp_call")}</a>
           </div>
-          {medicine.category !== "controlled" && <p className="hint">{t("od_order_soon")}</p>}
         </div>
       </div>
 

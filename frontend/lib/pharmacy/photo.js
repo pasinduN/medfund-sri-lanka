@@ -2,16 +2,19 @@
 // TODO: with the backend, upload the file to storage and keep only its URL
 
 export const MAX_PHOTO_BYTES = 8_000_000;
-const MAX_SIDE = 600;
-const QUALITY = 0.8;
+// Medicine photos stay small; prescriptions keep more detail so the pharmacist can read them
+export const PHOTO_SIZES = {
+  medicine: { maxSide: 600, quality: 0.8 },
+  prescription: { maxSide: 1400, quality: 0.85 },
+};
 
 // Throws an i18n key the form can show
-export async function shrinkPhoto(file) {
+export async function shrinkPhoto(file, { maxSide, quality } = PHOTO_SIZES.medicine) {
   if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error("photo_err_type");
   if (file.size > MAX_PHOTO_BYTES) throw new Error("photo_err_size");
 
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -21,5 +24,5 @@ export async function shrinkPhoto(file) {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
-  return canvas.toDataURL("image/jpeg", QUALITY);
+  return canvas.toDataURL("image/jpeg", quality);
 }

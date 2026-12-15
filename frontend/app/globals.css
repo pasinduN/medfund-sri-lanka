@@ -962,3 +962,55 @@ main{animation:fade .35s ease}
 .rv-report-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .rv-report-form select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
 .ph-admin-sub{margin-top:18px;font-size:.95rem;color:var(--muted)}
+
+/* ---------- Cart, checkout & my orders ---------- */
+.cart-btn{position:relative;display:inline-grid;place-items:center;text-decoration:none;font-size:1.15rem}
+.cart-count{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:.68rem;font-weight:800;line-height:18px;text-align:center}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.qty button{width:34px;height:34px;border:0;background:none;color:inherit;font-size:1.1rem;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty b{min-width:26px;text-align:center}
+.add-cart{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.add-cart-done{flex:1 1 100%;font-size:.88rem;font-weight:600;color:var(--green)}
+.order-status{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue-deep,var(--blue))}
+.order-status.completed,.order-status.accepted{background:var(--green-soft);color:var(--green)}
+.order-status.rejected,.order-status.cancelled{background:var(--urgent-soft);color:var(--urgent)}
+.cart-empty{display:grid;justify-items:start;gap:10px}
+.cart-group{margin-bottom:18px}
+.cart-group h3 a{color:inherit}
+.cart-lines{list-style:none;margin:10px 0 0;padding:0}
+.cart-lines li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.cart-lines li:first-child{border-top:0}
+.cart-lines li.unavailable{opacity:.6}
+.cart-lines .med-img{width:64px;flex:none;border:1px solid var(--line);border-radius:12px}
+.cart-lines .med-img.placeholder{font-size:1.6rem}
+.cart-name{flex:1 1 180px;display:grid;gap:2px}
+.cart-name small{color:var(--muted);font-size:.8rem}
+.cart-name .cart-rx{color:var(--blue-deep,var(--blue))}
+.cart-name .cart-gone{color:var(--urgent)}
+.cart-price{min-width:90px;text-align:right;color:var(--blue-deep,var(--blue))}
+.cart-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.co-grid .panel + .panel{margin-top:0}
+.ph-check.disabled{opacity:.55}
+.co-rx-preview{max-width:220px;max-height:220px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.co-rx-pick{justify-self:start;cursor:pointer}
+.co-summary{display:grid;gap:10px;position:sticky;top:90px}
+.co-summary h3{margin:0}
+.co-items{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.co-items li{display:flex;justify-content:space-between;gap:10px}
+.co-totals{margin:0;display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.co-totals div{display:flex;justify-content:space-between;gap:10px}
+.co-totals dd{margin:0}
+.co-total{font-size:1.15rem;font-weight:800;color:var(--blue-deep,var(--blue))}
+.co-summary .btn{justify-content:center}
+.mo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mo-head h2{margin:0}
+.mo-next{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 8%,var(--card)),var(--green-soft));font-weight:600}
+.mo-timeline{list-style:none;margin:8px 0 18px;padding:0 0 0 14px;border-left:2px solid color-mix(in srgb,var(--blue) 30%,var(--line));display:grid;gap:10px}
+.mo-timeline small{display:block;margin-top:2px;color:var(--muted)}
+.mo-cancel{margin-top:8px}
+@media (max-width:760px){
+  .co-grid{grid-template-columns:1fr}
+  .co-summary{position:static}
+}

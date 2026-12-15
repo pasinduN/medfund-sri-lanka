@@ -9,6 +9,7 @@ import LanguageMenu from "./LanguageMenu";
 import SideMenu from "./SideMenu";
 import UserMenu from "./UserMenu";
 import NotificationBell from "./NotificationBell";
+import CartButton from "./pharmacy/CartButton";
 
 const links = [
   { href: "/patients", key: "nav_patients" },
@@ -52,6 +53,7 @@ export default function Header() {
 
           <span className="nav-push" />
           <LanguageMenu />
+          <CartButton />
           {user ? (
             <>
               <NotificationBell />
