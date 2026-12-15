@@ -14,7 +14,7 @@ import { useAllStock } from "@/lib/pharmacy/stockStore";
 import { getMedicine, medicineName } from "@/lib/pharmacy/medicineCatalog";
 import { offersFor } from "@/lib/pharmacy/availability";
 import { clearPharmacyFromCart, useCart } from "@/lib/pharmacy/cartStore";
-import { PAYMENT_METHODS, itemsTotal, orderFees } from "@/lib/pharmacy/orderConfig";
+import { MAX_QTY, PAYMENT_METHODS, itemsTotal, orderFees } from "@/lib/pharmacy/orderConfig";
 import { placeOrder } from "@/lib/pharmacy/orderStore";
 import { PHOTO_SIZES, shrinkPhoto } from "@/lib/pharmacy/photo";
 
@@ -58,7 +58,7 @@ function PrescriptionUpload({ value, onChange }) {
   );
 }
 
-function CheckoutForm({ pharmacy, items, user }) {
+function CheckoutForm({ pharmacy, items, user, fromCart }) {
   const { t } = useLanguage();
   const router = useRouter();
   const [district, setDistrict] = useState(pharmacy.district);
@@ -100,7 +100,8 @@ function CheckoutForm({ pharmacy, items, user }) {
     });
     if (!order) return setError(t("photo_err_full"));
 
-    clearPharmacyFromCart(pharmacy.id);
+    // a "Buy now" order leaves the cart untouched
+    if (fromCart) clearPharmacyFromCart(pharmacy.id);
     if (pharmacy.accountId) notify(pharmacy.accountId, "new_order", { id: order.id });
     router.push(`/orders/${order.id}`);
   };
@@ -182,7 +183,7 @@ function CheckoutForm({ pharmacy, items, user }) {
   );
 }
 
-export default function Checkout({ pharmacyId }) {
+export default function Checkout({ pharmacyId, buyNow }) {
   const { t } = useLanguage();
   const { user } = useAuth();
   const hydrated = useHydrated();
@@ -197,8 +198,10 @@ export default function Checkout({ pharmacyId }) {
     body = <div className="panel"><p>{t("co_login")} <Link href="/login">{t("nav_login")} →</Link></p></div>;
   } else {
     // only lines that can still be bought here today, at today's price
-    const items = lines
-      .filter((l) => l.pharmacyId === pharmacyId)
+    const chosen = buyNow
+      ? [{ medicineId: buyNow.medicineId, qty: Math.max(1, Math.min(MAX_QTY, Math.round(buyNow.qty))) }]
+      : lines.filter((l) => l.pharmacyId === pharmacyId);
+    const items = chosen
       .map((l) => {
         const medicine = getMedicine(l.medicineId);
         const offer = medicine && offersFor(l.medicineId, pharmacies, allStock).find((o) => o.pharmacy.id === pharmacyId);
@@ -208,12 +211,16 @@ export default function Checkout({ pharmacyId }) {
 
     body = items.length === 0
       ? <div className="panel"><p>{t("co_nothing")} <Link href="/cart">{t("cart_title")} →</Link></p></div>
-      : <CheckoutForm pharmacy={items[0].pharmacy} items={items} user={user} />;
+      : <CheckoutForm pharmacy={items[0].pharmacy} items={items} user={user} fromCart={!buyNow} />;
   }
 
   return (
     <div className="wrap ph-page">
-      <Link className="linkbtn od-back" href="/cart">← {t("cart_title")}</Link>
+      {buyNow ? (
+        <Link className="linkbtn od-back" href={`/medicines/${buyNow.medicineId}/${pharmacyId}`}>← {t("co_back_medicine")}</Link>
+      ) : (
+        <Link className="linkbtn od-back" href="/cart">← {t("cart_title")}</Link>
+      )}
       <div className="sec-head"><div><h2>{t("co_title")}</h2></div></div>
       {body}
     </div>

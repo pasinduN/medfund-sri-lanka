@@ -1014,3 +1014,10 @@ main{animation:fade .35s ease}
   .co-grid{grid-template-columns:1fr}
   .co-summary{position:static}
 }
+
+/* ---------- Buy now ---------- */
+.add-cart .btn{flex:0 1 auto}
+@media (max-width:600px){
+  .add-cart .qty{flex:1 1 100%;justify-content:space-between}
+  .add-cart .btn{flex:1 1 0;justify-content:center}
+}

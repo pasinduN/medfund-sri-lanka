@@ -16,7 +16,8 @@ export function QtyStepper({ value, onChange, label }) {
   );
 }
 
-// Quantity + "Add to cart" on a medicine page. Controlled medicines never reach here.
+// Quantity, "Buy now" and "Add to cart" on a medicine page. Controlled medicines never reach here.
+// Buy now goes straight to checkout with just this medicine and leaves the cart as it is.
 export default function AddToCart({ medicine, pharmacy, inStock }) {
   const { t } = useLanguage();
   const [qty, setQty] = useState(1);
@@ -27,6 +28,7 @@ export default function AddToCart({ medicine, pharmacy, inStock }) {
   return (
     <div className="add-cart">
       <QtyStepper value={qty} onChange={(n) => { setQty(n); setAdded(false); }} label={t("cart_qty")} />
+      <Link className="btn btn-blue" href={`/checkout/${pharmacy.id}?buy=${medicine.id}&qty=${qty}`}>⚡ {t("buy_now")}</Link>
       <button
         className="btn btn-green"
         onClick={() => setAdded(addToCart(medicine.id, pharmacy.id, qty))}

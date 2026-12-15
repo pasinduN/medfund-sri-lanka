@@ -909,6 +909,9 @@ export const dictionary = {
   mo_cancel_confirm: { en: "Cancel this order?", si: "මේ order එක අවලංගු කරන්නද?", ta: "இந்த ஆர்டரை ரத்து செய்யவா?" },
   note_new_order: { en: "New order {id} is waiting for you.", si: "අලුත් order එකක් ({id}) ඔබ එනකම් ඉන්නවා.", ta: "புதிய ஆர்டர் {id} உங்களுக்காகக் காத்திருக்கிறது." },
   note_order_cancelled: { en: "The customer cancelled order {id}.", si: "ගනුදෙනුකරු {id} order එක අවලංගු කළා.", ta: "வாடிக்கையாளர் {id} ஆர்டரை ரத்து செய்தார்." },
+    // ---------- Buy now ----------
+  buy_now: { en: "Buy now", si: "දැන්ම ගන්න", ta: "இப்போதே வாங்கு" },
+  co_back_medicine: { en: "Back to the medicine", si: "බෙහෙතට ආපහු", ta: "மருந்துக்குத் திரும்பு" },
 };
 
 export function translate(key, lang) {
