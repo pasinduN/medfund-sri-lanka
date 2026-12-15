@@ -7,10 +7,15 @@ import { deliveredOrders } from "./orderHistory";
 
 const STORAGE_KEY = "medfund-reviews";
 export const MAX_REVIEW_LENGTH = 500;
+// 1 or 2 stars need a few words, so the pharmacy knows what went wrong
+export const LOW_RATING = 2;
+export const MIN_LOW_RATING_TEXT = 10;
+export const REPORT_REASONS = ["rr_fake", "rr_rude", "rr_personal", "rr_wrong", "rr_other"];
+
 const listeners = new Set();
 
-// shown → visible · reported → still visible, waiting for the admin · hidden → removed by the admin
-export const REVIEW_STATUSES = ["shown", "reported", "hidden"];
+// shown → visible (reports only flag it for the admin) · hidden → removed by the admin · deleted → removed by its writer
+export const REVIEW_STATUSES = ["shown", "hidden", "deleted"];
 
 function readRaw() {
   try {
@@ -28,7 +33,14 @@ function savedById(raw) {
   }
 }
 
-const merge = (raw) => Object.values({ ...Object.fromEntries(DEMO_REVIEWS.map((r) => [r.id, r])), ...savedById(raw) });
+// Reviews saved by Commit 29 had status "reported" and no list of reports
+function upgrade(review) {
+  if (review.status !== "reported") return { reports: [], ...review };
+  return { ...review, status: "shown", reports: review.reports ?? [{ userId: "unknown", reason: "rr_other", date: review.date }] };
+}
+
+const merge = (raw) =>
+  Object.values({ ...Object.fromEntries(DEMO_REVIEWS.map((r) => [r.id, r])), ...savedById(raw) }).map(upgrade);
 
 function save(review) {
   const saved = savedById(readRaw());
@@ -67,8 +79,17 @@ export function useAllReviews() {
 export function usePharmacyReviews(pharmacyId) {
   const all = useAllReviews();
   return useMemo(
-    () => all.filter((r) => r.pharmacyId === pharmacyId && r.status !== "hidden").sort((a, b) => b.date.localeCompare(a.date)),
+    () => all.filter((r) => r.pharmacyId === pharmacyId && r.status === "shown").sort((a, b) => b.date.localeCompare(a.date)),
     [all, pharmacyId],
+  );
+}
+
+// Reviews waiting for the admin, the most-reported first
+export function useReportedReviews() {
+  const all = useAllReviews();
+  return useMemo(
+    () => all.filter((r) => r.status === "shown" && r.reports.length > 0).sort((a, b) => b.reports.length - a.reports.length),
+    [all],
   );
 }
 
@@ -81,12 +102,22 @@ export function summarise(reviews) {
   return { average, count, byStars };
 }
 
-// Delivered orders from this pharmacy that the customer hasn't reviewed yet
+// Delivered orders from this pharmacy that the customer hasn't reviewed yet.
+// A review the admin hid still counts, so it can't simply be written again.
 export function reviewableOrders(userId, pharmacyId, reviews) {
   if (!userId) return [];
-  const done = new Set(reviews.map((r) => r.orderId));
+  const done = new Set(reviews.filter((r) => r.status !== "deleted").map((r) => r.orderId));
   return deliveredOrders(userId, pharmacyId).filter((o) => !done.has(o.id));
 }
+
+// Returns an i18n error key, or "" when the review can be saved
+export function checkReview(stars, text) {
+  if (!stars) return "rv_err_stars";
+  if (stars <= LOW_RATING && text.trim().length < MIN_LOW_RATING_TEXT) return "rv_err_low_text";
+  return "";
+}
+
+const cleanText = (text) => text.trim().slice(0, MAX_REVIEW_LENGTH);
 
 export const addReview = ({ pharmacyId, orderId, user, stars, text }) =>
   save({
@@ -96,14 +127,31 @@ export const addReview = ({ pharmacyId, orderId, user, stars, text }) =>
     userId: user.id,
     userName: shortName(user.name),
     stars,
-    text: text.trim().slice(0, MAX_REVIEW_LENGTH),
+    text: cleanText(text),
     date: todayISO(),
     status: "shown",
+    reports: [],
   });
 
+// The writer can change their review; reports made about the old words no longer apply
+export const editReview = (review, { stars, text }) =>
+  save({ ...review, stars, text: cleanText(text), editedOn: todayISO(), reports: [] });
+
+export const deleteReview = (review) => save({ ...review, status: "deleted" });
+
 export const replyToReview = (review, text) =>
-  save({ ...review, reply: text.trim() ? { text: text.trim().slice(0, MAX_REVIEW_LENGTH), date: todayISO() } : undefined });
+  save({ ...review, reply: text.trim() ? { text: cleanText(text), date: todayISO() } : undefined });
 
-export const reportReview = (review) => save({ ...review, status: "reported" });
+// One report per person. A report never hides a review by itself: it puts it in the admin's queue.
+export const hasReported = (review, userId) => review.reports.some((r) => r.userId === userId);
 
-export const setReviewStatus = (review, status) => save({ ...review, status });
+export const reportReview = (review, userId, reason) =>
+  hasReported(review, userId) ? true : save({ ...review, reports: [...review.reports, { userId, reason, date: todayISO() }] });
+
+export const undoReport = (review, userId) => save({ ...review, reports: review.reports.filter((r) => r.userId !== userId) });
+
+// Admin decisions. "keep" clears the reports; "hide" takes the review off the page and out of the average;
+// "show" puts back a review that was hidden by mistake.
+export const keepReview = (review) => save({ ...review, status: "shown", reports: [], checkedOn: todayISO() });
+export const hideReview = (review) => save({ ...review, status: "hidden", checkedOn: todayISO() });
+export const showReview = (review) => save({ ...review, status: "shown", reports: [], checkedOn: todayISO() });

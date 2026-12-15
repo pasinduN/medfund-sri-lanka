@@ -828,6 +828,24 @@ export const dictionary = {
   rv_reply_btn: { en: "Reply", si: "පිළිතුරු දෙන්න", ta: "பதிலளி" },
   note_new_review: { en: "A customer gave your pharmacy {stars} stars.", si: "ගනුදෙනුකරුවෙක් ඔබේ ෆාමසියට තරු {stars}ක් දුන්නා.", ta: "ஒரு வாடிக்கையாளர் உங்கள் மருந்தகத்திற்கு {stars} நட்சத்திரங்கள் கொடுத்தார்." },
   note_review_reply: { en: "The pharmacy replied to your review.", si: "ෆාමසිය ඔබේ review එකට පිළිතුරු දුන්නා.", ta: "மருந்தகம் உங்கள் விமர்சனத்திற்குப் பதிலளித்தது." },
+
+    // ---------- Review edits & reports ----------
+  rv_err_low_text: { en: "For 1 or 2 stars, please write a few words about what went wrong.", si: "තරු 1ක් හෝ 2ක් දෙනවා නම්, වැරදුණේ මොකක්ද කියලා වචන කිහිපයක් ලියන්න.", ta: "1 அல்லது 2 நட்சத்திரங்களுக்கு, என்ன தவறு நடந்தது என்று சில வார்த்தைகள் எழுதுங்கள்." },
+  rv_text_ph_low: { en: "What went wrong? This helps the pharmacy do better.", si: "වැරදුණේ මොකක්ද? ඒකෙන් ෆාමසියට තව හොඳට කරන්න උදව් වෙනවා.", ta: "என்ன தவறு நடந்தது? இது மருந்தகம் மேம்பட உதவும்." },
+  rv_save_edit: { en: "Save changes", si: "වෙනස්කම් save කරන්න", ta: "மாற்றங்களைச் சேமி" },
+  rv_edit_title: { en: "Change your review", si: "ඔබේ review එක වෙනස් කරන්න", ta: "உங்கள் விமர்சனத்தை மாற்றுங்கள்" },
+  rv_edit: { en: "Edit", si: "වෙනස් කරන්න", ta: "திருத்து" },
+  rv_edited: { en: "edited", si: "වෙනස් කළා", ta: "திருத்தப்பட்டது" },
+  rv_delete: { en: "Delete", si: "මකන්න", ta: "நீக்கு" },
+  rv_delete_confirm: { en: "Delete your review? You can write a new one later.", si: "ඔබේ review එක මකන්නද? පස්සේ අලුතින් ලියන්න පුළුවන්.", ta: "உங்கள் விமர்சனத்தை நீக்கவா? பின்னர் புதிதாக எழுதலாம்." },
+  rv_undo_report: { en: "Undo report", si: "Report එක ආපහු ගන්න", ta: "புகாரைத் திரும்பப் பெறு" },
+  rv_report_why: { en: "Why are you reporting this?", si: "ඇයි මේක report කරන්නේ?", ta: "இதை ஏன் புகாரளிக்கிறீர்கள்?" },
+  rv_report_send: { en: "Send report", si: "Report එක යවන්න", ta: "புகாரை அனுப்பு" },
+  rr_fake: { en: "Looks fake", si: "බොරු review එකක් වගේ", ta: "போலியானது போல் தெரிகிறது" },
+  rr_rude: { en: "Rude or offensive", si: "අසභ්‍ය හෝ අපහාසාත්මක", ta: "முரட்டுத்தனமான அல்லது அவமதிப்பான" },
+  rr_personal: { en: "Shares someone's private details", si: "කෙනෙක්ගේ පෞද්ගලික තොරතුරු තියෙනවා", ta: "ஒருவரின் தனிப்பட்ட விவரங்களைப் பகிர்கிறது" },
+  rr_wrong: { en: "About a different pharmacy", si: "වෙනත් ෆාමසියක් ගැන", ta: "வேறு மருந்தகத்தைப் பற்றியது" },
+  rr_other: { en: "Something else", si: "වෙනත් දෙයක්", ta: "வேறு ஏதாவது" },
 };
 
 export function translate(key, lang) {

@@ -761,7 +761,7 @@ main{animation:fade .35s ease}
 .admin-tabs button{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
 
 /* five stat boxes in one row on big screens */
-.admin-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.admin-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 
 @media (max-width:760px){
   .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -954,3 +954,11 @@ main{animation:fade .35s ease}
 .rv-shop-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:18px}
 .rv-shop-summary b{font-size:1.8rem;color:var(--blue-deep,var(--blue))}
 .rv-shop-summary .hint{flex:1 1 100%;margin:0}
+
+/* ---------- Review edits & reports ---------- */
+.rv-actions,.rv-own{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.rv-own{font-size:.84rem}
+.rv-delete{color:var(--urgent)}
+.rv-report-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rv-report-form select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+.ph-admin-sub{margin-top:18px;font-size:.95rem;color:var(--muted)}

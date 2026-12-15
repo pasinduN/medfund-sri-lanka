@@ -9,7 +9,7 @@ import { todayISO } from "@/lib/dates";
 import { notify } from "@/lib/notificationStore";
 import { REJECT_REASONS, savePharmacy, usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { setCatalogRequestStatus, useCatalogRequests } from "@/lib/pharmacy/catalogRequests";
-import { setReviewStatus, useAllReviews } from "@/lib/pharmacy/reviewStore";
+import { hideReview, keepReview, showReview, useAllReviews, useReportedReviews } from "@/lib/pharmacy/reviewStore";
 
 const NMRA_LIST_URL = "https://www.nmra.gov.lk/announcements/list-of-licensed-retail-pharmacies-in-sri-lanka";
 
@@ -106,27 +106,56 @@ function CatalogRequests() {
   );
 }
 
-// Reviews customers flagged. Hiding one removes it from the pharmacy's page and its average.
+// Reviews customers reported. A report never hides anything by itself: the admin reads the review
+// and decides. The number of reports and their reasons help, but many reports can also come from
+// one pharmacy making fake accounts, so the decision stays with a person.
 function ReportedReviews({ pharmacies }) {
-  const reported = useAllReviews().filter((r) => r.status === "reported");
+  const { t } = useLanguage();
+  const reported = useReportedReviews();
+  const hidden = useAllReviews().filter((r) => r.status === "hidden");
   const nameOf = (id) => pharmacies.find((p) => p.id === id)?.name ?? id;
+
+  const reasonCounts = (review) =>
+    Object.entries(review.reports.reduce((acc, r) => ({ ...acc, [r.reason]: (acc[r.reason] ?? 0) + 1 }), {}))
+      .map(([reason, n]) => `${t(reason)} ×${n}`)
+      .join(", ");
+
   return (
-    <section className="panel ph-admin-group">
+    <section className="panel ph-admin-group" id="reported-reviews">
       <h3>Reported reviews ({reported.length})</h3>
       {reported.length === 0 && <p>Nothing here.</p>}
       {reported.map((r) => (
         <div key={r.id} className="ph-admin-row">
           <div className="who">
-            <b>{"★".repeat(r.stars)} · {r.userName}</b>
-            <small>“{r.text || "No text"}”</small>
-            <small>About {nameOf(r.pharmacyId)} · {r.date}</small>
+            <b>{"★".repeat(r.stars)} · {r.userName} · ⚑ {r.reports.length} {r.reports.length === 1 ? "report" : "reports"}</b>
+            <small>“{r.text || "Stars only, no words"}”</small>
+            <small>Why: {reasonCounts(r)}</small>
+            <small>About {nameOf(r.pharmacyId)} · written {r.date}</small>
           </div>
           <div className="acts">
-            <button className="btn btn-soft" onClick={() => setReviewStatus(r, "hidden")}>🙈 Hide review</button>
-            <button className="btn btn-green" onClick={() => setReviewStatus(r, "shown")}>✓ Keep it</button>
+            <button className="btn btn-soft" onClick={() => hideReview(r)}>🙈 Hide review</button>
+            <button className="btn btn-green" onClick={() => keepReview(r)}>✓ Keep it</button>
           </div>
         </div>
       ))}
+
+      {hidden.length > 0 && (
+        <>
+          <h3 className="ph-admin-sub">Hidden reviews ({hidden.length})</h3>
+          {hidden.map((r) => (
+            <div key={r.id} className="ph-admin-row">
+              <div className="who">
+                <b>{"★".repeat(r.stars)} · {r.userName}</b>
+                <small>“{r.text || "Stars only, no words"}”</small>
+                <small>About {nameOf(r.pharmacyId)} · hidden {r.checkedOn}</small>
+              </div>
+              <div className="acts">
+                <button className="btn btn-soft" onClick={() => showReview(r)}>↩ Show again</button>
+              </div>
+            </div>
+          ))}
+        </>
+      )}
     </section>
   );
 }

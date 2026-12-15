@@ -14,6 +14,8 @@ import { readDonorRecord, saveDonor } from "@/lib/donorStore";
 import { clearHold, setHold, useHolds } from "@/lib/moderationStore";
 import { notify } from "@/lib/notificationStore";
 import { usePharmacies } from "@/lib/pharmacy/pharmacyStore";
+import { useReportedReviews } from "@/lib/pharmacy/reviewStore";
+import { useCatalogRequests } from "@/lib/pharmacy/catalogRequests";
 import { formatDate, todayISO } from "@/lib/dates";
 import { formatRs } from "@/lib/format";
 
@@ -29,6 +31,8 @@ export default function AdminDashboard({ applications, patients }) {
   const { user } = useAuth();
   const holds = useHolds();
   const pharmacies = usePharmacies();
+  const reportedReviews = useReportedReviews();
+  const catalogRequests = useCatalogRequests().filter((r) => r.status === "open");
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [tab, setTab] = useState("patients");
   const [dialog, setDialog] = useState(null);
@@ -67,6 +71,8 @@ export default function AdminDashboard({ applications, patients }) {
     .filter(({ record }) => record?.status === "removed");
   const newDonors = donorAccounts.filter(({ record }) => record.verified === false);
   const newPharmacies = pharmacies.filter((p) => p.status === "pending");
+  // everything waiting in the Pharmacies tab
+  const pharmacyTasks = newPharmacies.length + catalogRequests.length + reportedReviews.length;
 
   // ---------- campaign actions ----------
   // TODO: PATCH /api/admin/campaigns/{id} — the backend also records which admin did it, for the audit log
@@ -128,6 +134,7 @@ export default function AdminDashboard({ applications, patients }) {
     ["Campaigns on hold", Object.values(holds).filter((h) => h.status === "paused").length],
     ["Donors to verify", newDonors.length],
     ["Pharmacies to verify", newPharmacies.length],
+    ["Reviews to check", reportedReviews.length],
   ];
 
   return (
@@ -146,7 +153,7 @@ export default function AdminDashboard({ applications, patients }) {
           🩸 Donors {newDonors.length > 0 && <span className="dr-count">{newDonors.length}</span>}
         </button>
         <button role="tab" aria-selected={tab === "pharmacies"} className={tab === "pharmacies" ? "on" : ""} onClick={() => setTab("pharmacies")}>
-          🏪 Pharmacies {newPharmacies.length > 0 && <span className="dr-count">{newPharmacies.length}</span>}
+          🏪 Pharmacies {pharmacyTasks > 0 && <span className="dr-count">{pharmacyTasks}</span>}
         </button>
       </div>
 
