@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { DEMO_ACCOUNTS } from "./demoAuth";
+import { notificationHref } from "./notificationLinks";
 
 // Demo mode: each user's notifications are saved in localStorage.
 // TODO: GET /api/notifications — later urgent blood requests can also go out by SMS
@@ -52,13 +53,14 @@ function saveList(userId, list) {
   listeners.forEach((fn) => fn());
 }
 
-export function notify(userId, type, params = {}, href = "/profile") {
+export function notify(userId, type, params = {}, href) {
   if (!userId) return;
   const note = {
     id: `n${Date.now()}${Math.random().toString(36).slice(2, 6)}`,
     type,
     params,
-    href,
+    // a link passed in wins; otherwise the page for this type, then the profile
+    href: href ?? notificationHref({ type, params }) ?? "/profile",
     date: new Date().toISOString(),
     read: false,
   };
@@ -66,13 +68,17 @@ export function notify(userId, type, params = {}, href = "/profile") {
   saveList(userId, [note, ...JSON.parse(readRaw(userId))].slice(0, 50));
 }
 
-export function notifyAdmins(type, params = {}, href = "/admin") {
-  DEMO_ACCOUNTS.filter((a) => a.role === "admin").forEach((a) => notify(a.id, type, params, href));
+export function notifyAdmins(type, params = {}, href) {
+  DEMO_ACCOUNTS.filter((a) => a.role === "admin").forEach((a) => notify(a.id, type, params, href ?? notificationHref({ type, params }) ?? "/admin"));
 }
 
 export function useNotifications(userId) {
   const raw = useSyncExternalStore(subscribe, () => (userId ? readRaw(userId) : null), () => null);
-  const items = useMemo(() => (raw ? JSON.parse(raw) : []), [raw]);
+  // notifications saved before the link list existed get their right page here too
+  const items = useMemo(
+    () => (raw ? JSON.parse(raw) : []).map((n) => ({ ...n, href: notificationHref(n) ?? n.href })),
+    [raw]
+  );
   const unread = items.filter((n) => !n.read).length;
 
   const markRead = useCallback(

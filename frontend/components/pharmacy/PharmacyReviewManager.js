@@ -20,7 +20,7 @@ function ReplyBox({ review }) {
     e.preventDefault();
     if (!text.trim()) return;
     replyToReview(review, text);
-    if (review.userId) notify(review.userId, "review_reply");
+    if (review.userId) notify(review.userId, "review_reply", { pharmacyId: review.pharmacyId });
     setEditing(false);
   };
 
