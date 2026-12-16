@@ -12,6 +12,7 @@ import MedicineImage from "./MedicineImage";
 import PharmacyRating from "./PharmacyRating";
 import PharmacyReviews from "./PharmacyReviews";
 import AddToCart from "./AddToCart";
+import MedicineQA from "./MedicineQA";
 import { OpenBadge } from "./PharmacyPublicView";
 
 const OTHERS_SHOWN = 5;
@@ -104,6 +105,8 @@ export default function OfferDetail({ medicineId, pharmacyId }) {
 
         <PharmacyReviews pharmacy={pharmacy} limit={3} />
       </div>
+
+      <MedicineQA medicine={medicine} pharmacy={pharmacy} />
 
       {others.length > 0 && (
         <section className="med-group">

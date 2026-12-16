@@ -16,6 +16,7 @@ const TOOLS = [
   { icon: "💊", label: "ph_tool_stock", href: "/pharmacy/stock" },
   { icon: "📦", label: "ph_tool_orders", href: "/pharmacy/orders" },
   { icon: "⭐", label: "ph_tool_reviews", href: "/pharmacy/reviews" },
+  { icon: "💬", label: "ph_tool_questions", href: "/pharmacy/questions" },
 ];
 
 const DETAILS = [

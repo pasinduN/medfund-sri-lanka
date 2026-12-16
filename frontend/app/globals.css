@@ -1080,3 +1080,29 @@ main{animation:fade .35s ease}
   .ph-page{padding:0!important}
   .receipt{border:0;max-width:none;color:#000;background:#fff}
 }
+/* ---------- Questions & answers ---------- */
+.qa-panel{margin-top:18px;display:grid;gap:12px}
+.qa-panel h3{display:flex;align-items:center;gap:8px;margin:0}
+.qa-panel > .hint{margin:0}
+.qa-form{display:grid;gap:8px}
+.qa-form label{font-weight:700}
+.qa-form textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;resize:vertical}
+.qa-form textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.qa-form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.qa-form-foot .hint{margin:0}
+.qa-list{list-style:none;margin:0;padding:0;display:grid}
+.qa-item{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.qa-q,.qa-a{display:flex;gap:10px;margin:0;align-items:flex-start;line-height:1.5}
+.qa-q small,.qa-a small{display:block;margin-top:2px;color:var(--muted);font-size:.78rem}
+.qa-q{font-weight:600}
+.qa-a{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--green) 7%,var(--card))}
+.qa-mark{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:.78rem;font-weight:800;color:#fff}
+.qa-mark.q{background:var(--blue)}
+.qa-mark.a{background:var(--green)}
+.qa-wait{margin:0 0 0 34px;font-size:.85rem;color:var(--muted)}
+.qa-del{justify-self:start;margin-left:34px;font-size:.82rem}
+.qa-none,.qa-login{margin:0}
+.pq-card{display:grid;gap:10px}
+.pq-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:700}
+.pq-head small{color:var(--muted);font-weight:400}
+.pq-dismiss{justify-self:start;font-size:.85rem}

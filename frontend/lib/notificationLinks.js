@@ -11,6 +11,7 @@ const LINKS = {
   pharmacy_restored: () => "/pharmacy",
   catalog_added: () => "/pharmacy/stock",
   catalog_dismissed: () => "/pharmacy/stock",
+  new_question: () => "/pharmacy/questions",
 
   // customer
   order_accepted: (p) => `/orders/${p.id}`,
@@ -18,6 +19,7 @@ const LINKS = {
   order_ready: (p) => `/orders/${p.id}`,
   order_on_the_way: (p) => `/orders/${p.id}`,
   order_completed: (p) => `/orders/${p.id}`,
+  question_answered: (p) => `/medicines/${p.medicineId}/${p.pharmacyId}#qa`,
   review_reply: (p) => (p.pharmacyId ? `/pharmacies/${p.pharmacyId}#reviews` : "/orders"),
 
   // admin
