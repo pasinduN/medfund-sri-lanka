@@ -1021,3 +1021,62 @@ main{animation:fade .35s ease}
   .add-cart .qty{flex:1 1 100%;justify-content:space-between}
   .add-cart .btn{flex:1 1 0;justify-content:center}
 }
+/* ---------- Ticked cart, pharmacy orders & receipt ---------- */
+.cart-tick{width:20px;height:20px;flex:none;accent-color:var(--green);cursor:pointer}
+.cart-all{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px;font-weight:700;cursor:pointer}
+.cart-all .hint{flex:1 1 100%;margin:0;font-weight:400}
+.cart-group-head{display:flex;align-items:center;gap:10px}
+.mo-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.po-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.po-empty{margin-top:18px}
+.po-card{display:grid;gap:12px}
+.po-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px}
+.po-head small{display:block;margin-top:4px;color:var(--muted)}
+.po-total{font-size:1.2rem;color:var(--blue-deep,var(--blue))}
+.po-body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.po-body p{margin:0 0 8px}
+.po-who a{font-weight:700}
+.po-rx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--blue) 5%,var(--card))}
+.po-rx summary{cursor:pointer;font-weight:700;color:var(--blue-deep,var(--blue))}
+.po-rx img{display:block;width:100%;margin:10px 0 6px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.po-rx a{font-size:.85rem}
+.po-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.po-rx-check{flex:1 1 100%;font-weight:600}
+.po-reject{display:grid;gap:10px;padding:12px;border:1px dashed var(--urgent);border-radius:12px}
+.po-reject label{display:grid;gap:6px;font-weight:600}
+.po-reject select{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+.po-out{border:0;margin:0;padding:0;display:grid;gap:6px}
+.po-out legend{font-weight:600;margin-bottom:4px}
+.po-receipt{justify-self:start}
+.rc-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.receipt{max-width:640px;margin:0 auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:grid;gap:16px}
+.rc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:2px solid var(--blue)}
+.rc-brand{display:block;font-size:1.5rem;color:var(--blue-deep,var(--blue))}
+.rc-top small{color:var(--muted)}
+.rc-paid,.rc-due{padding:4px 12px;border-radius:999px;font-weight:800;font-size:.85rem}
+.rc-paid{background:var(--green-soft);color:var(--green)}
+.rc-due{background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue-deep,var(--blue))}
+.rc-shop{display:grid;gap:2px;font-size:.9rem}
+.rc-shop b{font-size:1.05rem}
+.rc-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0;font-size:.88rem}
+.rc-meta dt{color:var(--muted);font-size:.78rem}
+.rc-meta dd{margin:0;font-weight:600}
+.rc-items{width:100%;border-collapse:collapse;font-size:.9rem}
+.rc-items th{text-align:left;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 4px}
+.rc-items td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.rc-items td small{display:block;color:var(--muted);font-size:.75rem}
+.rc-items th:not(:first-child),.rc-items td:not(:first-child){text-align:right;white-space:nowrap}
+.rc-note,.rc-thanks{margin:0;font-size:.85rem;color:var(--muted)}
+.rc-thanks{text-align:center}
+@media (max-width:700px){
+  .po-body{grid-template-columns:1fr}
+  .receipt{padding:18px}
+  .rc-meta{grid-template-columns:1fr}
+}
+/* print only the receipt */
+@media print{
+  header,footer,.drawer,.scrim,.rc-tools{display:none!important}
+  body{background:#fff!important}
+  .ph-page{padding:0!important}
+  .receipt{border:0;max-width:none;color:#000;background:#fff}
+}

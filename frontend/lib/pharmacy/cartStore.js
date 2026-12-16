@@ -1,5 +1,6 @@
 // The cart lives in this browser, so people can fill it before logging in.
-// Each line is one medicine from one pharmacy: { medicineId, pharmacyId, qty }.
+// Each line is one medicine from one pharmacy: { medicineId, pharmacyId, qty, selected }.
+// Only ticked (selected) lines go to checkout; the rest wait in the cart.
 // TODO: with the backend, save the logged-in user's cart on the server too
 import { useMemo, useSyncExternalStore } from "react";
 import { MAX_QTY } from "./orderConfig";
@@ -44,13 +45,16 @@ function subscribe(callback) {
 }
 
 const same = (a, b) => a.medicineId === b.medicineId && a.pharmacyId === b.pharmacyId;
+
+// lines saved before ticking existed count as ticked
+export const isSelected = (line) => line.selected !== false;
 const clamp = (qty) => Math.max(1, Math.min(MAX_QTY, Math.round(qty)));
 
 export function addToCart(medicineId, pharmacyId, qty = 1) {
   const lines = parse(readRaw());
   const existing = lines.find((l) => same(l, { medicineId, pharmacyId }));
-  if (existing) existing.qty = clamp(existing.qty + qty);
-  else lines.push({ medicineId, pharmacyId, qty: clamp(qty) });
+  if (existing) Object.assign(existing, { qty: clamp(existing.qty + qty), selected: true });
+  else lines.push({ medicineId, pharmacyId, qty: clamp(qty), selected: true });
   return write(lines);
 }
 
@@ -60,8 +64,20 @@ export const setCartQty = (medicineId, pharmacyId, qty) =>
 export const removeFromCart = (medicineId, pharmacyId) =>
   write(parse(readRaw()).filter((l) => !same(l, { medicineId, pharmacyId })));
 
-// After an order is placed, only that pharmacy's lines leave the cart
-export const clearPharmacyFromCart = (pharmacyId) => write(parse(readRaw()).filter((l) => l.pharmacyId !== pharmacyId));
+export const setLineSelected = (medicineId, pharmacyId, selected) =>
+  write(parse(readRaw()).map((l) => (same(l, { medicineId, pharmacyId }) ? { ...l, selected } : l)));
+
+// Tick or untick many lines at once: one pharmacy's, or the whole cart when pharmacyId is null
+export const setManySelected = (pharmacyId, selected, medicineIds) =>
+  write(
+    parse(readRaw()).map((l) =>
+      (pharmacyId === null || l.pharmacyId === pharmacyId) && (!medicineIds || medicineIds.includes(l.medicineId)) ? { ...l, selected } : l,
+    ),
+  );
+
+// After an order is placed, only the medicines that were ordered leave the cart
+export const removeOrderedFromCart = (pharmacyId, medicineIds) =>
+  write(parse(readRaw()).filter((l) => !(l.pharmacyId === pharmacyId && medicineIds.includes(l.medicineId))));
 
 export function useCart() {
   const raw = useSyncExternalStore(subscribe, readRaw, () => "");

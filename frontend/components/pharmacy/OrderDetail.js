@@ -67,6 +67,14 @@ export default function OrderDetail({ orderId }) {
           {order.status === "placed" && (
             <button className="btn btn-soft mo-cancel" onClick={cancel}>{t("mo_cancel")}</button>
           )}
+          <div className="mo-links">
+            {["accepted", "ready", "on_the_way", "completed"].includes(order.status) && (
+              <Link className="btn btn-soft" href={`/orders/${order.id}/receipt`}>🧾 {t("rc_open")}</Link>
+            )}
+            {order.status === "completed" && (
+              <Link className="btn btn-green" href={`/pharmacies/${order.pharmacyId}#reviews`}>⭐ {t("mo_rate")}</Link>
+            )}
+          </div>
         </div>
 
         <aside className="panel co-summary">

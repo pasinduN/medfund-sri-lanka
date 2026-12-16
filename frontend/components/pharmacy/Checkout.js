@@ -13,7 +13,7 @@ import { usePharmacies } from "@/lib/pharmacy/pharmacyStore";
 import { useAllStock } from "@/lib/pharmacy/stockStore";
 import { getMedicine, medicineName } from "@/lib/pharmacy/medicineCatalog";
 import { offersFor } from "@/lib/pharmacy/availability";
-import { clearPharmacyFromCart, useCart } from "@/lib/pharmacy/cartStore";
+import { isSelected, removeOrderedFromCart, useCart } from "@/lib/pharmacy/cartStore";
 import { MAX_QTY, PAYMENT_METHODS, itemsTotal, orderFees } from "@/lib/pharmacy/orderConfig";
 import { placeOrder } from "@/lib/pharmacy/orderStore";
 import { PHOTO_SIZES, shrinkPhoto } from "@/lib/pharmacy/photo";
@@ -100,8 +100,8 @@ function CheckoutForm({ pharmacy, items, user, fromCart }) {
     });
     if (!order) return setError(t("photo_err_full"));
 
-    // a "Buy now" order leaves the cart untouched
-    if (fromCart) clearPharmacyFromCart(pharmacy.id);
+    // a "Buy now" order leaves the cart untouched; otherwise only what was ordered leaves it
+    if (fromCart) removeOrderedFromCart(pharmacy.id, items.map((i) => i.medicine.id));
     if (pharmacy.accountId) notify(pharmacy.accountId, "new_order", { id: order.id });
     router.push(`/orders/${order.id}`);
   };
@@ -200,7 +200,7 @@ export default function Checkout({ pharmacyId, buyNow }) {
     // only lines that can still be bought here today, at today's price
     const chosen = buyNow
       ? [{ medicineId: buyNow.medicineId, qty: Math.max(1, Math.min(MAX_QTY, Math.round(buyNow.qty))) }]
-      : lines.filter((l) => l.pharmacyId === pharmacyId);
+      : lines.filter((l) => l.pharmacyId === pharmacyId && isSelected(l));
     const items = chosen
       .map((l) => {
         const medicine = getMedicine(l.medicineId);
