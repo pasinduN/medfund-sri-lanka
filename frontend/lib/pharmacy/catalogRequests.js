@@ -42,10 +42,17 @@ function subscribe(callback) {
   };
 }
 
+// A barcode is asked about only once per pharmacy, even after the admin dismissed it,
+// so a POS that sends its full list every day doesn't fill the admin's list again and again.
+// Without a barcode, the same name can be asked again once the old request is closed.
 const sameMedicine = (a, b) =>
-  a.pharmacyId === b.pharmacyId && a.status === "open" && `${a.brand}|${a.strength}|${a.barcode}`.toLowerCase() === `${b.brand}|${b.strength}|${b.barcode}`.toLowerCase();
+  a.pharmacyId === b.pharmacyId &&
+  (a.barcode && b.barcode
+    ? a.barcode.toLowerCase() === b.barcode.toLowerCase()
+    : a.status === "open" && `${a.brand}|${a.strength}|${a.barcode}`.toLowerCase() === `${b.brand}|${b.strength}|${b.barcode}`.toLowerCase());
 
 // Skips medicines this pharmacy already asked about. Returns how many were new.
+// source: "manual" | "file" | "pos" — where the request came from
 export function addCatalogRequests(pharmacy, rows) {
   const list = parse(readRaw());
   const fresh = rows
@@ -59,10 +66,12 @@ export function addCatalogRequests(pharmacy, rows) {
       barcode: row.barcode ?? "",
       form: row.form ?? "",
       pack: row.pack ?? "",
+      source: row.source ?? "manual",
       sentOn: todayISO(),
       status: "open",
     }))
-    .filter((request) => !list.some((existing) => sameMedicine(existing, request)));
+    // also skip repeats inside this one batch
+    .filter((request, i, all) => ![...list, ...all.slice(0, i)].some((existing) => sameMedicine(existing, request)));
   write([...list, ...fresh]);
   return fresh.length;
 }

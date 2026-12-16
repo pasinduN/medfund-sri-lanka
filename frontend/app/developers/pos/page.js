@@ -27,6 +27,7 @@ const RESPONSE = `HTTP 200
   "updated": 2,
   "markedOut": 0,
   "unknown": [],
+  "requested": 0,
   "confirmedAt": "2026-12-16T10:45:00.000Z"
 }`;
 
@@ -40,6 +41,7 @@ const FIELDS = [
   ["items", "array, required", `1 to ${POS_API.maxItems} items.`],
   ["items[].barcode", "string", "The pack's barcode. Preferred way to say which medicine it is."],
   ["items[].medicineId", "string", "MedFund's medicine id, if you don't have a barcode."],
+  ["items[].name", "string, optional", "The product name in your POS. Helps MedFund add a barcode it doesn't know yet."],
   ["items[].price", "number, required", "Selling price per pack in LKR, above 0."],
   ["items[].inStock", "boolean, required", "true if the shop has it now."],
 ];
@@ -90,7 +92,11 @@ export default function PosApiPage() {
       <p>Answer:</p>
       <pre className="pos-result ok">{RESPONSE}</pre>
       <ul>
-        <li><code>unknown</code> lists barcodes MedFund doesn&apos;t have yet. They are skipped, the rest are saved. The pharmacy can ask MedFund to add them.</li>
+        <li>
+          <code>unknown</code> lists barcodes MedFund doesn&apos;t have yet. They are skipped and the rest are saved.
+          MedFund asks its team to add each new barcode once (<code>requested</code> is how many were new this time).
+          Once added, the next update puts it in the pharmacy&apos;s list — no extra work for anyone. Send <code>name</code> to make this faster.
+        </li>
         <li>Sending the same request twice is safe; the result is the same.</li>
       </ul>
       <pre className="pos-result">{CURL}</pre>

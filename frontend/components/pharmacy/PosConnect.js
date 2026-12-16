@@ -137,6 +137,7 @@ function History({ log }) {
           </table>
         </div>
       )}
+      <p className="hint pos-note">ℹ️ {t("pos_unknown_note")}</p>
     </section>
   );
 }

@@ -6,6 +6,8 @@ import { allPharmacies, canSell } from "./pharmacyStore";
 import { pharmacyStock, updateStock } from "./stockStore";
 import { findKey, isActive, recordSync } from "./posKeys";
 import { POS_API } from "./posConfig";
+import { addCatalogRequests } from "./catalogRequests";
+import { notifyAdmins } from "@/lib/notificationStore";
 
 const byBarcode = Object.fromEntries(MEDICINES.map((m) => [m.barcode, m]));
 const byId = Object.fromEntries(MEDICINES.map((m) => [m.id, m]));
@@ -16,7 +18,7 @@ const reply = (status, body) => ({ status, body });
 function readItem(item, index) {
   if (!item || typeof item !== "object") return [null, { index, error: "item must be an object" }];
   const medicine = byBarcode[item.barcode] ?? byId[item.medicineId];
-  if (!medicine) return [null, { index, unknown: item.barcode ?? item.medicineId ?? null }];
+  if (!medicine) return [null, { index, unknown: item.barcode ?? item.medicineId ?? null, name: typeof item.name === "string" ? item.name.trim().slice(0, 80) : "" }];
   if (typeof item.price !== "number" || !(item.price > 0) || item.price > 1000000) {
     return [null, { index, error: "price must be a number above 0" }];
   }
@@ -41,11 +43,14 @@ export async function handleStockPush({ authorization, body }) {
   const changes = [];
   const errors = [];
   const unknown = [];
+  const unknownRows = [];
   body.items.forEach((item, index) => {
     const [change, problem] = readItem(item, index);
     if (change) changes.push(change);
-    else if (problem.unknown !== undefined) unknown.push(problem.unknown);
-    else errors.push(problem);
+    else if (problem.unknown !== undefined) {
+      unknown.push(problem.unknown);
+      if (item.barcode) unknownRows.push({ brand: problem.name, strength: "", barcode: String(item.barcode), source: "pos" });
+    } else errors.push(problem);
   });
   // a request with bad items changes nothing, so the list never ends up half-updated
   if (errors.length) return reply(422, { error: "invalid_items", items: errors });
@@ -64,7 +69,12 @@ export async function handleStockPush({ authorization, body }) {
 
   if (!updateStock(pharmacy.id, changes, "pos")) return reply(503, { error: "try_again", message: "Couldn't save. Try again shortly." });
 
-  const result = { received: body.items.length, updated: changes.length - markedOut, markedOut, unknown };
+  // Barcodes MedFund doesn't know go to the admin to add to the medicine list,
+  // so the pharmacy doesn't have to ask for each one by hand
+  const requested = unknownRows.length ? addCatalogRequests(pharmacy, unknownRows) : 0;
+  if (requested > 0) notifyAdmins("catalog_request", { name: pharmacy.name, count: requested });
+
+  const result = { received: body.items.length, updated: changes.length - markedOut, markedOut, unknown: [...new Set(unknown)], requested };
   recordSync({ pharmacyId: pharmacy.id, keyId: key.id, keyName: key.name, ...result });
   return reply(200, { ok: true, ...result, confirmedAt: new Date().toISOString() });
 }

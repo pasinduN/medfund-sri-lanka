@@ -1038,6 +1038,7 @@ export const dictionary = {
   pos_try: { en: "Try it without a POS", si: "POS එකක් නැතුව try කරන්න", ta: "POS இல்லாமல் முயன்று பாருங்கள்" },
   pos_try_p: { en: "Send what a POS would send and see MedFund's answer. This really updates your stock.", si: "POS එකක් යවන දේම යවලා MedFund දෙන උත්තරේ බලන්න. මේකෙන් ඔබේ stock එක ඇත්තටම update වෙනවා.", ta: "POS அனுப்புவதையே அனுப்பி MedFund இன் பதிலைப் பாருங்கள். இது உண்மையாகவே உங்கள் இருப்பைப் புதுப்பிக்கும்." },
   pos_try_send: { en: "Send", si: "යවන්න", ta: "அனுப்பு" },
+    pos_unknown_note: { en: "Barcodes MedFund doesn't know yet are sent to our team to add. Once added, they join your list on the next update by themselves.", si: "MedFund තාම දන්නේ නැති barcodes අපේ team එකට එකතු කරන්න ඉබේම යවනවා. එකතු කළාට පස්සේ ඊළඟ update එකේදී ඒවා ඔබේ list එකට ඉබේම එනවා.", ta: "MedFund அறியாத பார்கோடுகள் சேர்ப்பதற்காக எங்கள் குழுவுக்குத் தானாக அனுப்பப்படும். சேர்த்த பின், அடுத்த புதுப்பிப்பில் அவை தானாக உங்கள் பட்டியலில் சேரும்." },
 };
 
 export function translate(key, lang) {
