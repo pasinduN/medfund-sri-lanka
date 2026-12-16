@@ -1106,3 +1106,44 @@ main{animation:fade .35s ease}
 .pq-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:700}
 .pq-head small{color:var(--muted);font-weight:400}
 .pq-dismiss{justify-self:start;font-size:.85rem}
+
+/* ---------- POS connection & API page ---------- */
+.pos-page{display:grid;gap:16px}
+.pos-page h3{margin-top:0}
+.pos-intro p{margin:0 0 10px}
+.pos-state{font-weight:700;color:var(--muted)}
+.pos-state.on{color:var(--green)}
+.pos-steps{margin:0 0 14px;padding-left:20px;display:grid;gap:6px}
+.pos-keys{list-style:none;margin:0 0 14px;padding:0;display:grid}
+.pos-key{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.pos-key small{display:block;margin-top:3px;color:var(--muted);font-size:.8rem}
+.pos-key code,.dev-doc code{font-size:.85em;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+.pos-key.off{opacity:.6}
+.pos-off{font-size:.85rem;font-weight:700;color:var(--muted)}
+.pos-new{display:grid;gap:6px}
+.pos-new label,.pos-try label{font-weight:700}
+.pos-new-row{display:flex;flex-wrap:wrap;gap:8px}
+.pos-new-row input{flex:1 1 200px}
+.pos-new input,.pos-try input,.pos-try textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+.pos-try textarea{font-family:ui-monospace,Consolas,monospace;font-size:.82rem}
+.pos-reveal{display:grid;gap:10px;margin-bottom:14px;padding:14px;border:2px solid var(--green);border-radius:14px;background:var(--green-soft)}
+.pos-reveal .form-error{margin:0}
+.pos-secret{display:block;padding:10px;border-radius:10px;background:var(--card);font-size:.85rem;word-break:break-all;user-select:all}
+.pos-table-wrap{overflow-x:auto}
+.pos-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.pos-table th{text-align:left;font-size:.78rem;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+.pos-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pos-page .pos-table td:first-child{white-space:nowrap}
+.pos-try{display:grid;gap:8px}
+.pos-try summary{cursor:pointer;font-weight:700;color:var(--blue-deep,var(--blue))}
+.pos-try[open]{gap:10px}
+.pos-try .btn{justify-self:start}
+.pos-result{margin:0;padding:12px;border-radius:12px;overflow-x:auto;font-size:.8rem;line-height:1.5;background:#0f1b2d;color:#e6eefb;white-space:pre}
+.pos-result.ok{border-left:4px solid var(--green)}
+.pos-result.bad{border-left:4px solid var(--urgent)}
+.dev-doc{max-width:860px}
+.dev-doc h1{margin:4px 0 10px}
+.dev-doc h2{margin:28px 0 10px;font-size:1.2rem}
+.dev-doc ul{padding-left:20px;display:grid;gap:6px}
+.dev-doc pre{margin:10px 0}
+.dev-table{margin:10px 0;display:block;overflow-x:auto}

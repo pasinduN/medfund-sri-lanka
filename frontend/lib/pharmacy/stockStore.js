@@ -89,6 +89,9 @@ export function updateStock(pharmacyId, changes, source) {
   return true;
 }
 
+// One pharmacy's list right now, for code outside React (like the POS API)
+export const pharmacyStock = (pharmacyId) => merge(readRaw())[pharmacyId] ?? EMPTY;
+
 export const confirmStock = (pharmacyId) => updateStock(pharmacyId, [], "confirm");
 
 export function useAllStock() {
