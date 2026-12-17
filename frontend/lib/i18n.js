@@ -734,29 +734,6 @@ export const dictionary = {
     // ---------- Medicine search ----------
   nav_medicines: { en: "Find medicines", si: "බෙහෙත් හොයන්න", ta: "மருந்து தேடல்" },
   ms_title: { en: "Find a medicine", si: "බෙහෙතක් හොයන්න", ta: "மருந்தைத் தேடுங்கள்" },
-  ms_sub: { en: "See which verified pharmacies have it in stock, and the price.", si: "ඒ බෙහෙත stock තියෙන තහවුරු කළ ෆාමසි සහ මිල බලන්න.", ta: "எந்தச் சரிபார்க்கப்பட்ட மருந்தகங்களில் இருப்பு உள்ளது, விலை என்ன என்று பாருங்கள்." },
-  ms_search_ph: { en: "Medicine name, e.g. Clexane", si: "බෙහෙතේ නම, උදා: Clexane", ta: "மருந்தின் பெயர், எ.கா. Clexane" },
-  ms_type_hint: { en: "Type the name written on your prescription or on the box.", si: "බෙහෙත් තුන්ඩුවේ හෝ පෙට්ටියේ ලියලා තියෙන නම type කරන්න.", ta: "மருந்துச்சீட்டில் அல்லது பெட்டியில் உள்ள பெயரை உள்ளிடவும்." },
-  ms_no_match: { en: "We couldn't find that medicine. Check the spelling, or try the generic name.", si: "ඒ බෙහෙත හොයාගන්න බැරි වුණා. අකුරු බලන්න, නැත්නම් generic නමෙන් හොයන්න.", ta: "அந்த மருந்தைக் கண்டறிய முடியவில்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும் அல்லது பொதுப் பெயரில் தேடவும்." },
-  ms_available_n: { en: "In stock at {n} pharmacies", si: "ෆාමසි {n}ක stock තියෙනවා", ta: "{n} மருந்தகங்களில் இருப்பு உள்ளது" },
-  ms_available_none: { en: "Not in stock right now", si: "දැනට stock නෑ", ta: "தற்போது இருப்பு இல்லை" },
-  ms_back: { en: "← Search another medicine", si: "← වෙන බෙහෙතක් හොයන්න", ta: "← வேறு மருந்தைத் தேடு" },
-  ms_rx_note: { en: "Prescription needed. You'll upload a photo of it when you order.", si: "බෙහෙත් තුන්ඩුව ඕන. Order කරද්දී ඒකේ photo එකක් upload කරන්න පුළුවන්.", ta: "மருந்துச்சீட்டு தேவை. ஆர்டர் செய்யும் போது அதன் புகைப்படத்தைப் பதிவேற்றுவீர்கள்." },
-  ms_controlled_note: { en: "This medicine can't be ordered online. Take your prescription to the pharmacy.", si: "මේ බෙහෙත online order කරන්න බෑ. ඔබේ බෙහෙත් තුන්ඩුව අරගෙන ෆාමසියට යන්න.", ta: "இந்த மருந்தை ஆன்லைனில் ஆர்டர் செய்ய முடியாது. உங்கள் மருந்துச்சீட்டுடன் மருந்தகத்திற்குச் செல்லுங்கள்." },
-  ms_sort: { en: "Sort", si: "පිළිවෙළ", ta: "வரிசைப்படுத்து" },
-  ms_sort_price: { en: "Lowest price first", si: "අඩුම මිල මුලින්", ta: "குறைந்த விலை முதலில்" },
-  ms_sort_open: { en: "Open now first", si: "දැන් විවෘත ඒවා මුලින්", ta: "இப்போது திறந்திருப்பவை முதலில்" },
-  ms_in_district: { en: "Pharmacies in {district}", si: "{district} වල ෆාමසි", ta: "{district} இல் உள்ள மருந்தகங்கள்" },
-  ms_deliver_from: { en: "🚚 Deliver to {district} from other districts", si: "🚚 වෙන දිස්ත්‍රික්ක වලින් {district} වලට delivery කරන ෆාමසි", ta: "🚚 பிற மாவட்டங்களிலிருந்து {district} க்கு டெலிவரி" },
-  ms_none_here: { en: "No pharmacy in or delivering to {district} has this in stock right now. Try All of Sri Lanka.", si: "දැනට {district} වල හෝ {district} වලට delivery කරන කිසිම ෆාමසියක මේක stock නෑ. \"සම්පූර්ණ ලංකාව\" තෝරලා බලන්න.", ta: "தற்போது {district} இல் அல்லது அங்கு டெலிவரி செய்யும் எந்த மருந்தகத்திலும் இருப்பு இல்லை. இலங்கை முழுவதும் தேடுங்கள்." },
-  ms_none: { en: "No pharmacy on MedFund has this in stock right now.", si: "දැනට MedFund එකේ කිසිම ෆාමසියක මේක stock නෑ.", ta: "தற்போது MedFund இல் எந்த மருந்தகத்திலும் இருப்பு இல்லை." },
-  ms_out_more: { en: "Out of stock at {n} more pharmacies.", si: "තව ෆාමසි {n}ක stock ඉවරයි.", ta: "மேலும் {n} மருந்தகங்களில் இருப்பு இல்லை." },
-  ms_stale: { en: "Stock not confirmed for {n} days. Call before you go.", si: "දවස් {n}කින් stock තහවුරු කරලා නෑ. යන්න කලින් call කරන්න.", ta: "{n} நாட்களாக இருப்பு உறுதிப்படுத்தப்படவில்லை. செல்வதற்கு முன் அழைக்கவும்." },
-  ms_show_more: { en: "Show more", si: "තව පෙන්වන්න", ta: "மேலும் காட்டு" },
-  ms_call: { en: "📞 Call", si: "📞 Call කරන්න", ta: "📞 அழை" },
-    // ---------- Medicine search ----------
-  nav_medicines: { en: "Find medicines", si: "බෙහෙත් හොයන්න", ta: "மருந்து தேடல்" },
-  ms_title: { en: "Find a medicine", si: "බෙහෙතක් හොයන්න", ta: "மருந்தைத் தேடுங்கள்" },
   ms_sub: { en: "See which verified pharmacies have it, the price, and how far they are.", si: "ඒ බෙහෙත තියෙන තහවුරු කළ ෆාමසි, මිල සහ කොච්චර දුරද කියලා බලන්න.", ta: "எந்தச் சரிபார்க்கப்பட்ட மருந்தகங்களில் உள்ளது, விலை, எவ்வளவு தூரம் என்று பாருங்கள்." },
   ms_search_ph: { en: "Medicine name, e.g. Panadol", si: "බෙහෙතේ නම, උදා: Panadol", ta: "மருந்தின் பெயர், எ.கா. Panadol" },
   ms_none_found: { en: "No pharmacy on MedFund has this in stock right now. Check the spelling, or try the generic name.", si: "දැනට MedFund එකේ කිසිම ෆාමසියක මේක stock නෑ. අකුරු බලන්න, නැත්නම් generic නමෙන් හොයන්න.", ta: "தற்போது MedFund இல் எந்த மருந்தகத்திலும் இருப்பு இல்லை. எழுத்துப்பிழையைச் சரிபார்க்கவும் அல்லது பொதுப் பெயரில் தேடவும்." },
@@ -775,7 +752,6 @@ export const dictionary = {
   od_sold_by: { en: "Sold by", si: "විකුණන්නේ", ta: "விற்பனையாளர்" },
   od_view_pharmacy: { en: "View pharmacy", si: "ෆාමසිය බලන්න", ta: "மருந்தகத்தைப் பார்" },
   od_reviews: { en: "Ratings & reviews", si: "Ratings සහ reviews", ta: "மதிப்பீடுகள் & விமர்சனங்கள்" },
-  od_reviews_soon: { en: "Reviews from customers who bought here will show here soon.", si: "මෙතනින් ගත්ත අයගේ reviews ළඟදීම මෙතන පේනවා.", ta: "இங்கு வாங்கிய வாடிக்கையாளர்களின் விமர்சனங்கள் விரைவில் இங்கே தோன்றும்." },
   od_others: { en: "Other pharmacies with this medicine", si: "මේ බෙහෙත තියෙන වෙනත් ෆාමසි", ta: "இந்த மருந்து உள்ள பிற மருந்தகங்கள்" },
     // ---------- Medicine browsing ----------
   ms_browse_title: { en: "Available now", si: "දැන් ලබාගත හැකි බෙහෙත්", ta: "இப்போது கிடைப்பவை" },
@@ -1038,7 +1014,7 @@ export const dictionary = {
   pos_try: { en: "Try it without a POS", si: "POS එකක් නැතුව try කරන්න", ta: "POS இல்லாமல் முயன்று பாருங்கள்" },
   pos_try_p: { en: "Send what a POS would send and see MedFund's answer. This really updates your stock.", si: "POS එකක් යවන දේම යවලා MedFund දෙන උත්තරේ බලන්න. මේකෙන් ඔබේ stock එක ඇත්තටම update වෙනවා.", ta: "POS அனுப்புவதையே அனுப்பி MedFund இன் பதிலைப் பாருங்கள். இது உண்மையாகவே உங்கள் இருப்பைப் புதுப்பிக்கும்." },
   pos_try_send: { en: "Send", si: "යවන්න", ta: "அனுப்பு" },
-    pos_unknown_note: { en: "Barcodes MedFund doesn't know yet are sent to our team to add. Once added, they join your list on the next update by themselves.", si: "MedFund තාම දන්නේ නැති barcodes අපේ team එකට එකතු කරන්න ඉබේම යවනවා. එකතු කළාට පස්සේ ඊළඟ update එකේදී ඒවා ඔබේ list එකට ඉබේම එනවා.", ta: "MedFund அறியாத பார்கோடுகள் சேர்ப்பதற்காக எங்கள் குழுவுக்குத் தானாக அனுப்பப்படும். சேர்த்த பின், அடுத்த புதுப்பிப்பில் அவை தானாக உங்கள் பட்டியலில் சேரும்." },
+  pos_unknown_note: { en: "Barcodes MedFund doesn't know yet are sent to our team to add. Once added, they join your list on the next update by themselves.", si: "MedFund තාම දන්නේ නැති barcodes අපේ team එකට එකතු කරන්න ඉබේම යවනවා. එකතු කළාට පස්සේ ඊළඟ update එකේදී ඒවා ඔබේ list එකට ඉබේම එනවා.", ta: "MedFund அறியாத பார்கோடுகள் சேர்ப்பதற்காக எங்கள் குழுவுக்குத் தானாக அனுப்பப்படும். சேர்த்த பின், அடுத்த புதுப்பிப்பில் அவை தானாக உங்கள் பட்டியலில் சேரும்." },
 };
 
 export function translate(key, lang) {

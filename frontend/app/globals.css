@@ -1148,3 +1148,29 @@ main{animation:fade .35s ease}
 .dev-doc pre{margin:10px 0}
 .dev-table{margin:10px 0;display:block;overflow-x:auto}
 .pos-note{margin:12px 0 0}
+
+/* ---------- Phone & accessibility polish ---------- */
+/* easier to read: darker amber passes the 4.5:1 contrast rule */
+.ph-rating,.med-card-stale{color:#8a5a00!important}
+/* keyboard users can always see where they are */
+.ph-page :focus-visible,.dev-doc :focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+/* nothing inside a page is ever wider than the phone */
+.ph-page input,.ph-page select,.ph-page textarea{max-width:100%;box-sizing:border-box}
+.ph-page img{max-width:100%;height:auto}
+/* bigger tap targets (at least about 40px high) */
+.ph-page .linkbtn{min-height:40px;display:inline-flex;align-items:center}
+.ph-tools li:has(> a){padding:0}
+.ph-tools li > a{padding:12px 14px;min-height:44px}
+.cart-tick{width:24px;height:24px}
+/* long Sinhala/Tamil tab names scroll sideways instead of spilling off the screen */
+.ph-page .admin-tabs{overflow-x:auto;scrollbar-width:none;max-width:100%;box-sizing:border-box}
+.ph-page .admin-tabs::-webkit-scrollbar{display:none}
+.ph-page .admin-tabs button{flex:1 0 auto}
+@media (max-width:640px){
+  .ph-page .formgrid{grid-template-columns:1fr}
+  .ph-page .sec-head{flex-wrap:wrap;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .skeleton{animation:none}
+  html{scroll-behavior:auto}
+}

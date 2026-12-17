@@ -84,13 +84,13 @@ export default function PosApiPage() {
       </ul>
 
       <h2>2. Send stock — <code>POST {POS_API.stockPath}</code></h2>
-      <pre className="pos-result">{REQUEST}</pre>
+      <pre className="pos-result" tabIndex={0}>{REQUEST}</pre>
       <table className="pos-table dev-table">
         <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
         <tbody>{FIELDS.map(([f, type, text]) => <tr key={f}><td><code>{f}</code></td><td>{type}</td><td>{text}</td></tr>)}</tbody>
       </table>
       <p>Answer:</p>
-      <pre className="pos-result ok">{RESPONSE}</pre>
+      <pre className="pos-result ok" tabIndex={0}>{RESPONSE}</pre>
       <ul>
         <li>
           <code>unknown</code> lists barcodes MedFund doesn&apos;t have yet. They are skipped and the rest are saved.
@@ -99,7 +99,7 @@ export default function PosApiPage() {
         </li>
         <li>Sending the same request twice is safe; the result is the same.</li>
       </ul>
-      <pre className="pos-result">{CURL}</pre>
+      <pre className="pos-result" tabIndex={0}>{CURL}</pre>
 
       <h2>3. When to send</h2>
       <ul>

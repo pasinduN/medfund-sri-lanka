@@ -174,7 +174,7 @@ function TryIt({ stock }) {
       <textarea id="pos-try-body" rows={10} spellCheck={false} value={json} onChange={(e) => setJson(e.target.value)} />
       <button className="btn btn-blue" onClick={send}>{t("pos_try_send")}</button>
       {result && (
-        <pre className={`pos-result ${result.status === 200 ? "ok" : "bad"}`}>
+        <pre className={`pos-result ${result.status === 200 ? "ok" : "bad"}`} tabIndex={0} role="status">
           {`HTTP ${result.status}\n${JSON.stringify(result.body, null, 2)}`}
         </pre>
       )}
