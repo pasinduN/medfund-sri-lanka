@@ -21,7 +21,7 @@ export const dictionary = {
   },
   h1: {
     en: 'Help a verified patient<br>get the treatment<br>they <span class="hl">can\'t afford alone</span>.',
-    si: 'තහවුරු කළ රෝගියෙකුට<br>තනිව දරාගත නොහැකි<br><span class="hl">ප්‍රතිකාර සඳහා ඔබේ සහාය</span><br>ලබා දෙන්න.',
+    si: 'තහවුරු කළ රෝගියෙකුට,<br>තනිව දරාගත නොහැකි<br><span class="hl">ප්‍රතිකාර සඳහා ඔබේ සහාය</span><br>ලබා දෙන්න.',
     ta: 'சரிபார்க்கப்பட்ட நோயாளிக்கு<br>தனியாக செலவழிக்க முடியாத<br><span class="hl">சிகிச்சையைப் பெற</span><br>உதவுங்கள்.',
   },
   sub: {
@@ -1015,6 +1015,14 @@ export const dictionary = {
   pos_try_p: { en: "Send what a POS would send and see MedFund's answer. This really updates your stock.", si: "POS එකක් යවන දේම යවලා MedFund දෙන උත්තරේ බලන්න. මේකෙන් ඔබේ stock එක ඇත්තටම update වෙනවා.", ta: "POS அனுப்புவதையே அனுப்பி MedFund இன் பதிலைப் பாருங்கள். இது உண்மையாகவே உங்கள் இருப்பைப் புதுப்பிக்கும்." },
   pos_try_send: { en: "Send", si: "යවන්න", ta: "அனுப்பு" },
   pos_unknown_note: { en: "Barcodes MedFund doesn't know yet are sent to our team to add. Once added, they join your list on the next update by themselves.", si: "MedFund තාම දන්නේ නැති barcodes අපේ team එකට එකතු කරන්න ඉබේම යවනවා. එකතු කළාට පස්සේ ඊළඟ update එකේදී ඒවා ඔබේ list එකට ඉබේම එනවා.", ta: "MedFund அறியாத பார்கோடுகள் சேர்ப்பதற்காக எங்கள் குழுவுக்குத் தானாக அனுப்பப்படும். சேர்த்த பின், அடுத்த புதுப்பிப்பில் அவை தானாக உங்கள் பட்டியலில் சேரும்." },
+      // ---------- Installable app & offline ----------
+  pwa_install_label: { en: "MedFund app", si: "MedFund app එක", ta: "MedFund செயலி" },
+  pwa_install: { en: "Install", si: "Install කරන්න", ta: "நிறுவு" },
+  pwa_ios_hint: { en: "In Safari, tap Share ⬆ then \"Add to Home Screen\".", si: "Safari එකේ Share ⬆ ඔබලා \"Add to Home Screen\" ඔබන්න.", ta: "Safari இல் Share ⬆ ஐத் தட்டி \"Add to Home Screen\" ஐத் தேர்ந்தெடுங்கள்." },
+  pwa_offline: { en: "You're offline. Pages you opened before still work.", si: "ඔබ offline. කලින් බලපු පිටු තාමත් බලන්න පුළුවන්.", ta: "நீங்கள் இணையத்தில் இல்லை. முன்பு பார்த்த பக்கங்கள் இன்னும் வேலை செய்யும்." },
+  pwa_update: { en: "A new version of MedFund is ready.", si: "MedFund එකේ අලුත් version එකක් ලෑස්තියි.", ta: "MedFund இன் புதிய பதிப்பு தயார்." },
+  pwa_refresh: { en: "Refresh", si: "Refresh කරන්න", ta: "புதுப்பி" },
+  pwa_later: { en: "Later", si: "පස්සේ", ta: "பின்னர்" },
 };
 
 export function translate(key, lang) {

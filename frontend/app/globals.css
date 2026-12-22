@@ -1174,3 +1174,48 @@ main{animation:fade .35s ease}
   .skeleton{animation:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Phone fixes for medicine & pharmacy pages ---------- */
+/* .ph-page's own padding had removed .wrap's side space, so pages touched the screen edge */
+@media (max-width:1180px){
+  .wrap.ph-page{padding-left:22px;padding-right:22px}
+}
+@media (max-width:640px){
+  .wrap.ph-page{padding:18px 14px 56px}
+  .ph-page .sec-head h2{font-size:1.4rem}
+  /* district and search on one short row */
+  .ph-filters{flex-wrap:nowrap;gap:8px;margin-bottom:14px}
+  .ph-filters select{flex:0 1 38%;min-width:0}
+  .ph-filters input{flex:1 1 auto;min-width:0}
+  /* 16px text stops iPhones zooming in when you tap the box */
+  .ph-filters select,.ph-filters input{height:44px;padding:0 12px;font-size:16px;border-radius:10px}
+  /* the medicine search bar stays at the top while scrolling */
+  .ms-filters{position:sticky;top:var(--sticky-top,0px);z-index:20;margin-left:-14px;margin-right:-14px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.05)}
+  /* smaller medicine cards */
+  .med-grid{gap:8px}
+  .med-grid .med-img{aspect-ratio:4/3}
+  .med-grid .med-img img{padding:6px;box-sizing:border-box}
+  .med-grid .med-img.placeholder{font-size:2rem}
+  .med-card{border-radius:12px}
+  .med-card-body{gap:2px;padding:8px 10px 10px;font-size:.85rem}
+  .med-card-name{font-size:.92rem}
+  .med-card-price{font-size:1.05rem}
+  .med-card-pharmacy{font-size:.8rem}
+  .ph-rows{border-radius:16px}
+}
+/* ---------- Installable app, offline & brand mark ---------- */
+.pwa-offline{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px;text-align:center;font-weight:700;font-size:.9rem;background:#2b2f36;color:#fff}
+.pwa-update{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:61;display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:min(560px,calc(100% - 24px));box-sizing:border-box;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.pwa-update span{flex:1 1 200px;font-weight:600}
+.pwa-install{flex-wrap:wrap;gap:8px}
+.pwa-ios{flex:1 1 100%;margin:0}
+.offline-page{max-width:560px;padding:64px 22px;text-align:center;display:grid;gap:18px;justify-items:center}
+.offline-icon{font-size:3rem}
+.offline-page h2{margin:0 0 6px}
+.offline-page p{margin:0;color:var(--muted)}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.brand-mark{flex:none;display:block;border-radius:8px}
+@media (display-mode: standalone){
+  /* a little breathing room under the phone's status bar when opened as an app */
+  body{padding-top:env(safe-area-inset-top)}
+}

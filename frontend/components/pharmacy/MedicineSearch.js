@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DISTRICTS } from "@/lib/constants";
 import { useLanguage } from "@/components/LanguageProvider";
 import { useHydrated } from "@/lib/useHydrated";
@@ -82,6 +82,22 @@ export default function MedicineSearch({ initialQuery = "", initialDistrict = ""
     syncUrl(query.trim(), value);
   };
 
+  // The search bar sticks to the top while scrolling. If the site header also sticks,
+  // the bar sits just under it, so this measures the header's height.
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const update = () => {
+      const { position } = getComputedStyle(header);
+      const stuck = position === "sticky" || position === "fixed";
+      document.documentElement.style.setProperty("--sticky-top", stuck ? `${header.offsetHeight}px` : "0px");
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
   let body;
   if (!hydrated) body = <div className="skeleton" style={{ height: 220 }} />;
   // keyed so "show more" starts again for every new search
@@ -96,7 +112,7 @@ export default function MedicineSearch({ initialQuery = "", initialDistrict = ""
         </div>
       </div>
 
-      <div className="ph-filters">
+      <div className="ph-filters ms-filters">
         <select aria-label={t("lbl_district")} value={district} onChange={(e) => changeDistrict(e.target.value)}>
           <option value="">{t("ph_all_lanka")}</option>
           {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}

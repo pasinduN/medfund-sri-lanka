@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import LanguageSwitcher from "./LanguageSwitcher";
+import InstallApp from "./InstallApp";
 import { useTheme } from "./ThemeProvider";
 import { useAuth } from "./AuthProvider";
 import { initials } from "@/lib/format";
@@ -136,6 +137,7 @@ export default function SideMenu({ open, onClose }) {
             onClick={toggleTheme}
           />
         </div>
+        <InstallApp />
       </aside>
     </>
   );
