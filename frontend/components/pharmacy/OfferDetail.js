@@ -72,7 +72,7 @@ export default function OfferDetail({ medicineId, pharmacyId }) {
           {state === "stale" && <p className="ms-stale">⚠ {t("ms_stale").replace("{n}", days)}</p>}
           <CategoryNote category={medicine.category} />
           <div className="ph-actions">
-            {medicine.category !== "controlled" && <AddToCart medicine={medicine} pharmacy={pharmacy} inStock={item.inStock} />}
+            {medicine.category !== "controlled" && <AddToCart medicine={medicine} pharmacy={pharmacy} inStock={item.inStock} price={item.price} />}
             <a className="btn btn-blue" href={`tel:${pharmacy.phone}`}>{t("pp_call")}</a>
           </div>
         </div>

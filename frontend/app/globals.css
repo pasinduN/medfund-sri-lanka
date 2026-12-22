@@ -1219,3 +1219,14 @@ main{animation:fade .35s ease}
   /* a little breathing room under the phone's status bar when opened as an app */
   body{padding-top:env(safe-area-inset-top)}
 }
+/* ---------- Small quantity box with a live total ---------- */
+.add-cart-qty{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.add-cart-qty > span:first-child{font-weight:600;color:var(--muted)}
+/* the − 1 + box stays small on every screen, never stretched across */
+.add-cart .qty,.cart-lines .qty{flex:0 0 auto!important;width:auto;justify-content:center}
+.add-cart-total{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.add-cart-total b{margin-left:4px;font-size:1.15rem;color:var(--blue-deep,var(--blue))}
+.add-cart .btn{flex:1 1 0;justify-content:center}
+/* ---------- Unit price under each item  ---------- */
+.co-items li{align-items:flex-start}
+.co-unit{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}

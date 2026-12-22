@@ -110,7 +110,10 @@ function OrderCard({ order }) {
           <ul className="co-items">
             {order.items.map((i) => (
               <li key={i.medicineId}>
-                <span>{i.name} × {i.qty} {i.category === "rx" && <small className="cart-rx">📄</small>}</span>
+                <span>
+                  {i.name} {i.category === "rx" && <small className="cart-rx">📄</small>}
+                  <small className="co-unit">{rs(i.price)} × {i.qty}</small>
+                </span>
                 <b>{rs(i.price * i.qty)}</b>
               </li>
             ))}

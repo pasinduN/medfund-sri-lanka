@@ -81,7 +81,10 @@ export default function OrderDetail({ orderId }) {
           <ul className="co-items">
             {order.items.map((i) => (
               <li key={i.medicineId}>
-                <span>{i.name} × {i.qty}</span>
+                <span>
+                  {i.name}
+                  <small className="co-unit">{rs(i.price)} × {i.qty}</small>
+                </span>
                 <b>{rs(i.price * i.qty)}</b>
               </li>
             ))}

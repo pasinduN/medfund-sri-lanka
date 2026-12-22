@@ -164,7 +164,10 @@ function CheckoutForm({ pharmacy, items, user, fromCart }) {
         <ul className="co-items">
           {items.map((i) => (
             <li key={i.medicine.id}>
-              <span>{medicineName(i.medicine)} × {i.qty}</span>
+              <span>
+                {medicineName(i.medicine)}
+                <small className="co-unit">{rs(i.price)} × {i.qty}</small>
+              </span>
               <b>{rs(i.price * i.qty)}</b>
             </li>
           ))}
