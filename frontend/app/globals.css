@@ -1288,3 +1288,10 @@ main{animation:fade .35s ease}
 .login-gate p{color:var(--muted)}
 .login-gate-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
 .login-gate .hint{margin:0}
+/* ---------- Tamil font ---------- */
+/* every font list also carries Noto Sans Tamil, so Tamil never shows as boxes */
+:root{
+  --display:var(--font-display),var(--font-sinhala),var(--font-tamil),sans-serif;
+  --body:var(--font-body),var(--font-sinhala),var(--font-tamil),sans-serif;
+  --sinhala:var(--font-sinhala),var(--font-tamil),sans-serif;
+}
