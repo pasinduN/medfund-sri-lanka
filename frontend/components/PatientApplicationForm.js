@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import PhotoUploader from "./PhotoUploader";
+import { PHOTO_SIZES, shrinkPhoto } from "@/lib/pharmacy/photo";
 import { DISTRICTS } from "@/lib/constants";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
@@ -25,18 +26,63 @@ const NEXT_STEPS = [
   { title: "ap_s4_t", text: "ap_s4", color: "var(--mist)", ring: "var(--paper)" },
 ];
 
-function DocumentInput({ name, label }) {
+// PDFs are kept as they are, so they must be small; photos are made smaller first
+const MAX_PDF_BYTES = 1_000_000;
+
+// Reads a document so the MedFund team can open it later.
+// Photos are redrawn (smaller, hidden location data removed); PDFs are kept as they are.
+// TODO: with the backend, upload to private encrypted storage and keep only a link
+async function readDocument(file) {
+  if (file.type === "application/pdf") {
+    if (file.size > MAX_PDF_BYTES) throw new Error("ap_doc_too_big");
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("photo_err_read"));
+      reader.readAsDataURL(file);
+    });
+    return { name: file.name, type: "pdf", data };
+  }
+  return { name: file.name, type: "image", data: await shrinkPhoto(file, PHOTO_SIZES.prescription) };
+}
+
+function DocumentInput({ name, label, file, onChange }) {
   const { t } = useLanguage();
-  const [fileName, setFileName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const pick = async (e) => {
+    const chosen = e.target.files?.[0];
+    e.target.value = "";
+    if (!chosen) return;
+    setBusy(true);
+    try {
+      onChange(name, await readDocument(chosen));
+      setError("");
+    } catch (err) {
+      setError(t(err.message.startsWith("photo_") || err.message.startsWith("ap_") ? err.message : "photo_err_read"));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <label className="doc" style={{ cursor: "pointer" }}>
-      {t(label)}
-      <span className="st" style={fileName ? undefined : { background: "var(--mist)", color: "var(--blue)" }}>
-        {fileName ? t("ap_attached") : t("ap_upload")}
-      </span>
-      <input type="file" name={name} accept="image/*,.pdf" hidden onChange={(e) => setFileName(e.target.files[0]?.name ?? "")} />
-    </label>
+    <div className="doc-wrap">
+      <label className="doc" style={{ cursor: "pointer" }}>
+        {t(label)}
+        <span className="st" style={file ? undefined : { background: "var(--mist)", color: "var(--blue)" }}>
+          {busy ? t("please_wait") : file ? t("ap_attached") : t("ap_upload")}
+        </span>
+        <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" hidden disabled={busy} onChange={pick} />
+      </label>
+      {file && (
+        <small className="doc-file">
+          {file.type === "pdf" ? "📕" : "🖼"} {file.name}
+          <button type="button" className="linkbtn" onClick={() => onChange(name, null)} aria-label={`${t("ph_remove")}: ${file.name}`}>✕</button>
+        </small>
+      )}
+      {error && <small className="form-error">{error}</small>}
+    </div>
   );
 }
 
@@ -48,6 +94,11 @@ export default function PatientApplicationForm() {
   const [consent, setConsent] = useState(false);
   const [photos, setPhotos] = useState({ main: null, gallery: [] });
   const [photoConsent, setPhotoConsent] = useState(false);
+  const [photosPrivate, setPhotosPrivate] = useState(false);
+  const [documents, setDocuments] = useState({});
+  const [saveError, setSaveError] = useState("");
+  const setDocument = (name, file) => setDocuments((prev) => ({ ...prev, [name]: file }));
+  // photos are optional, but if any are added the patient's permission must be ticked
   const hasPhotos = Boolean(photos.main) || photos.gallery.length > 0;
   const canSubmit = consent && (!hasPhotos || photoConsent);
 
@@ -57,7 +108,7 @@ export default function PatientApplicationForm() {
     const form = new FormData(e.target);
     const reg = `MED-2026-PENDING-${String(Date.now()).slice(-4)}`;
     if (user) {
-      save({
+      const newRecord = {
         ...emptyCampaignRecord(),
         ...record,
         application: {
@@ -69,10 +120,22 @@ export default function PatientApplicationForm() {
           hospital: form.get("hospital"),
           need: Number(form.get("amount")),
           submitted: todayISO(),
-          // shown on the public page only after the admin approves them
-          photos: hasPhotos ? { ...photos, consent: true } : null,
+          // shown on the public page only after the admin approves them;
+          // public: false means the team uses the photos only for checking, never on the site
+          photos: hasPhotos ? { ...photos, consent: true, public: !photosPrivate } : null,
+          // only the MedFund team can open these
+          documents: DOCUMENTS.filter((d) => documents[d.name]).map((d) => ({ key: d.name, label: d.label, ...documents[d.name] })),
         },
-      });
+      };
+      // the demo keeps everything in this browser, which holds only a few MB
+      try {
+        localStorage.setItem("medfund-size-check", JSON.stringify(newRecord));
+        localStorage.removeItem("medfund-size-check");
+      } catch {
+        setSaveError(t("ap_files_too_big"));
+        return;
+      }
+      save(newRecord);
       notifyAdmins("new_application", { name: form.get("fullName") });
     }
     setTracking(reg);
@@ -138,10 +201,16 @@ export default function PatientApplicationForm() {
         <p className="hint">💡 {t("ap_photo_tip")}</p>
         <PhotoUploader photos={photos} onChange={setPhotos} />
         {hasPhotos && (
-          <label className="anon ap-photo-consent">
-            <input type="checkbox" checked={photoConsent} onChange={(e) => setPhotoConsent(e.target.checked)} />
-            {t("ap_photo_consent")}
-          </label>
+          <>
+            <label className="anon ap-photo-consent">
+              <input type="checkbox" checked={photoConsent} onChange={(e) => setPhotoConsent(e.target.checked)} />
+              {t("ap_photo_consent")}
+            </label>
+            <label className="anon ap-photo-consent">
+              <input type="checkbox" checked={photosPrivate} onChange={(e) => setPhotosPrivate(e.target.checked)} />
+              {t("ap_photo_private")}
+            </label>
+          </>
         )}
         <div className="note">🛡 {t("ap_photos_note")}</div>
       </div>
@@ -179,7 +248,7 @@ export default function PatientApplicationForm() {
         <h3>{t("ap_sec5")}</h3>
         <p>{t("ap_docs_p")}</p>
         <div className="docgrid">
-          {DOCUMENTS.map((d) => <DocumentInput key={d.name} {...d} />)}
+          {DOCUMENTS.map((d) => <DocumentInput key={d.name} {...d} file={documents[d.name]} onChange={setDocument} />)}
         </div>
       </div>
 
@@ -188,6 +257,7 @@ export default function PatientApplicationForm() {
         {t("ap_consent")}
       </label>
       {consent && !canSubmit && <p className="form-error">{t("ap_photo_consent_needed")}</p>}
+      {saveError && <p className="form-error" role="alert">{saveError}</p>}
       <button type="submit" className="btn btn-green btn-big" style={{ width: "100%", justifyContent: "center", opacity: canSubmit ? 1 : 0.5 }} disabled={!canSubmit}>
         {t("ap_submit")}
       </button>

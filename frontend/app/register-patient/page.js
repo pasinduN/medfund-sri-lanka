@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LoginGate from "@/components/LoginGate";
 import PatientApplicationForm from "@/components/PatientApplicationForm";
 import T from "@/components/T";
 
@@ -17,7 +18,9 @@ export default function RegisterPatientPage() {
             <span className="si"><T k="apply_sub" /></span>
           </div>
         </div>
-        <PatientApplicationForm />
+        <LoginGate reason="gate_patient">
+          <PatientApplicationForm />
+        </LoginGate>
       </div>
     </section>
   );

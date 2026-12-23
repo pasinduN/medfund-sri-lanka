@@ -9,6 +9,7 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { themeScript } from "@/lib/theme";
 import PwaRegister from "@/components/PwaRegister";
 import "./globals.css";
+import AfterLoginReturn from "@/components/AfterLoginReturn";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
                 <main>{children}</main>
                 <Footer />
                           <PwaRegister />
+                          <Suspense fallback={null}><AfterLoginReturn /></Suspense>
               </DonateProvider>
             </AuthProvider>
           </LanguageProvider>

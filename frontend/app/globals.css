@@ -1253,3 +1253,38 @@ main{animation:fade .35s ease}
 .app-photo-row figure.off img{opacity:.3;filter:grayscale(1)}
 .app-photo-row .btn{padding:6px 8px;font-size:.78rem}
 .app-photo-preview{max-width:min(420px,100%);border-radius:12px;cursor:zoom-out}
+
+/* ---------- Required photo & photo protection ---------- */
+.req-mark{color:var(--urgent)}
+.app-private{color:var(--urgent);font-weight:600}
+/* patient photos on the site can't be dragged out, long-pressed or right-clicked to save */
+.patient-img,.pgallery img,.pgallery-big img{pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.photo-mark{position:absolute;right:8px;bottom:8px;z-index:0;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.85);font-size:.7rem;font-weight:700;letter-spacing:.02em;pointer-events:none}
+.photo-mark.small{right:4px;bottom:4px;padding:1px 5px;font-size:.55rem}
+.pgallery button{position:relative}
+.pgallery-big{position:relative;max-width:100%}
+/* ---------- Admin can open application documents ---------- */
+.doc-wrap{display:grid;gap:4px}
+.doc-file{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.8rem;word-break:break-all}
+.doc-file .linkbtn{min-height:0;padding:0 4px}
+.app-docs{margin-top:10px;display:grid;gap:8px}
+.app-docs-missing{color:var(--urgent)}
+.app-doc-row{display:flex;flex-wrap:wrap;gap:8px}
+.app-doc{display:inline-grid;gap:2px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.app-doc small{color:var(--blue-deep,var(--blue));font-weight:500}
+.app-doc.none{cursor:default;opacity:.55;border-style:dashed}
+.app-doc.none small{color:var(--urgent)}
+.docview{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto 1fr;background:rgba(0,0,0,.88)}
+.docview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;background:var(--card);color:inherit}
+.docview-bar small{flex:1;color:var(--muted);word-break:break-all}
+.docview-body{display:grid;place-items:center;overflow:auto;padding:12px}
+.docview-body img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+.docview-body iframe{width:min(1000px,100%);height:100%;min-height:70vh;border:0;border-radius:8px;background:#fff}
+
+/* ---------- Log in to continue ---------- */
+.login-gate{display:grid;justify-items:center;gap:10px;max-width:520px;margin:10px auto;padding:30px 22px;text-align:center}
+.login-gate-icon{font-size:2.4rem}
+.login-gate h3,.login-gate p{margin:0}
+.login-gate p{color:var(--muted)}
+.login-gate-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.login-gate .hint{margin:0}

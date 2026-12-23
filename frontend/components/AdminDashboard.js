@@ -71,6 +71,7 @@ export default function AdminDashboard({ applications, patients }) {
       urgent: app.urgent,
       submitted: formatDate(app.submitted, lang),
       photos: app.photos,
+      documents: app.documents ?? [],
       // demo only: the AI document check runs on the server once the backend exists
       checks: { stamp: "pass", signature: "pass", duplicate: "pass", edits: "pass" },
     }));

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { LoginPrompt } from "@/components/LoginGate";
 import { useRouter } from "next/navigation";
 import { DISTRICTS } from "@/lib/constants";
 import { normalisePhone } from "@/lib/demoAuth";
@@ -198,7 +199,7 @@ export default function Checkout({ pharmacyId, buyNow }) {
   if (!hydrated) {
     body = <div className="skeleton" style={{ height: 360 }} />;
   } else if (!user) {
-    body = <div className="panel"><p>{t("co_login")} <Link href="/login">{t("nav_login")} →</Link></p></div>;
+    body = <LoginPrompt reason="gate_order" />;
   } else {
     // only lines that can still be bought here today, at today's price
     const chosen = buyNow

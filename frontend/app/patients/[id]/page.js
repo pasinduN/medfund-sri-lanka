@@ -48,7 +48,7 @@ export default async function PatientDetailPage({ params }) {
                 <span className="pmeta"><T k="checked_line" /></span>
               </div>
               <p style={{ color: "var(--muted)", fontSize: ".98rem" }}>{p.story}</p>
-              {p.gallery?.length > 0 && <PatientGallery name={p.name} photos={p.gallery} />}
+              {p.gallery?.length > 0 && <PatientGallery name={p.name} reg={p.reg} photos={p.gallery} />}
               <div className="facts">
                 <div className="fact"><span><T k="fact_condition" /></span><b>{p.disease}</b></div>
                 <div className="fact"><span><T k="fact_hospital" /></span><b>{p.hospital}</b></div>
