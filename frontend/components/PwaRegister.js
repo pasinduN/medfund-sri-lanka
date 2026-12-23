@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "./LanguageProvider";
+// loaded here, with the main layout, so the browser's install offer is caught early
+import "@/lib/installPrompt";
 
 function subscribeOnline(callback) {
   window.addEventListener("online", callback);

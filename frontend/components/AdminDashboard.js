@@ -57,6 +57,25 @@ export default function AdminDashboard({ applications, patients }) {
   const ownerOf = (patientId) => accounts.find((a) => campaignOf(a)?.campaign?.patientId === patientId);
   const patientById = (id) => patients.find((p) => p.id === id);
 
+  // Applications people sent from the form (on this browser) come first, then the samples
+  const userApplications = accounts
+    .map((account) => ({ account, app: campaignOf(account)?.application, record: campaignOf(account) }))
+    .filter(({ app, record }) => app && !record.campaign)
+    .map(({ account, app }) => ({
+      id: app.reg,
+      name: app.name || account.name,
+      disease: app.disease,
+      hospital: app.hospital,
+      district: app.district || "—",
+      need: app.need,
+      urgent: app.urgent,
+      submitted: formatDate(app.submitted, lang),
+      photos: app.photos,
+      // demo only: the AI document check runs on the server once the backend exists
+      checks: { stamp: "pass", signature: "pass", duplicate: "pass", edits: "pass" },
+    }));
+  const queue = [...userApplications, ...applications];
+
   const closeRequests = accounts
     .map((account) => ({ account, record: campaignOf(account) }))
     .filter(({ record }) => record?.campaign?.status === "close_requested");
@@ -129,7 +148,7 @@ export default function AdminDashboard({ applications, patients }) {
   };
 
   const stats = [
-    ["Applications waiting", applications.length],
+    ["Applications waiting", queue.length],
     ["Close requests", closeRequests.length],
     ["Campaigns on hold", Object.values(holds).filter((h) => h.status === "paused").length],
     ["Donors to verify", newDonors.length],
@@ -147,7 +166,7 @@ export default function AdminDashboard({ applications, patients }) {
 
       <div className="authtabs admin-tabs" role="tablist">
         <button role="tab" aria-selected={tab === "patients"} className={tab === "patients" ? "on" : ""} onClick={() => setTab("patients")}>
-          🏥 Patients {closeRequests.length + applications.length > 0 && <span className="dr-count">{closeRequests.length + applications.length}</span>}
+          🏥 Patients {closeRequests.length + queue.length > 0 && <span className="dr-count">{closeRequests.length + queue.length}</span>}
         </button>
         <button role="tab" aria-selected={tab === "donors"} className={tab === "donors" ? "on" : ""} onClick={() => setTab("donors")}>
           🩸 Donors {newDonors.length > 0 && <span className="dr-count">{newDonors.length}</span>}
@@ -205,7 +224,7 @@ export default function AdminDashboard({ applications, patients }) {
             );
           })}
 
-          <AdminReviewQueue applications={applications} />
+          <AdminReviewQueue applications={queue} />
         </>
       )}
 

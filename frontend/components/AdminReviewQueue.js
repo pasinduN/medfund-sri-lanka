@@ -18,8 +18,49 @@ const DECISIONS = {
   info: "✉ More documents requested",
 };
 
+// Every photo is checked by a person before it can appear on the public page
+const PHOTO_CHECKS = "Check: it is really this patient (matches age / NIC), consent ticked, no wounds or blood, no child's school name or uniform.";
+
+function ApplicationPhotos({ photos, hidden, onToggle }) {
+  const [preview, setPreview] = useState(null);
+  const all = [photos.main && { key: "main", src: photos.main, label: "Main photo · shown on the card" }, ...photos.gallery.map((src, i) => ({ key: `g${i}`, src, label: `Gallery ${i + 1}` }))].filter(Boolean);
+
+  return (
+    <div className="app-photos">
+      <div className="pmeta">📷 {all.length} photo(s) · patient consent ✓ · {PHOTO_CHECKS}</div>
+      <div className="app-photo-row">
+        {all.map((ph) => {
+          const off = hidden.includes(ph.key);
+          return (
+            <figure key={ph.key} className={off ? "off" : ""}>
+              <button type="button" onClick={() => setPreview(preview === ph.src ? null : ph.src)} aria-label={`View ${ph.label}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ph.src} alt={ph.label} />
+              </button>
+              <figcaption>{ph.label}</figcaption>
+              <button type="button" className={`btn ${off ? "btn-ghost" : "btn-line-red"}`} onClick={() => onToggle(ph.key)}>
+                {off ? "↩ Show it" : "✕ Don't show"}
+              </button>
+            </figure>
+          );
+        })}
+      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {preview && <img className="app-photo-preview" src={preview} alt="Larger view" onClick={() => setPreview(null)} />}
+    </div>
+  );
+}
+
 export default function AdminReviewQueue({ applications }) {
   const [decisions, setDecisions] = useState({});
+  // photos the admin decided not to show, per application, e.g. { "MED-…": ["g1"] }
+  // TODO: send with the decision, so the server only publishes the approved photos
+  const [hiddenPhotos, setHiddenPhotos] = useState({});
+  const togglePhoto = (id, key) =>
+    setHiddenPhotos((prev) => {
+      const list = prev[id] ?? [];
+      return { ...prev, [id]: list.includes(key) ? list.filter((k) => k !== key) : [...list, key] };
+    });
 
   // TODO: send each decision to PATCH /api/admin/applications/{id} once the backend exists
   const decide = (id, decision) => setDecisions((prev) => ({ ...prev, [id]: decision }));
@@ -55,6 +96,11 @@ export default function AdminReviewQueue({ applications }) {
                   <span key={key} className={`check ${result}`}>{ICONS[result]} {CHECK_LABELS[key]}</span>
                 ))}
               </div>
+              {a.photos ? (
+                <ApplicationPhotos photos={a.photos} hidden={hiddenPhotos[a.id] ?? []} onToggle={(key) => togglePhoto(a.id, key)} />
+              ) : (
+                <div className="pmeta">📷 No photos · the card will show the patient&apos;s initials</div>
+              )}
             </div>
 
             <div className="actions">

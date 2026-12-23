@@ -46,6 +46,10 @@ export default function PatientApplicationForm() {
   const [record, save] = useCampaignRecord(user?.id);
   const [tracking, setTracking] = useState(null);
   const [consent, setConsent] = useState(false);
+  const [photos, setPhotos] = useState({ main: null, gallery: [] });
+  const [photoConsent, setPhotoConsent] = useState(false);
+  const hasPhotos = Boolean(photos.main) || photos.gallery.length > 0;
+  const canSubmit = consent && (!hasPhotos || photoConsent);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -58,10 +62,15 @@ export default function PatientApplicationForm() {
         ...record,
         application: {
           reg,
+          name: form.get("fullName"),
+          district: form.get("district"),
+          urgent: form.get("urgency") === "urgent",
           disease: form.get("disease"),
           hospital: form.get("hospital"),
           need: Number(form.get("amount")),
           submitted: todayISO(),
+          // shown on the public page only after the admin approves them
+          photos: hasPhotos ? { ...photos, consent: true } : null,
         },
       });
       notifyAdmins("new_application", { name: form.get("fullName") });
@@ -126,7 +135,14 @@ export default function PatientApplicationForm() {
       <div className="panel" style={{ marginBottom: 18 }}>
         <h3>{t("ap_sec2")}</h3>
         <p>{t("ap_photos_p")}</p>
-        <PhotoUploader />
+        <p className="hint">💡 {t("ap_photo_tip")}</p>
+        <PhotoUploader photos={photos} onChange={setPhotos} />
+        {hasPhotos && (
+          <label className="anon ap-photo-consent">
+            <input type="checkbox" checked={photoConsent} onChange={(e) => setPhotoConsent(e.target.checked)} />
+            {t("ap_photo_consent")}
+          </label>
+        )}
         <div className="note">🛡 {t("ap_photos_note")}</div>
       </div>
 
@@ -171,7 +187,8 @@ export default function PatientApplicationForm() {
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
         {t("ap_consent")}
       </label>
-      <button type="submit" className="btn btn-green btn-big" style={{ width: "100%", justifyContent: "center", opacity: consent ? 1 : 0.5 }} disabled={!consent}>
+      {consent && !canSubmit && <p className="form-error">{t("ap_photo_consent_needed")}</p>}
+      <button type="submit" className="btn btn-green btn-big" style={{ width: "100%", justifyContent: "center", opacity: canSubmit ? 1 : 0.5 }} disabled={!canSubmit}>
         {t("ap_submit")}
       </button>
     </form>

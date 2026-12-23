@@ -2,59 +2,90 @@
 
 import { useState } from "react";
 import { useLanguage } from "./LanguageProvider";
+import { PHOTO_SIZES, shrinkPhoto } from "@/lib/pharmacy/photo";
 
 const MAX_GALLERY = 6;
-let nextId = 0;
+const ACCEPT = "image/jpeg,image/png,image/webp";
 
-export default function PhotoUploader() {
+// The main photo and up to 6 more. Each photo is made smaller and its hidden location data
+// is removed before it is kept. `photos` is { main, gallery }; `onChange` gets the new value.
+export default function PhotoUploader({ photos, onChange }) {
   const { t } = useLanguage();
-  const [mainPhoto, setMainPhoto] = useState(null);
-  const [gallery, setGallery] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleMain = (e) => {
-    const file = e.target.files[0];
-    if (file) setMainPhoto(URL.createObjectURL(file));
+  const shrinkAll = async (files) => {
+    setBusy(true);
+    setError("");
+    const done = [];
+    for (const file of files) {
+      try {
+        done.push(await shrinkPhoto(file, PHOTO_SIZES.patient));
+      } catch (err) {
+        setError(t(err.message.startsWith("photo_") ? err.message : "photo_err_read"));
+      }
+    }
+    setBusy(false);
+    return done;
   };
 
-  const handleGallery = (e) => {
-    const files = [...e.target.files];
-    setGallery((prev) => {
-      const room = MAX_GALLERY - prev.length;
-      const added = files.slice(0, room).map((f) => ({ id: nextId++, url: URL.createObjectURL(f) }));
-      return [...prev, ...added];
-    });
+  const handleMain = async (e) => {
+    const file = e.target.files?.[0];
     e.target.value = "";
+    if (!file) return;
+    const [main] = await shrinkAll([file]);
+    if (main) onChange({ ...photos, main });
   };
 
-  const remove = (id) => setGallery((prev) => prev.filter((p) => p.id !== id));
+  const handleGallery = async (e) => {
+    const files = [...e.target.files].slice(0, MAX_GALLERY - photos.gallery.length);
+    e.target.value = "";
+    const added = await shrinkAll(files);
+    if (added.length) onChange({ ...photos, gallery: [...photos.gallery, ...added] });
+  };
 
   return (
-    <div className="photorow">
-      <label className="mainphoto">
-        {mainPhoto ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={mainPhoto} alt={t("ph_main")} />
-        ) : (
-          <span>📷<br />{t("ph_main")}<br /><small>{t("ph_tap")}</small></span>
-        )}
-        <input type="file" name="mainPhoto" accept="image/*" hidden onChange={handleMain} />
-      </label>
+    <>
+      <div className="photorow">
+        <label className="mainphoto">
+          {photos.main ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={photos.main} alt={t("ph_main")} />
+          ) : (
+            <span>📷<br />{t("ph_main")}<br /><small>{busy ? t("please_wait") : t("ph_tap")}</small></span>
+          )}
+          <input type="file" accept={ACCEPT} hidden disabled={busy} onChange={handleMain} />
+        </label>
 
-      <div className="thumbs">
-        {gallery.map((photo) => (
-          <div className="thumb" key={photo.id}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.url} alt={t("ph_gallery")} />
-            <button type="button" title={t("ph_remove")} aria-label={t("ph_remove")} onClick={() => remove(photo.id)}>✕</button>
-          </div>
-        ))}
-        {gallery.length < MAX_GALLERY && (
-          <label className="addthumb">
-            ＋
-            <input type="file" accept="image/*" multiple hidden onChange={handleGallery} />
-          </label>
-        )}
+        <div className="thumbs">
+          {photos.gallery.map((src, i) => (
+            <div className="thumb" key={src.slice(-24) + i}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={t("ph_gallery")} />
+              <button
+                type="button"
+                title={t("ph_remove")}
+                aria-label={t("ph_remove")}
+                onClick={() => onChange({ ...photos, gallery: photos.gallery.filter((_, j) => j !== i) })}
+              >
+                ✕
+              </button>
+            </div>
+          ))}
+          {photos.gallery.length < MAX_GALLERY && (
+            <label className="addthumb">
+              {busy ? "…" : "＋"}
+              <input type="file" accept={ACCEPT} multiple hidden disabled={busy} onChange={handleGallery} />
+            </label>
+          )}
+        </div>
       </div>
-    </div>
+      {photos.main && (
+        <button type="button" className="linkbtn ph-remove-main" onClick={() => onChange({ ...photos, main: null })}>
+          ✕ {t("ph_remove")} ({t("ph_main")})
+        </button>
+      )}
+      {error && <p className="form-error" role="alert">{error}</p>}
+    </>
   );
 }

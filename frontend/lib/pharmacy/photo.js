@@ -1,4 +1,6 @@
 // Turns a phone photo (often 3–5 MB) into a small JPEG before it is saved.
+// Drawing it again also drops the hidden details phones store in photos (EXIF), like the
+// GPS location where it was taken, so a patient's home address never leaks.
 // TODO: with the backend, upload the file to storage and keep only its URL
 
 export const MAX_PHOTO_BYTES = 8_000_000;
@@ -6,6 +8,7 @@ export const MAX_PHOTO_BYTES = 8_000_000;
 export const PHOTO_SIZES = {
   medicine: { maxSide: 600, quality: 0.8 },
   prescription: { maxSide: 1400, quality: 0.85 },
+  patient: { maxSide: 900, quality: 0.82 },
 };
 
 // Throws an i18n key the form can show

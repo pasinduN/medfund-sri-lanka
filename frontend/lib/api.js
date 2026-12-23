@@ -88,8 +88,21 @@ const urgentDonors = [
   { icon: "⚡", title: "5 urgent-responder donors", text: "(O−, A+, AB−) on call now in Colombo, Kalutara & Kandy.", when: "On call now", button: "Open directory", href: "/donors?filter=urgent" },
 ];
 
+// Sample patients get a drawn portrait instead of a real person's photo.
+// A real campaign has `photo` (main photo) and `gallery` (more photos) from the application,
+// shown only after the admin approves them.
+const PORTRAITS = {
+  1: { skin: "#c68863", hair: "short", hairColor: "#2b2220", shirt: "#3d7ea6", bg: "#dbeafe" },
+  2: { skin: "#d9a07a", hair: "pigtails", hairColor: "#2a1d1a", shirt: "#f4a6b8", bg: "#fde2e7" },
+  3: { skin: "#8d5a3b", hair: "grey", hairColor: "#b9b9b9", shirt: "#6b8f71", bg: "#e2f0e6" },
+  4: { skin: "#c98e6b", hair: "hijab", hairColor: "#2f5d62", shirt: "#2f5d62", bg: "#e0f2f1" },
+  5: { skin: "#c4875f", hair: "bun", hairColor: "#3a2a25", shirt: "#9b6fb0", bg: "#efe5f7" },
+  6: { skin: "#b7774f", hair: "short", hairColor: "#1f1a17", shirt: "#e0a43a", bg: "#fff1d6" },
+};
+
 patients.forEach((p) => {
   p.account = `78${p.id}4 52•• ••${30 + p.id}`;
+  p.portrait = PORTRAITS[p.id];
 });
 
 export async function getPatients() {

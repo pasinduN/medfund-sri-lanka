@@ -1023,6 +1023,12 @@ export const dictionary = {
   pwa_update: { en: "A new version of MedFund is ready.", si: "MedFund එකේ අලුත් version එකක් ලෑස්තියි.", ta: "MedFund இன் புதிய பதிப்பு தயார்." },
   pwa_refresh: { en: "Refresh", si: "Refresh කරන්න", ta: "புதுப்பி" },
   pwa_later: { en: "Later", si: "පස්සේ", ta: "பின்னர்" },
+
+  pwa_menu_hint: { en: "Open your browser menu ⋮ and tap \"Install app\" or \"Add to Home screen\".", si: "Browser menu එක ⋮ ඔබලා \"Install app\" හරි \"Add to Home screen\" හරි ඔබන්න.", ta: "உலாவி மெனு ⋮ ஐத் திறந்து \"Install app\" அல்லது \"Add to Home screen\" ஐத் தட்டுங்கள்." },
+    // ---------- Patient photos ----------
+  ap_photo_tip: { en: "Campaigns with a clear photo get more support. If you'd rather not show your face, a family or hospital photo is fine.", si: "පැහැදිලි photo එකක් තියෙන campaigns වලට වැඩි සහයෝගයක් ලැබෙනවා. මූණ පෙන්නන්න අකමැති නම් පවුලේ හරි රෝහලේ photo එකක් දාන්න පුළුවන්.", ta: "தெளிவான புகைப்படம் உள்ள பிரச்சாரங்களுக்கு அதிக ஆதரவு கிடைக்கும். முகத்தைக் காட்ட விரும்பவில்லையெனில் குடும்ப அல்லது மருத்துவமனைப் புகைப்படம் போதும்." },
+  ap_photo_consent: { en: "I have the patient's permission to share these photos (a parent's or guardian's, if the patient is a child).", si: "මේ photos පෙන්නන්න රෝගියාගේ අවසරය මට තියෙනවා (රෝගියා ළමයෙක් නම් දෙමාපියන්ගේ හෝ භාරකරුගේ අවසරය).", ta: "இந்தப் புகைப்படங்களைப் பகிர நோயாளியின் அனுமதி எனக்கு உள்ளது (நோயாளி குழந்தையெனில் பெற்றோர் அல்லது பாதுகாவலரின் அனுமதி)." },
+  ap_photo_consent_needed: { en: "Please tick the photo permission box above, or remove the photos.", si: "කරුණාකර උඩ තියෙන photo අවසර box එක tick කරන්න, නැත්නම් photos අයින් කරන්න.", ta: "மேலே உள்ள புகைப்பட அனுமதிப் பெட்டியைத் தேர்வு செய்யுங்கள், அல்லது புகைப்படங்களை நீக்குங்கள்." },
 };
 
 export function translate(key, lang) {

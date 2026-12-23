@@ -2,9 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import DocumentViewer from "@/components/DocumentViewer";
 import DonateBox from "@/components/DonateBox";
+import PatientGallery from "@/components/PatientGallery";
+import PatientPhoto from "@/components/PatientPhoto";
 import T from "@/components/T";
 import { getPatient, getPatients } from "@/lib/api";
-import { colors, patientGradient } from "@/lib/format";
+import { colors } from "@/lib/format";
 
 export async function generateStaticParams() {
   const patients = await getPatients();
@@ -35,10 +37,9 @@ export default async function PatientDetailPage({ params }) {
       <div className="wrap detail">
         <div className="dmain">
           <div className="dhero">
-            <div className="banner" style={{ background: patientGradient(p.id) }}>
-              {p.init}
+            <PatientPhoto patient={p} className="banner">
               <span className={`tag ${p.urgent && !p.closed ? "urgent" : ""}`}><T k={tag} /></span>
-            </div>
+            </PatientPhoto>
             <div className="body">
               <h2>{p.name}</h2>
               <div className="regline">
@@ -47,6 +48,7 @@ export default async function PatientDetailPage({ params }) {
                 <span className="pmeta"><T k="checked_line" /></span>
               </div>
               <p style={{ color: "var(--muted)", fontSize: ".98rem" }}>{p.story}</p>
+              {p.gallery?.length > 0 && <PatientGallery name={p.name} photos={p.gallery} />}
               <div className="facts">
                 <div className="fact"><span><T k="fact_condition" /></span><b>{p.disease}</b></div>
                 <div className="fact"><span><T k="fact_hospital" /></span><b>{p.hospital}</b></div>

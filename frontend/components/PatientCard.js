@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import ProgressBar from "./ProgressBar";
 import { useDonate } from "./DonateProvider";
 import { useLanguage } from "./LanguageProvider";
-import { formatRs, percentRaised, patientGradient } from "@/lib/format";
+import PatientPhoto from "./PatientPhoto";
+import { formatRs, percentRaised } from "@/lib/format";
 import { useHolds } from "@/lib/moderationStore";
 
 export default function PatientCard({ patient: p }) {
@@ -21,10 +22,9 @@ export default function PatientCard({ patient: p }) {
 
   return (
     <article className="pcard" onClick={() => router.push(`/patients/${p.id}`)}>
-      <div className="photo" style={{ background: patientGradient(p.id) }}>
-        {p.init}
+      <PatientPhoto patient={p} className="photo">
         <span className={`tag ${p.urgent ? "urgent" : ""}`}>{tag}</span>
-      </div>
+      </PatientPhoto>
       <div className="pbody">
         <div className="pname">
           {p.name} <span className="vbadge">{t("verified")}</span>

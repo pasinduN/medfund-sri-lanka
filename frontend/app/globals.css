@@ -1230,3 +1230,26 @@ main{animation:fade .35s ease}
 /* ---------- Unit price under each item  ---------- */
 .co-items li{align-items:flex-start}
 .co-unit{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
+
+/* ---------- Patient photos ---------- */
+/* the picture fills the box behind the "days left" tag, whatever the tag's own position is */
+.photo.has-photo,.banner.has-photo{position:relative;overflow:hidden;isolation:isolate}
+.has-photo > .patient-img,.has-photo > .demo-portrait{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;display:block}
+.pgallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:14px 0}
+.pgallery button{padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:var(--line)}
+.pgallery img{width:100%;height:100%;object-fit:cover;display:block}
+.pgallery-view{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.85)}
+.pgallery-view img{max-width:100%;max-height:85vh;border-radius:12px}
+.pgallery-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer}
+.pgallery-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#fff;font-weight:700}
+.ap-photo-consent{align-items:start;margin-top:12px}
+.ph-remove-main{margin-top:6px}
+.app-photos{margin-top:10px;display:grid;gap:8px}
+.app-photo-row{display:flex;flex-wrap:wrap;gap:10px}
+.app-photo-row figure{margin:0;display:grid;gap:4px;width:120px}
+.app-photo-row figure button:first-child{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in;aspect-ratio:1;background:var(--line)}
+.app-photo-row img{width:100%;height:100%;object-fit:cover;display:block}
+.app-photo-row figcaption{font-size:.72rem;color:var(--muted)}
+.app-photo-row figure.off img{opacity:.3;filter:grayscale(1)}
+.app-photo-row .btn{padding:6px 8px;font-size:.78rem}
+.app-photo-preview{max-width:min(420px,100%);border-radius:12px;cursor:zoom-out}
