@@ -1295,3 +1295,19 @@ main{animation:fade .35s ease}
   --body:var(--font-body),var(--font-sinhala),var(--font-tamil),sans-serif;
   --sinhala:var(--font-sinhala),var(--font-tamil),sans-serif;
 }
+/* ---------- Admin manual checks ---------- */
+.verify{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;display:grid;gap:10px;background:var(--paper)}
+.verify:disabled{opacity:.75}
+.verify legend{padding:0 6px;font-weight:800;font-size:.9rem}
+.verify-count{margin-left:6px;padding:2px 8px;border-radius:99px;font-size:.72rem;background:#FFF1E0;color:#8a5a00}
+.verify-count.ok{background:var(--green-soft);color:var(--green)}
+.verify-step{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.verify-step.done{border-color:var(--green)}
+.verify-tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.verify-tick input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)}
+.verify-tick b{display:block;font-size:.92rem}
+.verify-tick small,.verify-at{display:block;color:var(--muted);font-size:.8rem;line-height:1.4}
+.verify-at{color:var(--green);font-weight:600}
+.verify-note{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;font-size:.86rem;max-width:100%;box-sizing:border-box}
+.approve-why{flex:1 1 100%;text-align:right;color:var(--muted);font-size:.78rem}
+@media(max-width:700px){.approve-why{text-align:left}}

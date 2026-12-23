@@ -63,6 +63,63 @@ function ApplicationDocuments({ documents }) {
   );
 }
 
+// A person must do these 3 checks by hand before a campaign can go live.
+// The AI document checks above only help; they never replace these.
+const VERIFY_STEPS = [
+  {
+    key: "slmc",
+    label: "SLMC check",
+    hint: "Look up the doctor's registration number on the SLMC register and make sure the name matches the letter.",
+    note: "SLMC reg. no. checked",
+  },
+  {
+    key: "hospital",
+    label: "Hospital call",
+    hint: "Call the hospital on its official number (not the one on the letter). Confirm the patient, the illness and the cost.",
+    note: "Who you spoke to, e.g. Ward 12 sister",
+  },
+  {
+    key: "gn",
+    label: "GN confirm",
+    hint: "Call the Grama Niladhari of the patient's division. Confirm the patient lives there and needs help.",
+    note: "GN name / division",
+  },
+];
+
+function VerifyChecklist({ checks, locked, onChange }) {
+  const done = VERIFY_STEPS.filter((s) => checks[s.key]?.done).length;
+  return (
+    <fieldset className="verify" disabled={locked}>
+      <legend>
+        Manual checks <span className={`verify-count${done === VERIFY_STEPS.length ? " ok" : ""}`}>{done} of {VERIFY_STEPS.length} done</span>
+      </legend>
+      {VERIFY_STEPS.map((step) => {
+        const item = checks[step.key] ?? {};
+        return (
+          <div key={step.key} className={`verify-step${item.done ? " done" : ""}`}>
+            <label className="verify-tick">
+              <input type="checkbox" checked={!!item.done} onChange={(e) => onChange(step.key, { done: e.target.checked, at: e.target.checked ? new Date().toLocaleString() : undefined })} />
+              <span>
+                <b>{step.label}</b>
+                <small>{step.hint}</small>
+              </span>
+            </label>
+            <input
+              type="text"
+              className="verify-note"
+              placeholder={step.note}
+              aria-label={`${step.label} note`}
+              value={item.note ?? ""}
+              onChange={(e) => onChange(step.key, { note: e.target.value })}
+            />
+            {item.done && item.at && <small className="verify-at">✓ Done {item.at}</small>}
+          </div>
+        );
+      })}
+    </fieldset>
+  );
+}
+
 const photoKeys = (photos) => [photos.main && "main", ...photos.gallery.map((_, i) => `g${i}`)].filter(Boolean);
 
 function ApplicationPhotos({ photos, hidden, onToggle }) {
@@ -116,6 +173,12 @@ export default function AdminReviewQueue({ applications }) {
       return { ...prev, [id]: list.includes(key) ? list.filter((k) => k !== key) : [...list, key] };
     });
 
+  // manual checks per application, e.g. { "MED-…": { slmc: { done, note, at } } }
+  // TODO: save with the decision so the audit log shows who checked what
+  const [verify, setVerify] = useState({});
+  const updateCheck = (id, key, change) =>
+    setVerify((prev) => ({ ...prev, [id]: { ...prev[id], [key]: { ...prev[id]?.[key], ...change } } }));
+
   // TODO: send each decision to PATCH /api/admin/applications/{id} once the backend exists
   const decide = (id, decision) => setDecisions((prev) => ({ ...prev, [id]: decision }));
 
@@ -132,6 +195,9 @@ export default function AdminReviewQueue({ applications }) {
       {applications.map((a) => {
         const decision = decisions[a.id];
         const hasFail = Object.values(a.checks).includes("fail");
+        const checks = verify[a.id] ?? {};
+        const allChecked = VERIFY_STEPS.every((s) => checks[s.key]?.done);
+        const blocked = hasFail ? "Resolve AI flags first" : !allChecked ? "Finish the 3 manual checks first" : "";
 
         return (
           <div className="review" key={a.id}>
@@ -160,6 +226,7 @@ export default function AdminReviewQueue({ applications }) {
               ) : (
                 <div className="pmeta">📷 No photos · the card will show the patient&apos;s initials</div>
               )}
+              <VerifyChecklist checks={checks} locked={!!decision} onChange={(key, change) => updateCheck(a.id, key, change)} />
             </div>
 
             <div className="actions">
@@ -170,9 +237,10 @@ export default function AdminReviewQueue({ applications }) {
                 </>
               ) : (
                 <>
-                  <button className="btn btn-green" onClick={() => decide(a.id, "approved")} disabled={hasFail} title={hasFail ? "Resolve AI flags first" : ""} style={hasFail ? { opacity: 0.45 } : undefined}>
+                  <button className="btn btn-green" onClick={() => decide(a.id, "approved")} disabled={!!blocked} title={blocked} style={blocked ? { opacity: 0.45 } : undefined}>
                     Approve
                   </button>
+                  {blocked && <small className="approve-why">{blocked}</small>}
                   <button className="btn btn-ghost" onClick={() => decide(a.id, "info")}>Request info</button>
                   <button className="btn btn-red" onClick={() => decide(a.id, "rejected")}>Reject</button>
                 </>
