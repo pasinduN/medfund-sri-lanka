@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AdminDocumentViewer, { toBlobUrl } from "./AdminDocumentViewer";
 import { formatRs } from "@/lib/format";
+import { patientNeeds } from "@/lib/needs";
 
 const CHECK_LABELS = {
   stamp: "Hospital stamp",
@@ -120,6 +121,18 @@ function VerifyChecklist({ checks, locked, onChange }) {
   );
 }
 
+// What the patient asked for. Organ requests go through the hospital, never patient to donor.
+function NeedsLine({ needs, amount }) {
+  return (
+    <div className="pmeta needs-line">
+      Needs:
+      {needs.money && <span className="need-chip">💰 Money · {formatRs(amount)}</span>}
+      {needs.blood && <span className="need-chip blood">🩸 {needs.bloodGroup} blood</span>}
+      {needs.organ && <span className="need-chip organ">🫀 {needs.organType} · via hospital</span>}
+    </div>
+  );
+}
+
 const photoKeys = (photos) => [photos.main && "main", ...photos.gallery.map((_, i) => `g${i}`)].filter(Boolean);
 
 function ApplicationPhotos({ photos, hidden, onToggle }) {
@@ -208,8 +221,9 @@ export default function AdminReviewQueue({ applications }) {
                 {hasFail && <span className="vbadge" style={{ background: "var(--urgent-soft)", color: "var(--urgent)" }}>⚠ AI flagged</span>}
               </div>
               <div className="pmeta">
-                <b>{a.disease}</b> · {a.hospital} · 📍 {a.district} · {formatRs(a.need)}
+                <b>{a.disease}</b> · {a.hospital} · 📍 {a.district}
               </div>
+              <NeedsLine needs={patientNeeds(a)} amount={a.need} />
               <div className="pmeta">{a.id} · submitted {a.submitted}</div>
               <div className="checks">
                 {Object.entries(a.checks).map(([key, result]) => (

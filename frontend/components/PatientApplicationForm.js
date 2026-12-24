@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import PhotoUploader from "./PhotoUploader";
 import { PHOTO_SIZES, shrinkPhoto } from "@/lib/pharmacy/photo";
-import { DISTRICTS } from "@/lib/constants";
+import { BLOOD_GROUPS, DISTRICTS, ORGANS } from "@/lib/constants";
+import { noNeeds } from "@/lib/needs";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 import { emptyCampaignRecord, useCampaignRecord } from "@/lib/campaignStore";
@@ -18,6 +19,52 @@ const DOCUMENTS = [
   { name: "costEstimate", label: "ap_doc_estimate" },
   { name: "gnCertificate", label: "doc_gn" },
 ];
+
+// "Any — after life" is a donor's pledge, not something a patient asks for
+const PATIENT_ORGANS = ORGANS.filter((o) => !o.startsWith("Any"));
+
+// Money, blood, an organ — or more than one, since someone waiting for a kidney often needs money too
+function NeedPicker({ needs, onChange }) {
+  const { t } = useLanguage();
+  const set = (change) => onChange({ ...needs, ...change });
+  return (
+    <fieldset className="need-pick">
+      <legend>{t("need_h")}</legend>
+      <p className="hint">{t("need_hint")}</p>
+      <label className={`need-opt${needs.money ? " on" : ""}`}>
+        <input type="checkbox" checked={needs.money} onChange={(e) => set({ money: e.target.checked })} />
+        <span>💰 <b>{t("need_money")}</b><small>{t("need_money_desc")}</small></span>
+      </label>
+      <label className={`need-opt${needs.blood ? " on" : ""}`}>
+        <input type="checkbox" checked={needs.blood} onChange={(e) => set({ blood: e.target.checked, bloodGroup: needs.bloodGroup || BLOOD_GROUPS[0] })} />
+        <span>🩸 <b>{t("need_blood")}</b><small>{t("need_blood_desc")}</small></span>
+      </label>
+      {needs.blood && (
+        <div className="field need-more">
+          <label>{t("lbl_blood_group")}</label>
+          <select value={needs.bloodGroup} onChange={(e) => set({ bloodGroup: e.target.value })}>
+            {BLOOD_GROUPS.map((g) => <option key={g}>{g}</option>)}
+          </select>
+        </div>
+      )}
+      <label className={`need-opt${needs.organ ? " on" : ""}`}>
+        <input type="checkbox" checked={needs.organ} onChange={(e) => set({ organ: e.target.checked, organType: needs.organType || PATIENT_ORGANS[0] })} />
+        <span>🫀 <b>{t("need_organ")}</b><small>{t("need_organ_desc")}</small></span>
+      </label>
+      {needs.organ && (
+        <>
+          <div className="field need-more">
+            <label>{t("organ_tissue")}</label>
+            <select value={needs.organType} onChange={(e) => set({ organType: e.target.value })}>
+              {PATIENT_ORGANS.map((o) => <option key={o}>{o}</option>)}
+            </select>
+          </div>
+          <p className="need-legal">⚖️ {t("need_organ_legal")}</p>
+        </>
+      )}
+    </fieldset>
+  );
+}
 
 const NEXT_STEPS = [
   { title: "ap_s1_t", text: "ap_s1", color: "var(--green)", ring: "var(--green-soft)" },
@@ -97,10 +144,12 @@ export default function PatientApplicationForm() {
   const [photosPrivate, setPhotosPrivate] = useState(false);
   const [documents, setDocuments] = useState({});
   const [saveError, setSaveError] = useState("");
+  const [needs, setNeeds] = useState(() => ({ ...noNeeds(), money: true }));
+  const hasNeed = needs.money || needs.blood || needs.organ;
   const setDocument = (name, file) => setDocuments((prev) => ({ ...prev, [name]: file }));
   // photos are optional, but if any are added the patient's permission must be ticked
   const hasPhotos = Boolean(photos.main) || photos.gallery.length > 0;
-  const canSubmit = consent && (!hasPhotos || photoConsent);
+  const canSubmit = consent && hasNeed && (!hasPhotos || photoConsent);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -118,7 +167,9 @@ export default function PatientApplicationForm() {
           urgent: form.get("urgency") === "urgent",
           disease: form.get("disease"),
           hospital: form.get("hospital"),
-          need: Number(form.get("amount")),
+          // no money asked for means a goal of 0 — the page then shows only blood or organ help
+          need: needs.money ? Number(form.get("amount")) : 0,
+          needs,
           submitted: todayISO(),
           // shown on the public page only after the admin approves them;
           // public: false means the team uses the photos only for checking, never on the site
@@ -222,7 +273,10 @@ export default function PatientApplicationForm() {
           <div className="field"><label>{t("fact_hospital")}</label><input name="hospital" required placeholder={t("ap_hospital_ph")} /></div>
           <div className="field"><label>{t("ap_doctor")}</label><input name="doctor" placeholder={t("ap_doctor_ph")} /></div>
           <div className="field"><label>{t("ap_treatment")}</label><input name="treatment" placeholder={t("ap_treatment_ph")} /></div>
-          <div className="field"><label>{t("ap_amount")}</label><input name="amount" type="number" min="1" required placeholder={t("ap_amount_ph")} /></div>
+          <div className="field full"><NeedPicker needs={needs} onChange={setNeeds} /></div>
+          {needs.money && (
+            <div className="field"><label>{t("ap_amount")}</label><input name="amount" type="number" min="1" required placeholder={t("ap_amount_ph")} /></div>
+          )}
           <div className="field"><label>{t("ap_deadline")}</label><input name="deadline" type="date" /></div>
           <div className="field full">
             <label>{t("ap_urgency")}</label>
@@ -256,7 +310,8 @@ export default function PatientApplicationForm() {
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
         {t("ap_consent")}
       </label>
-      {consent && !canSubmit && <p className="form-error">{t("ap_photo_consent_needed")}</p>}
+      {!hasNeed && <p className="form-error">{t("need_pick_one")}</p>}
+      {consent && hasNeed && !canSubmit && <p className="form-error">{t("ap_photo_consent_needed")}</p>}
       {saveError && <p className="form-error" role="alert">{saveError}</p>}
       <button type="submit" className="btn btn-green btn-big" style={{ width: "100%", justifyContent: "center", opacity: canSubmit ? 1 : 0.5 }} disabled={!canSubmit}>
         {t("ap_submit")}

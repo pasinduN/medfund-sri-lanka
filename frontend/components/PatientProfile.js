@@ -78,7 +78,8 @@ export default function PatientProfile({ user }) {
             <span className="status-pill paused">{t("status_review")}</span>
           </div>
           <p>
-            <b>{record.application.disease}</b> · {record.application.hospital} · {formatRs(record.application.need)}
+            <b>{record.application.disease}</b> · {record.application.hospital}
+            {record.application.need > 0 && <> · {formatRs(record.application.need)}</>}
           </p>
           <p className="muted-sm">
             {t("tracking_no")}: <b>{record.application.reg}</b> · {t("submitted_on").replace("{date}", date(record.application.submitted))}

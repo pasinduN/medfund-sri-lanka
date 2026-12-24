@@ -1311,3 +1311,21 @@ main{animation:fade .35s ease}
 .verify-note{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;font-size:.86rem;max-width:100%;box-sizing:border-box}
 .approve-why{flex:1 1 100%;text-align:right;color:var(--muted);font-size:.78rem}
 @media(max-width:700px){.approve-why{text-align:left}}
+
+/* ---------- What the patient needs ---------- */
+.need-pick{border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;margin:0;display:grid;gap:8px}
+.need-pick legend{padding:0 6px;font-weight:700;font-size:.9rem}
+.need-pick .hint{margin:0}
+.need-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.need-opt.on{border-color:var(--green);background:var(--green-soft)}
+.need-opt input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)}
+.need-opt b{margin-left:4px}
+.need-opt small{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:2px}
+.need-more{margin:0 0 4px 30px}
+.need-legal{margin:0 0 0 30px;padding:8px 12px;border-radius:10px;background:#FFF1E0;color:#8a5a00;font-size:.82rem;line-height:1.45}
+[data-theme=dark] .need-legal{background:#3A2E14;color:#E3B55A}
+.needs-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 12px;font-size:.88rem}
+.need-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--green-soft);color:var(--green);white-space:nowrap}
+.need-chip.blood{background:var(--urgent-soft);color:var(--urgent)}
+.need-chip.organ{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue-deep,var(--blue))}
+.review .needs-line{margin:4px 0 0}

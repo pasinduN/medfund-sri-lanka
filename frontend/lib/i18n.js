@@ -1039,6 +1039,18 @@ export const dictionary = {
   gate_donor: { en: "Log in to become a donor, so your donor card and donation history are saved.", si: "ඔබේ donor card එක සහ පරිත්‍යාග ඉතිහාසය save කරන්න, donor කෙනෙක් වෙන්න login වෙන්න.", ta: "உங்கள் கொடையாளர் அட்டையும் வரலாறும் சேமிக்கப்பட, கொடையாளராக உள்நுழையவும்." },
   gate_order: { en: "Log in to place your order, so you can track it and the pharmacy can reach you.", si: "Order එක track කරන්න සහ pharmacy එකට ඔබව contact කරන්න පුළුවන් වෙන්න, order කරන්න login වෙන්න.", ta: "ஆர்டரைக் கண்காணிக்கவும் மருந்தகம் உங்களைத் தொடர்பு கொள்ளவும், ஆர்டர் செய்ய உள்நுழையவும்." },
   gate_free: { en: "Creating an account is free and takes a minute.", si: "ගිණුමක් හදන එක නොමිලේ, විනාඩියක් යනවා.", ta: "கணக்கு உருவாக்குவது இலவசம், ஒரு நிமிடம் ஆகும்." },
+    // ---------- What the patient needs ----------
+  need_h: { en: "What does the patient need?", si: "රෝගියාට අවශ්‍ය මොනවාද?", ta: "நோயாளிக்கு என்ன தேவை?" },
+  need_hint: { en: "Tick everything that applies. You can tick more than one.", si: "ගැළපෙන හැම එකක්ම tick කරන්න. එකකට වඩා tick කරන්න පුළුවන්.", ta: "பொருந்தும் அனைத்தையும் தேர்வு செய்யவும். ஒன்றுக்கு மேற்பட்டவற்றைத் தேர்வு செய்யலாம்." },
+  need_money: { en: "Money", si: "මුදල්", ta: "பணம்" },
+  need_money_desc: { en: "For surgery, treatment or medicine. Paid straight to the hospital.", si: "සැත්කම, ප්‍රතිකාර හෝ බෙහෙත් සඳහා. මුදල් කෙලින්ම hospital එකට ගෙවනවා.", ta: "அறுவை சிகிச்சை, சிகிச்சை அல்லது மருந்துக்கு. பணம் நேரடியாக மருத்துவமனைக்குச் செலுத்தப்படும்." },
+  need_blood: { en: "Blood", si: "රුධිරය", ta: "இரத்தம்" },
+  need_blood_desc: { en: "Blood donors can offer to help, and you contact them.", si: "රුධිර දායකයන්ට උදව් කරන්න ඉදිරිපත් වෙන්න පුළුවන්. ඊට පස්සේ ඔබ ඔවුන්ව contact කරනවා.", ta: "இரத்தக் கொடையாளர்கள் உதவ முன்வரலாம், பின்னர் நீங்கள் அவர்களைத் தொடர்பு கொள்ளலாம்." },
+  need_organ: { en: "An organ", si: "අවයවයක්", ta: "ஒரு உறுப்பு" },
+  need_organ_desc: { en: "Organ offers go to the hospital through the MedFund team.", si: "අවයව දෙන්න ඉදිරිපත් වන අය MedFund කණ්ඩායම හරහා hospital එකට යොමු කරනවා.", ta: "உறுப்பு வழங்க முன்வருபவர்கள் MedFund குழு மூலம் மருத்துவமனைக்கு அனுப்பப்படுவார்கள்." },
+  need_organ_legal: { en: "By law, an organ from a living donor who is not family must be approved by the hospital. Buying or selling organs is against the law, so no money may change hands.", si: "නීතිය අනුව, පවුලේ නොවන ජීවත්ව සිටින දායකයෙකුගේ අවයවයක් hospital එක අනුමත කළ යුතුයි. අවයව මිලදී ගැනීම හෝ විකිණීම නීතියට විරුද්ධයි. ඒ නිසා කිසිම මුදලක් දෙන්නවත් ගන්නවත් බෑ.", ta: "சட்டப்படி, குடும்பத்தைச் சேராத உயிருள்ள கொடையாளரின் உறுப்பை மருத்துவமனை அங்கீகரிக்க வேண்டும். உறுப்புகளை வாங்குவதும் விற்பதும் சட்டவிரோதம், எனவே எந்தப் பணமும் கைமாறக் கூடாது." },
+  need_pick_one: { en: "Tick at least one thing the patient needs.", si: "රෝගියාට අවශ්‍ය අවම වශයෙන් එකක්වත් tick කරන්න.", ta: "நோயாளிக்குத் தேவையான குறைந்தது ஒன்றைத் தேர்வு செய்யவும்." },
+  needs_label: { en: "Needs:", si: "අවශ්‍ය:", ta: "தேவை:" },
 };
 
 export function translate(key, lang) {

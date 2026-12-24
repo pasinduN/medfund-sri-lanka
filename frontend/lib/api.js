@@ -19,6 +19,7 @@ const patients = [
   {
     id: 2, name: "Sithmi Jayawardena", init: "SJ", disease: "Leukemia (ALL)", hospital: "Lady Ridgeway Children's Hospital",
     doctor: "Dr. K. Herath", district: "Colombo", need: 3800000, got: 1102000, days: 34, urgent: true, reg: "MED-2026-000158",
+    needs: { money: true, blood: true, bloodGroup: "O−" },
     story: "Sithmi is 7 years old and loves drawing elephants. She was diagnosed with acute lymphoblastic leukemia in May. Her chemotherapy is covered, but the family needs support for a bone-marrow procedure and six months of medication.",
         bank: "People's Bank", branch: "Borella",
     updates: [
@@ -49,6 +50,7 @@ const patients = [
   {
     id: 5, name: "Kusum Dissanayake", init: "KD", disease: "Cancer treatment", hospital: "Apeksha Hospital, Maharagama",
     doctor: "Dr. P. Rathnayake", district: "Colombo", need: 2100000, got: 640000, days: 27, urgent: false, reg: "MED-2026-000176",
+    needs: { money: true, blood: true, bloodGroup: "A+" },
     story: "Kusum, 51, is undergoing treatment for breast cancer at Apeksha Hospital. Support is needed for targeted-therapy medication not covered by the free health service.",
         bank: "HNB", branch: "Maharagama",
     updates: [["05 Jul 2026", "Campaign verified", "Oncologist's recommendation letter confirmed."]],
@@ -129,11 +131,13 @@ const applications = [
   {
     id: "MED-2026-PENDING-0192", name: "Saman Kumara", disease: "Kidney failure", hospital: "Teaching Hospital, Kurunegala",
     district: "Kurunegala", need: 1800000, urgent: true, submitted: "09 Nov 2026",
+    needs: { money: true, organ: true, organType: "Kidney" },
     checks: { stamp: "pass", signature: "pass", duplicate: "pass", edits: "pass" },
   },
   {
     id: "MED-2026-PENDING-0189", name: "Hiruni Fernando", disease: "Congenital heart defect", hospital: "Lady Ridgeway Children's Hospital",
     district: "Gampaha", need: 3200000, urgent: true, submitted: "08 Nov 2026",
+    needs: { money: true, blood: true, bloodGroup: "B−" },
     checks: { stamp: "pass", signature: "pass", duplicate: "pass", edits: "warn" },
   },
   {

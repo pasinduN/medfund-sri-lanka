@@ -68,6 +68,7 @@ export default function AdminDashboard({ applications, patients }) {
       hospital: app.hospital,
       district: app.district || "—",
       need: app.need,
+      needs: app.needs,
       urgent: app.urgent,
       submitted: formatDate(app.submitted, lang),
       photos: app.photos,

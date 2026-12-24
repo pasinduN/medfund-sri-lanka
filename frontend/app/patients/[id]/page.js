@@ -7,6 +7,7 @@ import PatientPhoto from "@/components/PatientPhoto";
 import T from "@/components/T";
 import { getPatient, getPatients } from "@/lib/api";
 import { colors } from "@/lib/format";
+import { needChips, patientNeeds } from "@/lib/needs";
 
 export async function generateStaticParams() {
   const patients = await getPatients();
@@ -46,6 +47,14 @@ export default async function PatientDetailPage({ params }) {
                 <span className="vbadge"><T k="verified_patient" /></span>
                 <span className="reg">{p.reg}</span>
                 <span className="pmeta"><T k="checked_line" /></span>
+              </div>
+              <div className="needs-line">
+                <b><T k="needs_label" /></b>
+                {needChips(patientNeeds(p)).map((c) => (
+                  <span key={c.key} className={`need-chip ${c.key}`}>
+                    {c.icon} <T k={c.label} />{c.detail && <> · {c.detail}</>}
+                  </span>
+                ))}
               </div>
               <p style={{ color: "var(--muted)", fontSize: ".98rem" }}>{p.story}</p>
               {p.gallery?.length > 0 && <PatientGallery name={p.name} reg={p.reg} photos={p.gallery} />}
