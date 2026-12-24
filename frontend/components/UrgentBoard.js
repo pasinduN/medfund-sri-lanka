@@ -1,12 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useDonate } from "./DonateProvider";
+import UrgentButton from "./UrgentButton";
 import { useLanguage } from "./LanguageProvider";
 
 function UrgentItem({ item, buttonClass, patients }) {
-  const { openDonate } = useDonate();
-
   return (
     <div className="uitem">
       <span className="uic">{item.icon}</span>
@@ -14,15 +11,7 @@ function UrgentItem({ item, buttonClass, patients }) {
         <b>{item.title}</b> {item.text}
         <span className="uw">⏱ {item.when}</span>
       </div>
-      {item.donateId ? (
-        <button className={`btn ${buttonClass}`} onClick={() => openDonate(patients.find((p) => p.id === item.donateId))}>
-          {item.button}
-        </button>
-      ) : (
-        <Link className={`btn ${buttonClass}`} href={item.href}>
-          {item.button}
-        </Link>
-      )}
+      <UrgentButton item={item} buttonClass={buttonClass} patients={patients} />
     </div>
   );
 }
@@ -46,4 +35,4 @@ export default function UrgentBoard({ needs, donors, patients }) {
       </div>
     </div>
   );
-}
+}

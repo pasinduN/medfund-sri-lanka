@@ -6,6 +6,8 @@ import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 import DonorProfile from "./DonorProfile";
 import PatientProfile from "./PatientProfile";
+import PatientOffers from "./PatientOffers";
+import { useFocusCard } from "@/lib/useFocusCard";
 import { initials } from "@/lib/format";
 
 const noSubscribe = () => () => {};
@@ -15,6 +17,8 @@ export default function ProfileView() {
   const { user } = useAuth();
   // false on the server and while hydrating, so a logged-in visitor never sees the "please log in" box flash
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  // notifications open /profile?focus=campaign, ?focus=donor or ?focus=offer-…
+  useFocusCard(mounted && Boolean(user));
 
   if (!mounted) return <div className="panel profile-loading" aria-busy="true" />;
 
@@ -40,8 +44,15 @@ export default function ProfileView() {
         <span className={`role-tag ${user.role}`}>{t(`role_${user.role}`)}</span>
       </div>
 
-      {user.role === "patient" && <PatientProfile user={user} />}
-      {user.role !== "admin" && <DonorProfile user={user} hideWhenEmpty={user.role === "patient"} />}
+      {user.role === "patient" && (
+        <>
+          <div className="focus-area" data-focus="campaign"><PatientProfile user={user} /></div>
+          <PatientOffers />
+        </>
+      )}
+      {user.role !== "admin" && (
+        <div className="focus-area" data-focus="donor"><DonorProfile user={user} hideWhenEmpty={user.role === "patient"} /></div>
+      )}
     </>
   );
-}
+}

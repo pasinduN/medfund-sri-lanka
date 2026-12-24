@@ -25,7 +25,8 @@ const SEEDS = {
     ],
   },
 };
-
+// Dilani (demo) runs campaign #2 for her daughter Sithmi
+SEEDS.u5 = { application: null, campaign: { patientId: 2, status: "live" }, history: [] };
 export const emptyCampaignRecord = () => ({ application: null, campaign: null, history: [] });
 
 function readRaw(userId) {

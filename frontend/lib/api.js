@@ -80,7 +80,7 @@ const donors = [
 ];
 
 const urgentNeeds = [
-  { icon: "🩸", title: "O− blood needed", text: "for Sithmi's surgery — Lady Ridgeway Children's Hospital.", when: "Needed today", button: "Find O− donors", href: "/donors?q=o−" },
+  { icon: "🩸", title: "O− blood needed", text: "for Sithmi's surgery — Lady Ridgeway Children's Hospital.", when: "Needed today", button: "Find O− donors", href: "/donors?q=o−", patientId: 2 },
   { icon: "💰", title: "Nimal's kidney transplant", text: "— surgery scheduled, funding still short.", when: "12 days left", button: "Donate", donateId: 1 },
   { icon: "🫁", title: "Recipient needed", text: "— matched kidney must be accepted within the viability window.", when: "~24-hour window", button: "View case", href: "/patients/1" },
 ];

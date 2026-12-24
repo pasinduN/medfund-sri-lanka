@@ -19,6 +19,7 @@ import { useReportedReviews } from "@/lib/pharmacy/reviewStore";
 import { useCatalogRequests } from "@/lib/pharmacy/catalogRequests";
 import { formatDate, todayISO } from "@/lib/dates";
 import { formatRs } from "@/lib/format";
+import { updateOffer, useOffers } from "@/lib/offerStore";
 
 const noSubscribe = () => () => {};
 const TABS = ["patients", "donors", "pharmacies"];
@@ -70,6 +71,8 @@ export default function AdminDashboard({ applications, patients }) {
     return () => clearTimeout(timer);
   }, [mounted, focus, tab, router]);
   const [dialog, setDialog] = useState(null);
+  // organ offers never go straight to the family: the team checks them and passes them to the hospital
+  const organOffers = useOffers().filter((o) => o.kind === "organ" && o.status === "new");
   // the demo stores are read directly below, so bump this after each action to redraw
   const [, refresh] = useReducer((n) => n + 1, 0);
 
@@ -214,6 +217,29 @@ export default function AdminDashboard({ applications, patients }) {
 
       {tab === "patients" && (
         <>
+          <div className="sec-head" data-focus="organ-offers"><h2>Organ offers</h2></div>
+          {organOffers.length === 0 && <p className="muted-sm admin-empty">No organ offers waiting.</p>}
+          {organOffers.map((o) => (
+            <div className="review" key={o.id} data-focus={`organ-${o.id}`}>
+              <div>
+                <div className="pname">
+                  🫀 {o.organType} for {o.patientName}
+                  <span className="status-pill paused">{o.direction === "to_patient" ? "Donor offered" : "Family asked a pledged donor"}</span>
+                </div>
+                <div className="pmeta">
+                  <b>{o.donor.name}</b> · 🩸 {o.donor.bloodGroup || "—"} · 📍 {o.donor.district || "—"}
+                  {o.donor.phone && <> · 📞 {o.donor.phone}</>}
+                  {o.donor.guest && " · no account"}
+                </div>
+                <div className="pmeta">Check the donor, then pass the details to the hospital&apos;s transplant team. Never share them with the family.</div>
+              </div>
+              <div className="actions">
+                <button className="btn btn-green" onClick={() => updateOffer(o.id, { status: "referred" })}>Sent to hospital</button>
+                <button className="btn btn-ghost" onClick={() => updateOffer(o.id, { status: "dismissed" })}>Not suitable</button>
+              </div>
+            </div>
+          ))}
+
           <div className="sec-head"><h2>Close requests</h2></div>
           {closeRequests.length === 0 && <p className="muted-sm admin-empty">No close requests right now.</p>}
           {closeRequests.map((item) => {
@@ -358,4 +384,4 @@ export default function AdminDashboard({ applications, patients }) {
       )}
     </>
   );
-}
+}

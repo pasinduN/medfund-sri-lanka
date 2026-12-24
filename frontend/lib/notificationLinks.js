@@ -25,6 +25,30 @@ const LINKS = {
   question_answered: (p) => `/medicines/${p.medicineId}/${p.pharmacyId}#qa`,
   review_reply: (p) => (p.pharmacyId ? `/pharmacies/${p.pharmacyId}#reviews` : "/orders"),
 
+  // patient (the family running a campaign)
+  blood_offer: (p) => `/profile?focus=${p.id ? `offer-${p.id}` : "offers"}`,
+  organ_offer_patient: () => "/profile?focus=offers",
+  close_sent: () => "/profile?focus=campaign",
+  close_approved: () => "/profile?focus=campaign",
+  close_rejected: () => "/profile?focus=campaign",
+  admin_paused: () => "/profile?focus=campaign",
+  admin_resumed: () => "/profile?focus=campaign",
+  admin_closed: () => "/profile?focus=campaign",
+  goal_reached: () => "/profile?focus=campaign",
+  milestone: () => "/profile?focus=campaign",
+
+  // donor
+  help_request: (p) => `/patients/${p.patientId}#help`,
+  help_request_urgent: (p) => `/patients/${p.patientId}#help`,
+  donor_verified: () => "/profile?focus=donor",
+  donor_rejected: () => "/profile?focus=donor",
+  donor_suspended: () => "/profile?focus=donor",
+  donor_restored: () => "/profile?focus=donor",
+  donor_removed: () => "/profile?focus=donor",
+  reward_tier: () => "/profile?focus=donor",
+  donation_logged: () => "/profile?focus=donor",
+  donation_logged_blood: () => "/profile?focus=donor",
+
   // admin — ?tab= opens the right tab on the admin page
   // older notifications only carry a name, so the card is found by name instead
   new_application: (p) => admin("patients", p.id ?? (p.name && `app-name:${p.name}`)),
@@ -32,10 +56,11 @@ const LINKS = {
   new_donor: (p) => admin("donors", p.id ? `donor-${p.id}` : p.name && `donor-name:${p.name}`),
   new_pharmacy: (p) => admin("pharmacies", p.id ? `pharmacy-${p.id}` : p.name && `pharmacy-name:${p.name}`),
   catalog_request: () => admin("pharmacies", "catalog"),
+  organ_offer: (p) => admin("patients", p.id ? `organ-${p.id}` : "organ-offers"),
 };
 
 // Returns the page for a notification, or null when it has nowhere to go
 export function notificationHref(note) {
   const link = LINKS[note?.type];
   return link ? link(note.params ?? {}) : null;
-}
+}

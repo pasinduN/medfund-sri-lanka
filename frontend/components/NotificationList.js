@@ -24,6 +24,11 @@ const ICONS = {
   close_approved: "📁",
   close_rejected: "▶",
   new_donor: "🩸",
+  blood_offer: "🙋",
+  organ_offer: "🫀",
+  organ_offer_patient: "🫀",
+  help_request: "🩸",
+  help_request_urgent: "⚡",
   donor_verified: "✅",
   donor_rejected: "✕",
   donor_suspended: "⏸",
@@ -61,4 +66,4 @@ export default function NotificationList({ items, onOpen, limit }) {
       ))}
     </ul>
   );
-}
+}

@@ -13,6 +13,8 @@ export const DEMO_ACCOUNTS = [
   { id: "u2", name: "Nimal Perera", email: "nimal@demo.lk", phone: "0712345678", role: "patient", patientId: 1 },
   { id: "u3", name: "MedFund Admin", email: "admin@medfund.lk", phone: "0700000000", role: "admin" },
   { id: "u4", name: "Lotus Pharmacy", email: "pharmacy@demo.lk", phone: "0761234567", role: "pharmacy" },
+    // Sithmi's mother runs campaign #2, which also needs O− blood
+  { id: "u5", name: "Dilani Jayasekara", email: "dilani@demo.lk", phone: "0723456789", role: "patient", patientId: 2 },
 ];
 
 // "+94 77 123 4567", "077-1234567" and "0771234567" all become "0771234567"

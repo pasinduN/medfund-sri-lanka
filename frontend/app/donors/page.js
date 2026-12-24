@@ -2,14 +2,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 import DonorDirectory from "@/components/DonorDirectory";
 import T from "@/components/T";
-import { getDonors } from "@/lib/api";
+import { getDonors, getPatients } from "@/lib/api";
 
 export const metadata = {
   title: "Donor directory — MedFund Sri Lanka",
 };
 
 export default async function DonorsPage() {
-  const donors = await getDonors();
+  const [donors, patients] = await Promise.all([getDonors(), getPatients()]);
 
   return (
     <section>
@@ -25,13 +25,13 @@ export default async function DonorsPage() {
 
         {/* useSearchParams needs a Suspense boundary so the rest of the page can be prerendered */}
         <Suspense fallback={<div className="empty">Loading donors…</div>}>
-          <DonorDirectory donors={donors} />
+          <DonorDirectory donors={donors} patients={patients} />
         </Suspense>
 
         <p className="legal" style={{ marginTop: 16 }}>
-          📞 Phone numbers are never published. Press &quot;Request contact&quot; and MedFund connects you with the donor directly — this protects donors from spam and harassment.
+          <T k="dir_legal" />
         </p>
       </div>
     </section>
   );
-}
+}

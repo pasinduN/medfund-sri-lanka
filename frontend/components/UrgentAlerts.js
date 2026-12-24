@@ -1,11 +1,9 @@
 "use client";
 
-import Link from "next/link";
-import { useDonate } from "./DonateProvider";
+import UrgentButton from "./UrgentButton";
 import { useLanguage } from "./LanguageProvider";
 
 function Alert({ item, type, patients }) {
-  const { openDonate } = useDonate();
   const { t } = useLanguage();
   const isNeed = type === "need";
   const buttonClass = isNeed ? "btn-blue" : "btn-green";
@@ -17,15 +15,7 @@ function Alert({ item, type, patients }) {
         {item.icon} <b>{item.title}</b> {item.text}
       </span>
       <span className="when" style={isNeed ? undefined : { color: "var(--green)" }}>⏱ {item.when}</span>
-      {item.donateId ? (
-        <button className={`btn ${buttonClass}`} onClick={() => openDonate(patients.find((p) => p.id === item.donateId))}>
-          {item.button}
-        </button>
-      ) : (
-        <Link className={`btn ${buttonClass}`} href={item.href}>
-          {item.button}
-        </Link>
-      )}
+      <UrgentButton item={item} buttonClass={buttonClass} patients={patients} />
     </div>
   );
 }
@@ -37,4 +27,4 @@ export default function UrgentAlerts({ needs, donors, patients }) {
       {donors.map((item) => <Alert key={item.title} item={item} type="give" patients={patients} />)}
     </div>
   );
-}
+}
