@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
+import AdminCaseDetails from "./AdminCaseDetails";
 import AdminReviewQueue from "./AdminReviewQueue";
 import AdminActionDialog from "./AdminActionDialog";
 import AdminPharmacies from "./pharmacy/AdminPharmacies";
@@ -269,6 +270,7 @@ export default function AdminDashboard({ applications, patients }) {
                   <div className="pmeta">Asked by {item.account.name} on {formatDate(extension.date, lang)}</div>
                   <div className="pmeta">“{extension.reason}”</div>
                   <div className="pmeta">Check the new treatment date with the hospital before saying yes. Only one extension per campaign.</div>
+                  <AdminCaseDetails patient={p} account={item.account} campaign={item.record.campaign} />
                 </div>
                 <div className="actions">
                   <button className="btn btn-green" onClick={() => answerExtension(item, true)}>Give {extension.days} more days</button>
@@ -290,6 +292,7 @@ export default function AdminDashboard({ applications, patients }) {
                   <div className="pmeta"><b>{p.disease}</b> · {p.hospital} · {formatRs(raisedSoFar(p, item.record.campaign))} of {formatRs(p.need)}</div>
                   <div className="pmeta">Asked by {item.account.name} on {formatDate(request.date, lang)} · <b>{t(request.reason)}</b></div>
                   {request.note && <div className="pmeta">“{request.note}”</div>}
+                  <AdminCaseDetails patient={p} account={item.account} campaign={item.record.campaign} />
                 </div>
                 <div className="actions">
                   <button className="btn btn-red" onClick={() => approveClose(item)}>Approve close</button>
@@ -422,4 +425,4 @@ export default function AdminDashboard({ applications, patients }) {
       )}
     </>
   );
-}
+}
