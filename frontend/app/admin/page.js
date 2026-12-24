@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import AdminDashboard from "@/components/AdminDashboard";
 import { getPatients, getPendingApplications } from "@/lib/api";
 
@@ -15,7 +16,10 @@ export default async function AdminPage() {
     <section>
       <div className="wrap">
         <span className="admin-badge">🛡 ADMIN</span>
-        <AdminDashboard applications={applications} patients={patients} />
+        {/* the dashboard reads ?tab= from the address, which is only known in the browser */}
+        <Suspense fallback={null}>
+          <AdminDashboard applications={applications} patients={patients} />
+        </Suspense>
       </div>
     </section>
   );

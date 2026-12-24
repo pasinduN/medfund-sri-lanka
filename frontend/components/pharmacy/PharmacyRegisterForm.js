@@ -43,20 +43,21 @@ export default function PharmacyRegisterForm({ user, existing }) {
     }
 
     setError("");
+    const id = existing?.id ?? `ph${Date.now()}`;
     savePharmacy({
       ...existing,
       ...values,
       licenceNo,
       phone,
       district: form.get("district"),
-      id: existing?.id ?? `ph${Date.now()}`,
+      id,
       accountId: user.id,
       status: "pending",
       reason: "",
       submittedOn: todayISO(),
       reviewedOn: null,
     });
-    notifyAdmins("new_pharmacy", { name: values.name });
+    notifyAdmins("new_pharmacy", { name: values.name, id });
   };
 
   return (

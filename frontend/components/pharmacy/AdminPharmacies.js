@@ -61,7 +61,7 @@ function Actions({ pharmacy }) {
 function PharmacyRow({ pharmacy }) {
   const { t } = useLanguage();
   return (
-    <div className="ph-admin-row">
+    <div className="ph-admin-row" data-focus={`pharmacy-${pharmacy.id}`} data-focus-name={`pharmacy-name:${pharmacy.name}`}>
       <div className="who">
         <b>{pharmacy.status === "verified" ? <Link href={`/pharmacies/${pharmacy.id}`}>{pharmacy.name}</Link> : pharmacy.name}</b> · {pharmacy.district}
         <small>Licence {pharmacy.licenceNo} · {pharmacy.pharmacistName} ({pharmacy.pharmacistRegNo})</small>
@@ -86,7 +86,7 @@ function CatalogRequests() {
   };
 
   return (
-    <section className="panel ph-admin-group">
+    <section className="panel ph-admin-group" data-focus="catalog">
       <h3>Medicines to add to the list ({open.length})</h3>
       {open.length === 0 && <p>Nothing here.</p>}
       {open.map((r) => (

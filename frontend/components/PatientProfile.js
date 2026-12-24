@@ -56,7 +56,7 @@ export default function PatientProfile({ user }) {
     save({ ...record, campaign: { ...campaign, status: "close_requested", request: { reason, note, date: todayISO() } } });
     setHold(campaign.patientId, "paused", "mod_r_close_requested");
     notify(user.id, "close_sent");
-    notifyAdmins("close_request_admin", { name: user.name });
+    notifyAdmins("close_request_admin", { name: user.name, id: user.id });
     setAsking(false);
   };
   const withdrawRequest = () => {

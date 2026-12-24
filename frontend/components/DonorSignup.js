@@ -51,7 +51,7 @@ export default function DonorSignup() {
       district: form.get("district"),
       urgent: form.get("urgency") === "urgent",
     });
-    if (!record) notifyAdmins("new_donor", { name: user.name });
+    if (!record) notifyAdmins("new_donor", { name: user.name, id: user.id });
     setBloodResult("saved");
   };
 

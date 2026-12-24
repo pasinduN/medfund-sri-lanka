@@ -1329,3 +1329,11 @@ main{animation:fade .35s ease}
 .need-chip.blood{background:var(--urgent-soft);color:var(--urgent)}
 .need-chip.organ{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue-deep,var(--blue))}
 .review .needs-line{margin:4px 0 0}
+
+/* ---------- Card opened from a notification ---------- */
+.focus-flash{animation:focus-flash 3.2s ease-out;scroll-margin-top:90px}
+@keyframes focus-flash{
+  0%,40%{box-shadow:0 0 0 3px var(--blue),0 10px 30px color-mix(in srgb,var(--blue) 30%,transparent);background-color:color-mix(in srgb,var(--blue) 8%,var(--card))}
+  100%{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){.focus-flash{animation:none;outline:3px solid var(--blue);outline-offset:2px}}

@@ -213,7 +213,7 @@ export default function AdminReviewQueue({ applications }) {
         const blocked = hasFail ? "Resolve AI flags first" : !allChecked ? "Finish the 3 manual checks first" : "";
 
         return (
-          <div className="review" key={a.id}>
+          <div className="review" key={a.id} data-focus={a.id} data-focus-name={`app-name:${a.name}`}>
             <div>
               <div className="pname">
                 {a.name}

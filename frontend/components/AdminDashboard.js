@@ -1,7 +1,8 @@
 "use client";
 
-import { useReducer, useState, useSyncExternalStore } from "react";
+import { useEffect, useReducer, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 import AdminReviewQueue from "./AdminReviewQueue";
@@ -20,6 +21,7 @@ import { formatDate, todayISO } from "@/lib/dates";
 import { formatRs } from "@/lib/format";
 
 const noSubscribe = () => () => {};
+const TABS = ["patients", "donors", "pharmacies"];
 
 // Kept vague on purpose: the donor's notification never names a disease
 const DONOR_REMOVE_REASONS = ["donor_r_fake", "donor_r_medical", "donor_r_other"];
@@ -34,7 +36,39 @@ export default function AdminDashboard({ applications, patients }) {
   const reportedReviews = useReportedReviews();
   const catalogRequests = useCatalogRequests().filter((r) => r.status === "open");
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const [tab, setTab] = useState("patients");
+  // the tab lives in the address (?tab=donors), so a notification can open the right one
+  const router = useRouter();
+  const params = useSearchParams();
+  const asked = params.get("tab");
+  const tab = TABS.includes(asked) ? asked : "patients";
+  const setTab = (name) => router.replace(`/admin?tab=${name}`, { scroll: false });
+  const focus = params.get("focus");
+
+  // a notification can point at one card: scroll to it and light it up for a few seconds
+  useEffect(() => {
+    if (!mounted || !focus) return;
+    let tries = 0;
+    let timer;
+    let fade;
+    const find = () => {
+      const key = CSS.escape(focus);
+      const card = document.querySelector(`[data-focus="${key}"], [data-focus-name="${key}"]`);
+      if (!card) {
+        // lists from the demo stores can appear a moment later; give up after about a second
+        if (++tries < 10) timer = setTimeout(find, 100);
+        return;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("focus-flash");
+      void card.offsetWidth; // restart the animation if the same card is opened twice
+      card.classList.add("focus-flash");
+      fade = setTimeout(() => card.classList.remove("focus-flash"), 3300);
+      // drop ?focus= so opening the same notification again works too
+      router.replace(`/admin?tab=${tab}`, { scroll: false });
+    };
+    find();
+    return () => clearTimeout(timer);
+  }, [mounted, focus, tab, router]);
   const [dialog, setDialog] = useState(null);
   // the demo stores are read directly below, so bump this after each action to redraw
   const [, refresh] = useReducer((n) => n + 1, 0);
@@ -186,7 +220,7 @@ export default function AdminDashboard({ applications, patients }) {
             const p = patientById(item.record.campaign.patientId);
             const { request } = item.record.campaign;
             return (
-              <div className="review" key={item.account.id}>
+              <div className="review" key={item.account.id} data-focus={`close-${item.account.id}`} data-focus-name={`close-name:${item.account.name}`}>
                 <div>
                   <div className="pname">{p.name}</div>
                   <div className="pmeta"><b>{p.disease}</b> · {p.hospital} · {formatRs(raisedSoFar(p, item.record.campaign))} of {formatRs(p.need)}</div>
@@ -235,7 +269,7 @@ export default function AdminDashboard({ applications, patients }) {
           <div className="sec-head"><h2>New donor registrations</h2></div>
           {newDonors.length === 0 && <p className="muted-sm admin-empty">Every donor is verified.</p>}
           {newDonors.map(({ account, record }) => (
-            <div className="review" key={account.id}>
+            <div className="review" key={account.id} data-focus={`donor-${account.id}`} data-focus-name={`donor-name:${account.name}`}>
               <div>
                 <div className="pname">{account.name} <span className="status-pill paused">Waiting</span></div>
                 <div className="pmeta"><b>{record.bloodGroup || "Blood group not given"}</b> · 📍 {record.district || "—"} · {account.phone}</div>
@@ -250,7 +284,7 @@ export default function AdminDashboard({ applications, patients }) {
 
           <div className="sec-head"><h2>Registered donors</h2></div>
           {donorAccounts.map(({ account, record }) => (
-            <div className="review" key={account.id}>
+            <div className="review" key={account.id} data-focus={`donor-${account.id}`}>
               <div>
                 <div className="pname">
                   {account.name}

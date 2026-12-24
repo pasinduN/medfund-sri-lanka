@@ -187,7 +187,7 @@ export default function PatientApplicationForm() {
         return;
       }
       save(newRecord);
-      notifyAdmins("new_application", { name: form.get("fullName") });
+      notifyAdmins("new_application", { name: form.get("fullName"), id: reg });
     }
     setTracking(reg);
     window.scrollTo({ top: 0, behavior: "smooth" });

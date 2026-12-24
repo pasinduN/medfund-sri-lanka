@@ -21,7 +21,7 @@ const SEEDS = {
     { id: "s3", type: "campaign_live", params: {}, href: "/patients/1", date: "2026-10-04T08:00:00", read: true },
   ],
   u3: [
-    { id: "s1", type: "new_application", params: { name: "Saman Kumara" }, href: "/admin", date: "2026-11-16T11:20:00", read: false },
+    { id: "s1", type: "new_application", params: { name: "Saman Kumara", id: "MED-2026-PENDING-0192" }, href: "/admin", date: "2026-11-16T11:20:00", read: false },
   ],
 };
 
