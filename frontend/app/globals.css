@@ -1376,3 +1376,17 @@ main{animation:fade .35s ease}
 .dir-ask{padding:9px 16px;font-size:.85rem;white-space:nowrap}
 .focus-area{display:grid;gap:18px;border-radius:22px}
 @media(max-width:600px){.offer-acts{flex:1 1 100%}.offer-acts .btn{flex:1;justify-content:center}.drow .dir-ask{flex-basis:100%;justify-content:center}}
+
+/* ---------- Demo: confirm and undo "goal reached" ---------- */
+.goal-dlg-list{margin:0 0 14px;padding-left:20px;display:grid;gap:4px;color:var(--muted);font-size:.9rem}
+.goal-dlg-tick{align-items:flex-start;line-height:1.45}
+.goal-dlg-tick input{flex:none;margin-top:2px}
+.btn:disabled:not(.btn-green){cursor:not-allowed}
+.demo-undo{padding:7px 12px;font-size:.82rem}
+/* ---------- Deadline, more time & money after a campaign ---------- */
+.close-money{margin:0 0 14px}
+.paid-line{display:block;color:var(--green)!important;font-weight:600}
+.demo-box .form-actions{flex-wrap:wrap}
+.policy-page{max-width:760px}
+.policy-intro{font-size:1.05rem;margin:8px 0 16px}
+.policy-list{display:grid;gap:10px;padding-left:22px;margin:0 0 18px;line-height:1.6}

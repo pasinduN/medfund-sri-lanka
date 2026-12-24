@@ -35,6 +35,10 @@ const LINKS = {
   admin_resumed: () => "/profile?focus=campaign",
   admin_closed: () => "/profile?focus=campaign",
   goal_reached: () => "/profile?focus=campaign",
+  deadline_soon: () => "/profile?focus=campaign",
+  deadline_closed: () => "/profile?focus=campaign",
+  extension_approved: () => "/profile?focus=campaign",
+  extension_rejected: () => "/profile?focus=campaign",
   milestone: () => "/profile?focus=campaign",
 
   // donor
@@ -56,6 +60,7 @@ const LINKS = {
   new_donor: (p) => admin("donors", p.id ? `donor-${p.id}` : p.name && `donor-name:${p.name}`),
   new_pharmacy: (p) => admin("pharmacies", p.id ? `pharmacy-${p.id}` : p.name && `pharmacy-name:${p.name}`),
   catalog_request: () => admin("pharmacies", "catalog"),
+  extension_request: (p) => admin("patients", p.id && `ext-${p.id}`),
   organ_offer: (p) => admin("patients", p.id ? `organ-${p.id}` : "organ-offers"),
 };
 

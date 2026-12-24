@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useLanguage } from "./LanguageProvider";
 import ProgressBar from "./ProgressBar";
 import CloseRequestDialog from "./CloseRequestDialog";
-import { getPatient } from "@/lib/api";
-import { closeCampaign, raisedSoFar, useCampaignRecord } from "@/lib/campaignStore";
+import DemoCloseDialog from "./DemoCloseDialog";
+import ExtensionDialog from "./ExtensionDialog";
+import { getPatient, getPatients } from "@/lib/api";
+import { closeCampaign, daysLeftOf, raisedSoFar, useCampaignRecord } from "@/lib/campaignStore";
 import { formatDate, todayISO } from "@/lib/dates";
 import { formatRs } from "@/lib/format";
 import { notify, notifyAdmins } from "@/lib/notificationStore";
@@ -19,6 +21,8 @@ export default function PatientProfile({ user }) {
   const [record, save] = useCampaignRecord(user.id);
   const [patient, setPatient] = useState(null);
   const [asking, setAsking] = useState(false);
+  const [demoClose, setDemoClose] = useState(null); // "goal" | "deadline" | null
+  const [askingTime, setAskingTime] = useState(false);
   const holds = useHolds();
 
   const campaign = record?.campaign;
@@ -38,6 +42,24 @@ export default function PatientProfile({ user }) {
     setHold(patient.id, "closed", "mod_r_goal");
     notify(user.id, "goal_reached");
   }, [goalReached, record, patient, save, user.id]);
+
+  // On the last day the campaign closes by itself and what was raised goes to the hospital
+  const daysLeft = patient && campaign ? daysLeftOf(patient, campaign) : null;
+  const deadlineReached = Boolean(campaign && patient && !goalReached && daysLeft <= 0);
+  useEffect(() => {
+    if (!deadlineReached) return;
+    save(closeCampaign(record, patient, "deadline"));
+    setHold(patient.id, "closed", "mod_r_deadline");
+    notify(user.id, "deadline_closed", { amount: raisedSoFar(patient, record.campaign), hospital: patient.hospital });
+  }, [deadlineReached, record, patient, save, user.id]);
+
+  // one reminder a week before the end
+  const endingSoon = Boolean(campaign && patient && !goalReached && daysLeft > 0 && daysLeft <= 7);
+  useEffect(() => {
+    if (!endingSoon || record.campaign.warned) return;
+    save({ ...record, campaign: { ...record.campaign, warned: true } });
+    notify(user.id, "deadline_soon", { n: daysLeft, amount: raised });
+  }, [endingSoon, record, save, user.id, daysLeft, raised]);
 
   const date = (iso) => formatDate(iso, lang);
 
@@ -63,9 +85,28 @@ export default function PatientProfile({ user }) {
     save({ ...record, campaign: { ...campaign, status: "live", request: undefined } });
     clearHold(campaign.patientId);
   };
-  const simulateGoal = () => save({ ...record, campaign: { ...campaign, demoRaised: patient.need - patient.got } });
+  const askForTime = ({ days, reason }) => {
+    save({ ...record, campaign: { ...campaign, status: "extension_requested", extension: { days, reason, date: todayISO() } } });
+    notifyAdmins("extension_request", { name: user.name, id: user.id });
+    setAskingTime(false);
+  };
+  // demo buttons: jump to a full goal, or to the last day
+  const runDemo = () => {
+    const change = demoClose === "goal" ? { demoRaised: patient.need - patient.got } : { demoDeadline: true };
+    setDemoClose(null);
+    save({ ...record, campaign: { ...campaign, ...change } });
+  };
+  // demo only: a real campaign closes because real donations reached the goal, so there's nothing to undo
+  const undoDemoGoal = async (closed) => {
+    // campaigns closed before this button existed only saved the registration number
+    const id = closed.patientId ?? (await getPatients()).find((p) => p.reg === closed.reg)?.id;
+    if (!id) return;
+    save({ ...record, campaign: { patientId: id, status: "live" }, history: record.history.filter((h) => h !== closed) });
+    clearHold(id);
+  };
 
   const requested = campaign?.status === "close_requested";
+  const timeRequested = campaign?.status === "extension_requested";
   // a pause the patient didn't ask for came from the MedFund team
   const adminHold = !requested && patient ? holds[patient.id] : null;
 
@@ -110,8 +151,21 @@ export default function PatientProfile({ user }) {
           </div>
           <ProgressBar percent={Math.min(100, (raised / patient.need) * 100)} />
           <p className="muted-sm" style={{ marginTop: 8 }}>
-            {Math.round((raised / patient.need) * 100)}% · {t("days_left").replace("{n}", patient.days)}
+            {Math.round((raised / patient.need) * 100)}% · {t("days_left").replace("{n}", daysLeft)}
+            {campaign.extraDays > 0 && <> · {t("ext_given").replace("{n}", campaign.extraDays)}</>}
           </p>
+
+          {endingSoon && (
+            <div className="form-info hold-info" style={{ marginTop: 14 }}>
+              ⏳ {t("deadline_soon_box").replace("{n}", daysLeft).replace("{amount}", formatRs(raised)).replace("{hospital}", patient.hospital)}
+            </div>
+          )}
+
+          {timeRequested && (
+            <div className="form-info" style={{ marginTop: 14 }}>
+              ⏳ {t("ext_waiting").replace("{n}", campaign.extension.days)}
+            </div>
+          )}
 
           {requested && (
             <div className="form-info" style={{ marginTop: 14 }}>
@@ -132,12 +186,19 @@ export default function PatientProfile({ user }) {
             ) : (
               <button className="btn btn-line-red" onClick={() => setAsking(true)}>{t("close_request")}</button>
             )}
+            {/* more time can be asked for once */}
+            {!requested && !timeRequested && !campaign.extensionAsked && (
+              <button className="btn btn-soft" onClick={() => setAskingTime(true)}>⏳ {t("ext_btn")}</button>
+            )}
           </div>
           <p className="muted-sm" style={{ marginTop: 12 }}>ℹ️ {t("auto_close_note")}</p>
 
           <div className="demo-box">
-            <p><b>🧪 {t("demo_title")}</b>: {t("demo_goal_hint")}</p>
-            <button className="btn btn-soft" onClick={simulateGoal}>{t("demo_goal_btn")}</button>
+            <p><b>🧪 {t("demo_title")}</b>: {t("demo_close_hint")}</p>
+            <div className="form-actions">
+              <button className="btn btn-soft" onClick={() => setDemoClose("goal")}>{t("demo_goal_btn")}</button>
+              <button className="btn btn-soft" onClick={() => setDemoClose("deadline")}>{t("demo_deadline_btn")}</button>
+            </div>
           </div>
         </div>
       )}
@@ -154,16 +215,23 @@ export default function PatientProfile({ user }) {
         <div className="panel">
           <h3>📁 {t("past_campaigns")}</h3>
           <ul className="hist">
-            {record.history.map((h) => (
+            {record.history.map((h, i) => (
               <li key={h.reg}>
-                <span className="hico organ">{h.reason === "goal" ? "🎉" : h.reason === "admin" ? "⛔" : "📁"}</span>
+                <span className="hico organ">{h.reason === "goal" ? "🎉" : h.reason === "admin" ? "⛔" : h.reason === "deadline" ? "⏳" : "📁"}</span>
                 <div>
                   <b>{h.title}</b>
                   <small>
                     {h.hospital} · {formatRs(h.got)} / {formatRs(h.need)} · {t("closed_on").replace("{date}", date(h.closedOn))}
                   </small>
+                  {h.got > 0 && <small className="paid-line">🏥 {t("paid_to").replace("{amount}", formatRs(h.got)).replace("{hospital}", h.hospital)}</small>}
                 </div>
-                <span className="status-pill">{t(h.reason === "goal" ? "closed_goal" : h.reason === "admin" ? "closed_admin" : "closed_request")}</span>
+                <span className="status-pill">
+                  {t(h.reason === "goal" ? "closed_goal" : h.reason === "admin" ? "closed_admin" : h.reason === "deadline" ? "closed_deadline" : "closed_request")}
+                </span>
+                {/* older entries have no demo flag; in this demo only the button can reach a goal */}
+                {(h.reason === "goal" || h.reason === "deadline") && h.demo !== false && i === 0 && !campaign && (
+                  <button className="btn btn-soft demo-undo" onClick={() => undoDemoGoal(h)}>↩ {t("demo_goal_undo")}</button>
+                )}
               </li>
             ))}
           </ul>
@@ -171,6 +239,21 @@ export default function PatientProfile({ user }) {
       )}
 
       {asking && <CloseRequestDialog onSend={sendRequest} onCancel={() => setAsking(false)} />}
+      {askingTime && <ExtensionDialog onSend={askForTime} onCancel={() => setAskingTime(false)} />}
+      {demoClose && patient && (
+        <DemoCloseDialog
+          title={demoClose === "goal" ? `🎉 ${t("goal_dlg_h")}` : `⏳ ${t("dl_dlg_h")}`}
+          intro={t(demoClose === "goal" ? "goal_dlg_p" : "dl_dlg_p").replace("{name}", patient.name)}
+          points={
+            demoClose === "goal"
+              ? [t("goal_dlg_1"), t("goal_dlg_2"), t("goal_dlg_3")]
+              : [t("goal_dlg_1"), t("goal_dlg_2"), t("dl_dlg_3").replace("{amount}", formatRs(raised)).replace("{hospital}", patient.hospital)]
+          }
+          confirmLabel={t(demoClose === "goal" ? "goal_dlg_yes" : "dl_dlg_yes")}
+          onConfirm={runDemo}
+          onCancel={() => setDemoClose(null)}
+        />
+      )}
     </>
   );
-}
+}

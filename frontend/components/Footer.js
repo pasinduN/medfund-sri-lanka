@@ -28,7 +28,7 @@ export default function Footer() {
           <h5><T k="f_legal" /></h5>
           <a><T k="foot_privacy" /></a>
           <a><T k="foot_disburse" /></a>
-          <a><T k="foot_excess" /></a>
+          <Link href="/excess-funds"><T k="foot_excess" /></Link>
         </div>
       </div>
       <div className="foot-note">
@@ -36,4 +36,4 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+}

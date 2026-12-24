@@ -25,8 +25,10 @@ const SEEDS = {
     ],
   },
 };
+
 // Dilani (demo) runs campaign #2 for her daughter Sithmi
 SEEDS.u5 = { application: null, campaign: { patientId: 2, status: "live" }, history: [] };
+
 export const emptyCampaignRecord = () => ({ application: null, campaign: null, history: [] });
 
 function readRaw(userId) {
@@ -40,7 +42,7 @@ function readRaw(userId) {
   return SEEDS[userId] ? JSON.stringify(SEEDS[userId]) : null;
 }
 
-function subscribe(callback) {
+export function subscribe(callback) {
   listeners.add(callback);
   window.addEventListener("storage", callback);
   return () => {
@@ -70,6 +72,33 @@ export function useCampaignRecord(userId) {
   return [record, save];
 }
 
+// Days left on a campaign: the sample data's count, plus any extra time the admin gave.
+// demoDeadline lets the demo button jump to the last day.
+// TODO: the server works this out from the real end date once the backend is ready
+export function daysLeftOf(patient, campaign) {
+  if (campaign?.demoDeadline) return 0;
+  return patient.days + (campaign?.extraDays ?? 0);
+}
+
+// Extra days given to a patient's campaign, for pages that only know the patient
+export function extraDaysFor(patientId) {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key.startsWith("medfund-campaign-")) continue;
+      const campaign = JSON.parse(localStorage.getItem(key))?.campaign;
+      if (campaign?.patientId === patientId) return campaign.extraDays ?? 0;
+    }
+  } catch {
+    // storage blocked — no extra time
+  }
+  return 0;
+}
+
+export function useExtraDays(patientId) {
+  return useSyncExternalStore(subscribe, () => extraDaysFor(patientId), () => 0);
+}
+
 // demoRaised lets the demo button push a campaign to its goal; the real total will come from the API
 export const raisedSoFar = (patient, campaign) => patient.got + (campaign.demoRaised ?? 0);
 
@@ -88,8 +117,11 @@ export function closeCampaign(record, patient, reason) {
         got: Math.min(raisedSoFar(patient, campaign), patient.need),
         closedOn: todayISO(),
         reason,
+        // kept so a campaign closed by the demo button can be opened again
+        patientId: campaign.patientId,
+        demo: Boolean(campaign.demoRaised || campaign.demoDeadline),
       },
       ...record.history,
     ],
   };
-}
+}

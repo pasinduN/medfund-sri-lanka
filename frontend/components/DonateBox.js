@@ -10,6 +10,7 @@ import Link from "next/link";
 import OfferHelpModal from "./OfferHelpModal";
 import { patientNeeds } from "@/lib/needs";
 import { useMyPatientId } from "@/lib/ownership";
+import { useExtraDays } from "@/lib/campaignStore";
 
 export default function DonateBox({ patient: p }) {
   const { openDonate } = useDonate();
@@ -19,6 +20,7 @@ export default function DonateBox({ patient: p }) {
   const hold = useHolds()[p.id];
   const needs = patientNeeds(p);
   const isOwner = useMyPatientId() === p.id;
+  const daysLeft = p.days + useExtraDays(p.id);
   const [offering, setOffering] = useState(null); // "blood" | "organ" | null
 
   const share = async () => {
@@ -47,7 +49,7 @@ export default function DonateBox({ patient: p }) {
 
   return (
     <div className="donate-box" id="help">
-      {p.urgent && <span className="days">⏳ {t("days_left").replace("{n}", p.days)}</span>}
+      {p.urgent && <span className="days">⏳ {t("days_left").replace("{n}", daysLeft)}</span>}
       {needs.money && (
         <>
           <div className="big-amt">

@@ -30,6 +30,7 @@ export default function CloseRequestDialog({ onSend, onCancel }) {
       <form className="modal" role="dialog" aria-modal="true" aria-labelledby="close-title" onSubmit={handleSubmit}>
         <h3 id="close-title">{t("close_title")}</h3>
         <p className="to">{t("close_text")}</p>
+        <p className="form-info close-money">🏥 {t("close_money_note")}</p>
 
         <div className="urgopt" role="radiogroup">
           {REASONS.map((r) => (
@@ -51,4 +52,4 @@ export default function CloseRequestDialog({ onSend, onCancel }) {
       </form>
     </div>
   );
-}
+}

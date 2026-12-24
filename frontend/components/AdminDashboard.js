@@ -10,7 +10,7 @@ import AdminActionDialog from "./AdminActionDialog";
 import AdminPharmacies from "./pharmacy/AdminPharmacies";
 import ProgressBar from "./ProgressBar";
 import { allAccounts } from "@/lib/demoAuth";
-import { closeCampaign, raisedSoFar, readCampaignRecord, saveRecord as saveCampaign } from "@/lib/campaignStore";
+import { closeCampaign, daysLeftOf, raisedSoFar, readCampaignRecord, saveRecord as saveCampaign } from "@/lib/campaignStore";
 import { readDonorRecord, saveDonor } from "@/lib/donorStore";
 import { clearHold, setHold, useHolds } from "@/lib/moderationStore";
 import { notify } from "@/lib/notificationStore";
@@ -119,6 +119,10 @@ export default function AdminDashboard({ applications, patients }) {
     .map((account) => ({ account, record: campaignOf(account) }))
     .filter(({ record }) => record?.campaign?.status === "close_requested");
 
+  const extensionRequests = accounts
+    .map((account) => ({ account, record: campaignOf(account) }))
+    .filter(({ record }) => record?.campaign?.status === "extension_requested");
+
   const liveCampaigns = patients.filter((p) => !p.closed && holds[p.id]?.status !== "closed");
 
   const donorAccounts = accounts
@@ -147,6 +151,18 @@ export default function AdminDashboard({ applications, patients }) {
     saveCampaign(account.id, { ...record, campaign: { ...record.campaign, status: "live", request: undefined } });
     clearHold(record.campaign.patientId);
     notify(account.id, "close_rejected");
+    refresh();
+  };
+
+  // more time can be given once; either way the button disappears for that campaign
+  const answerExtension = ({ account, record }, yes) => {
+    const { campaign } = record;
+    const days = campaign.extension.days;
+    saveCampaign(account.id, {
+      ...record,
+      campaign: { ...campaign, status: "live", extension: undefined, extensionAsked: true, extraDays: (campaign.extraDays ?? 0) + (yes ? days : 0) },
+    });
+    notify(account.id, yes ? "extension_approved" : "extension_rejected", { n: days });
     refresh();
   };
 
@@ -239,6 +255,28 @@ export default function AdminDashboard({ applications, patients }) {
               </div>
             </div>
           ))}
+
+          <div className="sec-head"><h2>More time requests</h2></div>
+          {extensionRequests.length === 0 && <p className="muted-sm admin-empty">No one is asking for more time.</p>}
+          {extensionRequests.map((item) => {
+            const p = patientById(item.record.campaign.patientId);
+            const { extension } = item.record.campaign;
+            return (
+              <div className="review" key={item.account.id} data-focus={`ext-${item.account.id}`}>
+                <div>
+                  <div className="pname">{p.name} <span className="status-pill paused">+{extension.days} days</span></div>
+                  <div className="pmeta"><b>{p.disease}</b> · {p.hospital} · {daysLeftOf(p, item.record.campaign)} days left now</div>
+                  <div className="pmeta">Asked by {item.account.name} on {formatDate(extension.date, lang)}</div>
+                  <div className="pmeta">“{extension.reason}”</div>
+                  <div className="pmeta">Check the new treatment date with the hospital before saying yes. Only one extension per campaign.</div>
+                </div>
+                <div className="actions">
+                  <button className="btn btn-green" onClick={() => answerExtension(item, true)}>Give {extension.days} more days</button>
+                  <button className="btn btn-ghost" onClick={() => answerExtension(item, false)}>Say no</button>
+                </div>
+              </div>
+            );
+          })}
 
           <div className="sec-head"><h2>Close requests</h2></div>
           {closeRequests.length === 0 && <p className="muted-sm admin-empty">No close requests right now.</p>}

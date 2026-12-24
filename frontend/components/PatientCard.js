@@ -8,14 +8,16 @@ import { useLanguage } from "./LanguageProvider";
 import PatientPhoto from "./PatientPhoto";
 import { formatRs, percentRaised } from "@/lib/format";
 import { useHolds } from "@/lib/moderationStore";
+import { useExtraDays } from "@/lib/campaignStore";
 
 export default function PatientCard({ patient: p }) {
   const router = useRouter();
   const { openDonate } = useDonate();
   const { t } = useLanguage();
-    const hold = useHolds()[p.id];
+  const hold = useHolds()[p.id];
+  const extraDays = useExtraDays(p.id);
 
-  let tag = t("days_left").replace("{n}", p.days);
+  let tag = t("days_left").replace("{n}", p.days + extraDays);
   if (p.closed) tag = `✓ ${t("completed")}`;
   else if (hold) tag = `⏸ ${t("paused_tag")}`;
   else if (p.urgent) tag = `⚡ ${t("urgent")} · ${tag}`;
@@ -56,4 +58,4 @@ export default function PatientCard({ patient: p }) {
       </div>
     </article>
   );
-}
+}
