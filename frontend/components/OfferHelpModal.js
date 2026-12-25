@@ -93,7 +93,7 @@ export default function OfferHelpModal({ patient, kind, onClose }) {
                 </div>
                 {isBlood && (
                   <label className="anon">
-                    <input type="checkbox" name="showPhone" defaultChecked /> {t("offer_show_phone")}
+                    <input type="checkbox" name="showPhone" defaultChecked={known.showPhone ?? false} /> {t("offer_show_phone")}
                   </label>
                 )}
               </>

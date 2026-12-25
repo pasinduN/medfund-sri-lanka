@@ -1431,3 +1431,10 @@ main{animation:fade .35s ease}
 .cr-found .btn{justify-content:center}
 .cr-visits{margin-top:12px}
 @media(max-width:600px){.cr-facts{grid-template-columns:1fr 1fr}.cr-facts div:first-child{grid-column:1/-1}}
+
+/* ---------- Donor settings ---------- */
+.don-phone{display:flex;gap:10px;align-items:flex-start;flex-direction:row!important;line-height:1.45}
+.don-phone input{flex:none;margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.don-phone small{display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:2px}
+.dc-phone{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.dir-phone a{font-weight:700;color:var(--green)}

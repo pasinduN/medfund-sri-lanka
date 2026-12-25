@@ -50,6 +50,7 @@ export default function DonorSignup() {
       bloodGroup: form.get("bloodGroup"),
       district: form.get("district"),
       urgent: form.get("urgency") === "urgent",
+      showPhone: form.get("showPhone") === "on",
     });
     if (!record) notifyAdmins("new_donor", { name: user.name, id: user.id });
     setBloodResult("saved");
@@ -77,7 +78,7 @@ export default function DonorSignup() {
         { organ, date: todayISO(), urgent: form.get("urgency") === "urgent" },
       ],
     });
-    if (!record) notifyAdmins("new_donor", { name: user.name });
+    if (!record) notifyAdmins("new_donor", { name: user.name, id: user.id });
     setOrganResult("saved");
   };
 
@@ -112,6 +113,10 @@ export default function DonorSignup() {
               <label><input type="radio" name="urgency" value="normal" /> <span><b>🗓 {t("nonurg")}</b> — {t("nonurg_desc")}</span></label>
             </div>
           </div>
+          <label className="field full anon don-phone">
+            <input type="checkbox" name="showPhone" defaultChecked={record?.showPhone ?? false} />
+            <span><b>{t("don_show_phone")}</b><small>{t("don_show_phone_hint")}</small></span>
+          </label>
           <div className="field full">
             <button type="submit" className="btn btn-blue">{t("blood_btn")}</button>
           </div>
@@ -160,4 +165,4 @@ export default function DonorSignup() {
       </div>
     </div>
   );
-}
+}

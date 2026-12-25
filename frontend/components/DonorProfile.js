@@ -75,16 +75,22 @@ export default function DonorProfile({ user, hideWhenEmpty = false }) {
           {record.pledges.length > 0 && (
             <p className="pledges">🫀 {t("pledged")}: {record.pledges.map((p) => p.organ).join(", ")}</p>
           )}
+          <p className="dc-phone">
+            📞 {t(record.showPhone ? "don_phone_shown" : "don_phone_hidden")}
+            <button className="linkbtn" onClick={() => save({ ...record, showPhone: !record.showPhone })}>
+              {t(record.showPhone ? "don_phone_hide" : "don_phone_show")}
+            </button>
+          </p>
           {record.verified === false && <div className="form-info hold-info">⏳ {t("pending_verify_note")}</div>}
-          {record.status === "paused" && <div className="form-info">{t("paused_note")}</div>}
+          {record.status === "paused" && <div className="form-info">{t("ad_hidden_note")}</div>}
 
           <div className="dc-actions">
             {record.status === "paused" ? (
-              <button className="btn btn-blue" onClick={() => setStatus("active")}>▶ {t("resume")}</button>
+              <button className="btn btn-blue" onClick={() => setStatus("active")}>👁 {t("ad_show")}</button>
             ) : (
-              <button className="btn btn-soft" onClick={() => setStatus("paused")}>⏸ {t("pause")}</button>
+              <button className="btn btn-soft" onClick={() => setStatus("paused")}>🙈 {t("ad_hide")}</button>
             )}
-            <button className="btn btn-line-red" onClick={() => setConfirming(true)}>{t("unregister")}</button>
+            <button className="btn btn-line-red" onClick={() => setConfirming(true)}>{t("ad_remove")}</button>
           </div>
         </div>
       ) : record.status === "removed" ? (
@@ -192,4 +198,4 @@ export default function DonorProfile({ user, hideWhenEmpty = false }) {
       )}
     </div>
   );
-}
+}

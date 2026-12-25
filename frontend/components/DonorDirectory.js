@@ -8,6 +8,7 @@ import { allAccounts } from "@/lib/demoAuth";
 import { patientNeeds } from "@/lib/needs";
 import { addOffer, useOffers } from "@/lib/offerStore";
 import { useMyPatientId } from "@/lib/ownership";
+import { useListedDonors } from "@/lib/donorStore";
 import { notify, notifyAdmins } from "@/lib/notificationStore";
 
 const FILTERS = [
@@ -43,14 +44,14 @@ function AskButton({ donor, patient, asked }) {
       organType: isOrgan ? donor.organ : undefined,
       urgent: Boolean(patient.urgent),
       family: { userId: user.id, name: user.name, phone: user.phone },
-      donor: { directoryId: donor.id, name: donor.name, district: donor.district, bloodGroup: donor.group },
+      donor: { directoryId: donor.id, userId: donor.userId ?? null, name: donor.name, district: donor.district, bloodGroup: donor.group },
     });
     if (isOrgan) {
       notifyAdmins("organ_offer", { name: donor.name, organ: donor.organ, patient: patient.name, id: offer.id });
       return;
     }
-    // sample donors only get the message if their demo account is on this browser
-    const account = allAccounts().find((a) => a.donorId === donor.id);
+    // registered donors carry their account; sample donors only if their demo account is on this browser
+    const account = allAccounts().find((a) => a.id === donor.userId || (donor.sampleId ?? donor.id) === a.donorId);
     const params = { patient: patient.name, group: donor.group, phone: user.phone, patientId: patient.id };
     if (account) notify(account.id, patient.urgent ? "help_request_urgent" : "help_request", params);
   };
@@ -78,8 +79,19 @@ export default function DonorDirectory({ donors, patients = [] }) {
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [filter, setFilter] = useState(searchParams.get("filter") ?? "all");
 
+  // registered donors join the sample list; a sample donor with a demo account follows that account
+  // (hide my ad / remove my ad take them off the list)
+  const registered = useListedDonors();
+  const linked = new Map(registered.filter((d) => d.sampleId && d.type === "Blood").map((d) => [d.sampleId, d]));
+  const all = [
+    ...donors
+      .filter((d) => linked.get(d.id)?.listed !== false)
+      .map((d) => (linked.has(d.id) ? { ...d, userId: linked.get(d.id).userId, phone: linked.get(d.id).phone } : d)),
+    ...registered.filter((d) => d.listed && !d.sampleId),
+  ];
+
   const q = query.toLowerCase();
-  const results = donors
+  const results = all
     .filter((d) => `${d.name} ${d.district} ${d.group} ${d.organ ?? ""}`.toLowerCase().includes(q))
     .filter((d) => matchesFilter(d, filter));
 
@@ -139,6 +151,12 @@ export default function DonorDirectory({ donors, patients = [] }) {
                   {isOrgan ? <>{t("f_organ")} · <b>{d.organ}</b> · {d.group}</> : <>{t("blood_donor_lbl")} · <b>{d.group}</b></>}
                   {" "}· 📍 {d.district}
                 </div>
+                {/* the number shows only to someone running a campaign, and only if the donor chose to share it */}
+                {myPatient && d.phone && (
+                  <div className="pmeta dir-phone">
+                    📞 <a href={`tel:${d.phone}`}>{d.phone}</a>
+                  </div>
+                )}
               </div>
               <span className={`avail ${d.available ? "" : "off"}`}>{d.available ? t("avail") : t("cooldown")}</span>
               {canAsk(d) && <AskButton donor={d} patient={myPatient} asked={askedIds.has(d.id)} />}

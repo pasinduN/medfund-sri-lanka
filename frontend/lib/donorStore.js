@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { addDays, daysBetween, parseDate, toISO, todayISO } from "./dates";
 import { DONOR_SETTINGS, REWARD_TIERS } from "./settings";
+import { allAccounts } from "./demoAuth";
 
 // Demo mode: each user's donor card is saved in localStorage.
 // TODO: GET / PUT /api/donors/me once the backend is ready
@@ -26,7 +27,17 @@ const SEEDS = {
   },
 };
 
-export const emptyDonor = () => ({ status: "active", verified: false, bloodGroup: "", district: "", urgent: false, pledges: [], donations: [] });
+export const emptyDonor = () => ({
+  status: "active",
+  verified: false,
+  bloodGroup: "",
+  district: "",
+  urgent: false,
+  // the donor chooses whether patients who ask for help can see their number
+  showPhone: false,
+  pledges: [],
+  donations: [],
+});
 
 function readRaw(userId) {
   if (!userId) return null;
@@ -109,4 +120,37 @@ export function rewardStatus(record, today = todayISO()) {
   const tier = [...REWARD_TIERS].reverse().find((t) => count >= t.min) ?? null;
   const next = REWARD_TIERS.find((t) => count < t.min) ?? null;
   return { start, renews, count, tier, next };
+}
+// ---------- the public donor directory ----------
+
+// Registered donors made on this browser, as directory rows (one for blood, one per organ pledge).
+// Only active, verified donors are listed; "hide my ad" and "remove my ad" take them off.
+// TODO: GET /api/donors?group=&district= once the backend is ready
+function listedRaw() {
+  const rows = [];
+  for (const account of allAccounts()) {
+    if (account.role !== "donor" && account.role !== "patient") continue;
+    const record = readDonorRecord(account.id);
+    if (!record) continue;
+    const base = {
+      userId: account.id,
+      sampleId: account.donorId ?? null,
+      name: account.name,
+      district: record.district,
+      group: record.bloodGroup,
+      urgent: record.urgent,
+      listed: record.status === "active" && record.verified !== false,
+      phone: record.showPhone ? account.phone : null,
+    };
+    if (record.bloodGroup) rows.push({ ...base, id: `u-${account.id}`, type: "Blood", available: true });
+    for (const p of record.pledges ?? []) {
+      rows.push({ ...base, id: `u-${account.id}-${p.organ}`, type: "Organ pledge", organ: p.organ, available: true });
+    }
+  }
+  return JSON.stringify(rows);
+}
+
+export function useListedDonors() {
+  const raw = useSyncExternalStore(subscribe, listedRaw, () => "[]");
+  return useMemo(() => JSON.parse(raw), [raw]);
 }
