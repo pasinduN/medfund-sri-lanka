@@ -15,6 +15,8 @@ export const DEMO_ACCOUNTS = [
   { id: "u4", name: "Lotus Pharmacy", email: "pharmacy@demo.lk", phone: "0761234567", role: "pharmacy" },
     // Sithmi's mother runs campaign #2, which also needs O− blood
   { id: "u5", name: "Dilani Jayasekara", email: "dilani@demo.lk", phone: "0723456789", role: "patient", patientId: 2 },
+  // a second verified pharmacy, to test that any MedFund pharmacy can take a patient's medicine code
+  { id: "u6", name: "Kandy Care Pharmacy", email: "kandy@demo.lk", phone: "0779876543", role: "pharmacy" },
 ];
 
 // "+94 77 123 4567", "077-1234567" and "0771234567" all become "0771234567"

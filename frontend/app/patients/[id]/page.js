@@ -8,6 +8,7 @@ import T from "@/components/T";
 import { getPatient, getPatients } from "@/lib/api";
 import { colors } from "@/lib/format";
 import { needChips, patientNeeds } from "@/lib/needs";
+import CampaignPayments from "@/components/CampaignPayments";
 
 export async function generateStaticParams() {
   const patients = await getPatients();
@@ -89,6 +90,8 @@ export default async function PatientDetailPage({ params }) {
             </div>
           </div>
 
+          <CampaignPayments patientId={p.id} />
+
           <div className="panel">
             <h3><T k="updates_h" /></h3>
             <div className="timeline">
@@ -140,4 +143,4 @@ export default async function PatientDetailPage({ params }) {
       </div>
     </>
   );
-}
+}

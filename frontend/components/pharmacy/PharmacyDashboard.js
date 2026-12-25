@@ -6,6 +6,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { useHydrated } from "@/lib/useHydrated";
 import { canEditProfile, canSell, usePharmacyOf } from "@/lib/pharmacy/pharmacyStore";
 import PharmacyRegisterForm from "./PharmacyRegisterForm";
+import PharmacyCredits from "./PharmacyCredits";
+import { useFocusCard } from "@/lib/useFocusCard";
 
 const STATUS_ICON = { pending: "🕒", verified: "✅", rejected: "⚠️", suspended: "⛔" };
 
@@ -81,6 +83,8 @@ export default function PharmacyDashboard() {
   const { user } = useAuth();
   const hydrated = useHydrated();
   const pharmacy = usePharmacyOf(user?.id);
+  // a "give medicines" notification opens /pharmacy?focus=credit-…
+  useFocusCard(hydrated && Boolean(pharmacy));
 
   let body;
   if (!hydrated) {
@@ -95,6 +99,7 @@ export default function PharmacyDashboard() {
     body = (
       <>
         <StatusBanner pharmacy={pharmacy} />
+        {canSell(pharmacy) && <PharmacyCredits pharmacy={pharmacy} />}
         {canEditProfile(pharmacy) && (!pharmacy.hours || !pharmacy.location) && (
           <div className="form-info ph-gap">
             {t("ph_profile_missing")} <Link href="/pharmacy/profile">{t("ph_tool_profile")} →</Link>
@@ -131,4 +136,4 @@ export default function PharmacyDashboard() {
       {body}
     </div>
   );
-}
+}

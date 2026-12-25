@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
 import AdminCaseDetails from "./AdminCaseDetails";
+import AdminPayouts from "./AdminPayouts";
 import AdminReviewQueue from "./AdminReviewQueue";
 import AdminActionDialog from "./AdminActionDialog";
 import AdminPharmacies from "./pharmacy/AdminPharmacies";
@@ -234,6 +235,8 @@ export default function AdminDashboard({ applications, patients }) {
 
       {tab === "patients" && (
         <>
+          <AdminPayouts patientById={patientById} accounts={accounts} />
+
           <div className="sec-head" data-focus="organ-offers"><h2>Organ offers</h2></div>
           {organOffers.length === 0 && <p className="muted-sm admin-empty">No organ offers waiting.</p>}
           {organOffers.map((o) => (
@@ -425,4 +428,4 @@ export default function AdminDashboard({ applications, patients }) {
       )}
     </>
   );
-}
+}

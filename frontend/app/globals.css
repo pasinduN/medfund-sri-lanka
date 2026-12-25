@@ -1401,3 +1401,33 @@ main{animation:fade .35s ease}
 .case-grid dd{margin:0;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
 .case-story{font-size:.88rem;color:var(--muted);line-height:1.5}
 .case-open{display:inline-flex;margin-bottom:12px!important;padding:8px 14px;font-size:.84rem}
+
+/* ---------- Releasing money early (bills & medicines) ---------- */
+.payouts{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.payouts > .btn{justify-self:start}
+.pay-sums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pay-sums div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pay-sums span{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+.pay-sums b{font-size:.98rem}
+.pay-list li{align-items:flex-start}
+.pay-modal{max-width:520px}
+.pay-available{margin:0 0 12px}
+.pay-label{margin:12px 0 6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.pay-shop{margin:8px 0 0}
+@media(max-width:600px){.pay-sums{grid-template-columns:1fr 1fr}.pay-sums div:last-child{grid-column:1/-1}}
+.pay-code-box{display:block;margin-top:4px;padding:6px 10px;border-radius:10px;background:var(--green-soft);color:var(--green)!important;font-weight:700}
+.pay-code-box b{font-size:1.1rem;letter-spacing:.12em;margin-left:4px}
+.visit-confirm{display:grid;gap:6px;margin-top:6px;padding:10px 12px;border:1.5px solid #E3B55A;border-radius:12px;background:#FFF8EA}
+.visit-confirm p{margin:0;font-size:.86rem;font-weight:600}
+.visit-row{display:flex;flex-wrap:wrap;gap:8px}
+.visit-row input{flex:1 1 140px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+[data-theme=dark] .visit-confirm{background:#3A2E14}
+.cr-look{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cr-look input{flex:1 1 160px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+.cr-found{display:grid;gap:10px;margin-top:8px;padding:14px;border:1.5px solid var(--green);border-radius:14px;background:var(--green-soft)}
+.cr-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cr-facts div{background:var(--card);border-radius:10px;padding:8px 10px}
+.cr-facts span{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+.cr-found .btn{justify-content:center}
+.cr-visits{margin-top:12px}
+@media(max-width:600px){.cr-facts{grid-template-columns:1fr 1fr}.cr-facts div:first-child{grid-column:1/-1}}

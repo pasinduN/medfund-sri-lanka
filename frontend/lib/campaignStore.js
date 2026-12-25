@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { todayISO } from "./dates";
+import { paidOut, readPayouts } from "./payoutStore";
 
 // Demo mode: what a user's campaigns look like is saved in localStorage.
 // TODO: GET /api/campaigns/mine and POST /api/campaigns/{id}/close-request once the backend is ready
@@ -115,6 +116,8 @@ export function closeCampaign(record, patient, reason) {
         hospital: patient.hospital,
         need: patient.need,
         got: Math.min(raisedSoFar(patient, campaign), patient.need),
+        // released before the end (bills, medicines); the rest goes to the hospital now
+        paidEarlier: paidOut(readPayouts(), patient.id),
         closedOn: todayISO(),
         reason,
         // kept so a campaign closed by the demo button can be opened again

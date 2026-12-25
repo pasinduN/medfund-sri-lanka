@@ -7,6 +7,8 @@ import ProgressBar from "./ProgressBar";
 import CloseRequestDialog from "./CloseRequestDialog";
 import DemoCloseDialog from "./DemoCloseDialog";
 import ExtensionDialog from "./ExtensionDialog";
+import MyPayouts from "./MyPayouts";
+import { patientNeeds } from "@/lib/needs";
 import { getPatient, getPatients } from "@/lib/api";
 import { closeCampaign, daysLeftOf, raisedSoFar, useCampaignRecord } from "@/lib/campaignStore";
 import { formatDate, todayISO } from "@/lib/dates";
@@ -155,6 +157,10 @@ export default function PatientProfile({ user }) {
             {campaign.extraDays > 0 && <> · {t("ext_given").replace("{n}", campaign.extraDays)}</>}
           </p>
 
+          {patientNeeds(patient).money && (
+            <MyPayouts patient={patient} campaign={campaign} user={user} locked={requested || Boolean(adminHold)} />
+          )}
+
           {endingSoon && (
             <div className="form-info hold-info" style={{ marginTop: 14 }}>
               ⏳ {t("deadline_soon_box").replace("{n}", daysLeft).replace("{amount}", formatRs(raised)).replace("{hospital}", patient.hospital)}
@@ -223,7 +229,10 @@ export default function PatientProfile({ user }) {
                   <small>
                     {h.hospital} · {formatRs(h.got)} / {formatRs(h.need)} · {t("closed_on").replace("{date}", date(h.closedOn))}
                   </small>
-                  {h.got > 0 && <small className="paid-line">🏥 {t("paid_to").replace("{amount}", formatRs(h.got)).replace("{hospital}", h.hospital)}</small>}
+                  {h.paidEarlier > 0 && <small className="paid-line">💳 {t("paid_earlier").replace("{amount}", formatRs(h.paidEarlier))}</small>}
+                  {h.got - (h.paidEarlier ?? 0) > 0 && (
+                    <small className="paid-line">🏥 {t("paid_to").replace("{amount}", formatRs(h.got - (h.paidEarlier ?? 0))).replace("{hospital}", h.hospital)}</small>
+                  )}
                 </div>
                 <span className="status-pill">
                   {t(h.reason === "goal" ? "closed_goal" : h.reason === "admin" ? "closed_admin" : h.reason === "deadline" ? "closed_deadline" : "closed_request")}

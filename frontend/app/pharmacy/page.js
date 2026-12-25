@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import PharmacyDashboard from "@/components/pharmacy/PharmacyDashboard";
 
 export const metadata = {
@@ -5,5 +6,10 @@ export const metadata = {
 };
 
 export default function PharmacyPage() {
-  return <PharmacyDashboard />;
-}
+  // the dashboard reads ?focus= from the address, which is only known in the browser
+  return (
+    <Suspense fallback={null}>
+      <PharmacyDashboard />
+    </Suspense>
+  );
+}

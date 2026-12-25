@@ -23,7 +23,7 @@ export const DEMO_PHARMACIES = [
   },
   {
     id: "ph2",
-    accountId: null,
+    accountId: "u6",
     name: "Kandy Care Pharmacy",
     licenceNo: "DEMO-RP-0102",
     pharmacistName: "M. Rasheed",
