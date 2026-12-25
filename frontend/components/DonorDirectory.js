@@ -4,12 +4,11 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "./LanguageProvider";
 import { useAuth } from "./AuthProvider";
-import { allAccounts } from "@/lib/demoAuth";
-import { patientNeeds } from "@/lib/needs";
-import { addOffer, useOffers } from "@/lib/offerStore";
+import Link from "next/link";
+import AskDonorDialog from "./AskDonorDialog";
+import { useOffers } from "@/lib/offerStore";
 import { useMyPatientId } from "@/lib/ownership";
 import { useListedDonors } from "@/lib/donorStore";
-import { notify, notifyAdmins } from "@/lib/notificationStore";
 
 const FILTERS = [
   { key: "all", label: "f_all" },
@@ -27,55 +26,38 @@ function matchesFilter(d, filter) {
   return true;
 }
 
-// Only the family running a campaign can ask a donor for help, and only for what the patient needs.
-// Blood: the donor gets a notification with the family's number.
-// Organ pledge: the request goes to the MedFund team, who work with the hospital.
-function AskButton({ donor, patient, asked }) {
+// Any logged-in user can ask a donor for help; visitors are asked to log in first
+function AskButton({ donor, myPatient, asked }) {
   const { t } = useLanguage();
   const { user } = useAuth();
+  const [open, setOpen] = useState(false);
   const isOrgan = donor.type === "Organ pledge";
 
-  const ask = () => {
-    const offer = addOffer({
-      direction: "to_donor",
-      kind: isOrgan ? "organ" : "blood",
-      patientId: patient.id,
-      patientName: patient.name,
-      organType: isOrgan ? donor.organ : undefined,
-      urgent: Boolean(patient.urgent),
-      family: { userId: user.id, name: user.name, phone: user.phone },
-      donor: { directoryId: donor.id, userId: donor.userId ?? null, name: donor.name, district: donor.district, bloodGroup: donor.group },
-    });
-    if (isOrgan) {
-      notifyAdmins("organ_offer", { name: donor.name, organ: donor.organ, patient: patient.name, id: offer.id });
-      return;
-    }
-    // registered donors carry their account; sample donors only if their demo account is on this browser
-    const account = allAccounts().find((a) => a.id === donor.userId || (donor.sampleId ?? donor.id) === a.donorId);
-    const params = { patient: patient.name, group: donor.group, phone: user.phone, patientId: patient.id };
-    if (account) notify(account.id, patient.urgent ? "help_request_urgent" : "help_request", params);
-  };
-
+  if (!user) {
+    return <Link className="btn btn-soft dir-ask" href="/login">🔐 {t("ask_login")}</Link>;
+  }
   return (
-    <button className="btn btn-blue dir-ask" disabled={asked} onClick={ask}>
-      {asked ? `✓ ${t("dir_asked")}` : `🙋 ${t(isOrgan ? "dir_ask_team" : "dir_ask")}`}
-    </button>
+    <>
+      <button className="btn btn-blue dir-ask" disabled={asked} onClick={() => setOpen(true)}>
+        {asked ? `✓ ${t("dir_asked")}` : `🙋 ${t(isOrgan ? "dir_ask_team" : "dir_ask")}`}
+      </button>
+      {open && <AskDonorDialog donor={donor} myPatient={myPatient} onDone={() => setOpen(false)} onCancel={() => setOpen(false)} />}
+    </>
   );
 }
 
 export default function DonorDirectory({ donors, patients = [] }) {
   const searchParams = useSearchParams();
   const { t } = useLanguage();
+  const { user } = useAuth();
   const myPatientId = useMyPatientId();
   const myPatient = patients.find((p) => p.id === myPatientId);
-  const needs = myPatient ? patientNeeds(myPatient) : null;
+  // donors this user has already asked
   const askedIds = new Set(
     useOffers()
-      .filter((o) => o.direction === "to_donor" && o.patientId === myPatientId)
+      .filter((o) => o.direction === "to_donor" && o.family?.userId === user?.id)
       .map((o) => o.donor.directoryId),
   );
-  // a family can ask blood donors if the patient needs blood, organ donors if they need an organ
-  const canAsk = (d) => needs && (d.type === "Organ pledge" ? needs.organ : needs.blood);
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
   const [filter, setFilter] = useState(searchParams.get("filter") ?? "all");
 
@@ -118,11 +100,7 @@ export default function DonorDirectory({ donors, patients = [] }) {
         </div>
       </div>
 
-      {myPatient ? (
-        <p className="form-info dir-note">🙋 {t("dir_owner_note").replace("{name}", myPatient.name)}</p>
-      ) : (
-        <p className="muted-sm dir-note">🔒 {t("dir_family_only")}</p>
-      )}
+      <p className={user ? "form-info dir-note" : "muted-sm dir-note"}>🙋 {t(user ? "dir_anyone" : "dir_login_ask")}</p>
 
       <div className="plist">
         {results.length === 0 && (
@@ -151,15 +129,15 @@ export default function DonorDirectory({ donors, patients = [] }) {
                   {isOrgan ? <>{t("f_organ")} · <b>{d.organ}</b> · {d.group}</> : <>{t("blood_donor_lbl")} · <b>{d.group}</b></>}
                   {" "}· 📍 {d.district}
                 </div>
-                {/* the number shows only to someone running a campaign, and only if the donor chose to share it */}
-                {myPatient && d.phone && (
+                {/* the number shows only to someone who has asked this donor, and only if the donor chose to share it */}
+                {askedIds.has(d.id) && d.phone && (
                   <div className="pmeta dir-phone">
                     📞 <a href={`tel:${d.phone}`}>{d.phone}</a>
                   </div>
                 )}
               </div>
               <span className={`avail ${d.available ? "" : "off"}`}>{d.available ? t("avail") : t("cooldown")}</span>
-              {canAsk(d) && <AskButton donor={d} patient={myPatient} asked={askedIds.has(d.id)} />}
+              <AskButton donor={d} myPatient={myPatient} asked={askedIds.has(d.id)} />
             </div>
           );
         })}

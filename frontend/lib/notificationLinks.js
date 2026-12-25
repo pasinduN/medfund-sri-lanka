@@ -48,6 +48,9 @@ const LINKS = {
   // donor
   help_request: (p) => `/patients/${p.patientId}#help`,
   help_request_urgent: (p) => `/patients/${p.patientId}#help`,
+  // asked for someone without a campaign: the notification itself carries the number
+  help_ask: (p) => (p.patientId ? `/patients/${p.patientId}#help` : "/notifications"),
+  help_ask_urgent: (p) => (p.patientId ? `/patients/${p.patientId}#help` : "/notifications"),
   donor_verified: () => "/profile?focus=donor",
   donor_rejected: () => "/profile?focus=donor",
   donor_suspended: () => "/profile?focus=donor",

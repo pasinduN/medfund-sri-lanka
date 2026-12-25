@@ -41,6 +41,8 @@ const ICONS = {
   organ_offer_patient: "🫀",
   help_request: "🩸",
   help_request_urgent: "⚡",
+  help_ask: "🩸",
+  help_ask_urgent: "⚡",
   donor_verified: "✅",
   donor_rejected: "✕",
   donor_suspended: "⏸",

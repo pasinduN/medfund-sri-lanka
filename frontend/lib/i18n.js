@@ -1089,7 +1089,7 @@ export const dictionary = {
   dir_ask: { en: "Ask to help", si: "උදව් ඉල්ලන්න", ta: "உதவி கேள்" },
   dir_ask_team: { en: "Ask through MedFund", si: "MedFund හරහා ඉල්ලන්න", ta: "MedFund மூலம் கேள்" },
   dir_asked: { en: "Asked", si: "ඉල්ලුවා", ta: "கேட்கப்பட்டது" },
-  dir_legal: { en: "📞 Donors' phone numbers are never published. Only the person who started a campaign can see a number, and only if the donor chose to share it.", si: "📞 දායකයන්ගේ phone numbers කවදාවත් පළ කරන්නේ නෑ. Number එකක් පේන්නේ campaign එකක් ආරම්භ කළ අයට විතරයි, ඒකත් දායකයා පෙන්නන්න කැමති නම් විතරයි.", ta: "📞 கொடையாளர்களின் தொலைபேசி எண்கள் ஒருபோதும் வெளியிடப்படாது. பிரச்சாரத்தைத் தொடங்கியவர் மட்டுமே எண்ணைப் பார்க்க முடியும், அதுவும் கொடையாளர் பகிர விரும்பினால் மட்டுமே."},
+  dir_legal: { en: "📞 Donors' phone numbers are never published. Someone who asks a donor for help sees the number only if the donor chose to share it.", si: "📞 දායකයන්ගේ phone numbers කවදාවත් පළ කරන්නේ නෑ. දායකයෙකුගෙන් උදව් ඉල්ලපු කෙනෙක්ට number එක පේන්නේ දායකයා පෙන්නන්න කැමති නම් විතරයි.", ta: "📞 கொடையாளர்களின் தொலைபேசி எண்கள் ஒருபோதும் வெளியிடப்படாது. கொடையாளரிடம் உதவி கேட்டவர், கொடையாளர் பகிர விரும்பினால் மட்டுமே எண்ணைப் பார்ப்பார்."},
   note_blood_offer: { en: "{name} ({group}) offered to give blood. Tap to see their details.", si: "{name} ({group}) රුධිරය දෙන්න ඉදිරිපත් වුණා. විස්තර බලන්න tap කරන්න.", ta: "{name} ({group}) இரத்தம் தர முன்வந்தார். விவரங்களைப் பார்க்கத் தட்டவும்." },
   note_organ_offer_patient: { en: "Someone offered a {organ}. The MedFund team will pass it to the hospital.", si: "කෙනෙක් {organ} දෙන්න ඉදිරිපත් වුණා. MedFund කණ්ඩායම ඒක hospital එකට යොමු කරයි.", ta: "ஒருவர் {organ} தர முன்வந்தார். MedFund குழு அதை மருத்துவமனைக்கு அனுப்பும்." },
   note_organ_offer: { en: "{name} — {organ} for {patient}. Check it and pass it to the hospital.", si: "{name} — {patient} සඳහා {organ}. බලලා hospital එකට යොමු කරන්න.", ta: "{name} — {patient} க்கு {organ}. சரிபார்த்து மருத்துவமனைக்கு அனுப்பவும்." },
@@ -1207,9 +1207,9 @@ export const dictionary = {
   note_credit_mismatch: { en: "{pharmacy}'s bill and {patient}'s amount don't match. Check before paying.", si: "{pharmacy} ගේ bill එකයි {patient} type කරපු මුදලයි ගැළපෙන්නේ නෑ. ගෙවන්න කලින් බලන්න.", ta: "{pharmacy} இன் பில்லும் {patient} உள்ளிட்ட தொகையும் பொருந்தவில்லை. செலுத்தும் முன் சரிபார்க்கவும்." },
 
     // ---------- Donor settings ----------
-  don_show_phone: { en: "Show my phone number to patients who ask me for help", si: "මගෙන් උදව් ඉල්ලන රෝගීන්ට මගේ phone number එක පෙන්නන්න", ta: "என்னிடம் உதவி கேட்கும் நோயாளிகளுக்கு என் தொலைபேசி எண்ணைக் காட்டு" },
-  don_show_phone_hint: { en: "Only the person who started a campaign sees it. If you leave this off, they can still send you a message. You can change this any time on your profile.", si: "ඒක පේන්නේ campaign එකක් ආරම්භ කළ අයට විතරයි. මේක tick නොකළත් ඔවුන්ට ඔබට message එකක් යවන්න පුළුවන්. ඕනම වෙලාවක ඔබේ profile එකෙන් මේක වෙනස් කරන්න පුළුවන්.", ta: "பிரச்சாரத்தைத் தொடங்கியவர் மட்டுமே இதைப் பார்ப்பார். இதைத் தேர்வு செய்யாவிட்டாலும் அவர்கள் உங்களுக்குச் செய்தி அனுப்பலாம். எப்போது வேண்டுமானாலும் உங்கள் சுயவிவரத்தில் இதை மாற்றலாம்." },
-  don_phone_shown: { en: "Your number is shown to patients who ask you for help.", si: "ඔබෙන් උදව් ඉල්ලන රෝගීන්ට ඔබේ number එක පේනවා.", ta: "உங்களிடம் உதவி கேட்கும் நோயாளிகளுக்கு உங்கள் எண் காட்டப்படுகிறது." },
+  don_show_phone: { en: "Show my phone number to people who ask me for help", si: "මගෙන් උදව් ඉල්ලන අයට මගේ phone number එක පෙන්නන්න", ta: "என்னிடம் உதவி கேட்பவர்களுக்கு என் தொலைபேசி எண்ணைக் காட்டு" },
+  don_show_phone_hint: { en: "Only someone who has asked you for help sees it. If you leave this off, they can still send you a message. You can change this any time on your profile.", si: "ඒක පේන්නේ ඔබෙන් උදව් ඉල්ලපු කෙනෙක්ට විතරයි. මේක tick නොකළත් ඔවුන්ට ඔබට message එකක් යවන්න පුළුවන්. ඕනම වෙලාවක ඔබේ profile එකෙන් මේක වෙනස් කරන්න පුළුවන්.", ta: "உங்களிடம் உதவி கேட்டவர் மட்டுமே இதைப் பார்ப்பார். இதைத் தேர்வு செய்யாவிட்டாலும் அவர்கள் உங்களுக்குச் செய்தி அனுப்பலாம். எப்போது வேண்டுமானாலும் உங்கள் சுயவிவரத்தில் இதை மாற்றலாம்." },
+  don_phone_shown: { en: "Your number is shown to people who ask you for help.", si: "ඔබෙන් උදව් ඉල්ලන අයට ඔබේ number එක පේනවා.", ta: "உங்களிடம் உதவி கேட்பவர்களுக்கு உங்கள் எண் காட்டப்படுகிறது." },
   don_phone_hidden: { en: "Your number is hidden. Patients can only send you a message.", si: "ඔබේ number එක hide කරලා. රෝගීන්ට ඔබට message එකක් විතරයි යවන්න පුළුවන්.", ta: "உங்கள் எண் மறைக்கப்பட்டுள்ளது. நோயாளிகள் உங்களுக்குச் செய்தி மட்டுமே அனுப்ப முடியும்." },
   don_phone_hide: { en: "Hide my number", si: "මගේ number එක hide කරන්න", ta: "என் எண்ணை மறை" },
   don_phone_show: { en: "Show my number", si: "මගේ number එක පෙන්නන්න", ta: "என் எண்ணைக் காட்டு" },
@@ -1217,7 +1217,29 @@ export const dictionary = {
   ad_show: { en: "Show my donation again", si: "මගේ පරිත්‍යාගය ආයෙත් පෙන්නන්න", ta: "என் கொடையை மீண்டும் காட்டு" },
   ad_remove: { en: "Remove my donation", si: "මගේ පරිත්‍යාගය ඉවත් කරන්න", ta: "என் கொடையை நீக்கு" },
   ad_hidden_note: { en: "Your donation is hidden: you're not on the donor list and nobody can ask you for help. Show it again whenever you're ready.", si: "ඔබේ පරිත්‍යාගය hide කරලා: ඔබ දායක ලැයිස්තුවේ පේන්නේ නෑ, කාටවත් ඔබෙන් උදව් ඉල්ලන්න බෑ. ලෑස්ති වුණාම ආයෙත් පෙන්නන්න.", ta: "உங்கள் கொடை மறைக்கப்பட்டுள்ளது: நீங்கள் கொடையாளர் பட்டியலில் இல்லை, யாரும் உங்களிடம் உதவி கேட்க முடியாது. தயாரானதும் மீண்டும் காட்டுங்கள்." },
+
+    // ---------- Anyone can ask a donor ----------
+  dir_anyone: { en: "Know someone who needs blood? Tap \"Ask to help\" on a donor. They'll see your phone number and can call you.", si: "රුධිරය ඕන කෙනෙක් ඔබ දන්නවද? දායකයෙක් ළඟ තියෙන \"උදව් ඉල්ලන්න\" ඔබන්න. ඔවුන්ට ඔබේ phone number එක පේනවා, ඔබට call කරන්න පුළුවන්.", ta: "இரத்தம் தேவைப்படும் ஒருவரைத் தெரியுமா? கொடையாளரிடம் \"உதவி கேள்\" என்பதைத் தட்டவும். அவர்கள் உங்கள் தொலைபேசி எண்ணைப் பார்த்து உங்களை அழைக்கலாம்." },
+  dir_login_ask: { en: "Log in to ask a donor for help. Donors' numbers are never shown to the public.", si: "දායකයෙකුගෙන් උදව් ඉල්ලන්න log in වෙන්න. දායකයන්ගේ numbers කවදාවත් පොදුවේ පෙන්නන්නේ නෑ.", ta: "கொடையாளரிடம் உதவி கேட்க உள்நுழையவும். கொடையாளர்களின் எண்கள் ஒருபோதும் பொதுவில் காட்டப்படாது." },
+  ask_login: { en: "Log in to ask", si: "ඉල්ලන්න log in වෙන්න", ta: "கேட்க உள்நுழை" },
+  ask_h: { en: "Ask {name} to help", si: "{name} ගෙන් උදව් ඉල්ලන්න", ta: "{name} இடம் உதவி கேள்" },
+  ask_p: { en: "{name} can give {group} blood. Tell them who needs it; they will call you.", si: "{name} ට {group} රුධිරය දෙන්න පුළුවන්. කාටද ඕන කියලා කියන්න. ඔවුන් ඔබට call කරයි.", ta: "{name} {group} இரத்தம் தர முடியும். யாருக்குத் தேவை என்று சொல்லுங்கள்; அவர்கள் உங்களை அழைப்பார்கள்." },
+  ask_p_organ: { en: "Organ requests go to the MedFund team, who work with the hospital. The donor's details are not shared.", si: "අවයව ඉල්ලීම් MedFund කණ්ඩායමට යනවා. ඔවුන් hospital එකත් එක්ක වැඩ කරනවා. දායකයාගේ විස්තර දෙන්නේ නෑ.", ta: "உறுப்புக் கோரிக்கைகள் MedFund குழுவுக்குச் செல்லும், அவர்கள் மருத்துவமனையுடன் செயல்படுவார்கள். கொடையாளரின் விவரங்கள் பகிரப்படாது." },
+  ask_for_mine: { en: "For {name} (my campaign)", si: "{name} සඳහා (මගේ campaign එක)", ta: "{name} க்காக (என் பிரச்சாரம்)" },
+  ask_for_other: { en: "For someone else", si: "වෙන කෙනෙක් සඳහා", ta: "வேறொருவருக்காக" },
+  ask_patient: { en: "Patient's name", si: "රෝගියාගේ නම", ta: "நோயாளியின் பெயர்" },
+  ask_hospital: { en: "Hospital and ward", si: "Hospital එක සහ ward එක", ta: "மருத்துவமனை மற்றும் வார்டு" },
+  ask_hospital_ph: { en: "e.g. Colombo South Teaching Hospital, Ward 12", si: "උදා: කොළඹ දකුණ ශික්ෂණ රෝහල, Ward 12", ta: "எ.கா. கொழும்பு தெற்கு போதனா மருத்துவமனை, வார்டு 12" },
+  ask_urgent: { en: "Needed urgently", si: "හදිසියෙන්ම ඕන", ta: "அவசரமாகத் தேவை" },
+  ask_phone: { en: "Your phone number (the donor will call this)", si: "ඔබේ phone number එක (දායකයා මේකට call කරයි)", ta: "உங்கள் தொலைபேசி எண் (கொடையாளர் இதற்கு அழைப்பார்)" },
+  ask_note_ph: { en: "e.g. Surgery on Monday morning", si: "උදා: සඳුදා උදේ සැත්කම", ta: "எ.கா. திங்கள் காலை அறுவை சிகிச்சை" },
+  ask_send: { en: "Send request", si: "ඉල්ලීම යවන්න", ta: "கோரிக்கையை அனுப்பு" },
+  ask_err_patient: { en: "Type the patient's name.", si: "රෝගියාගේ නම type කරන්න.", ta: "நோயாளியின் பெயரை உள்ளிடவும்." },
+  ask_err_hospital: { en: "Type the hospital.", si: "Hospital එක type කරන්න.", ta: "மருத்துவமனையை உள்ளிடவும்." },
+  note_help_ask: { en: "{name} asks if you can give {group} blood for {patient} at {hospital}. Call: {phone}", si: "{hospital} එකේ ඉන්න {patient} ට {group} රුධිරය දෙන්න පුළුවන්ද කියලා {name} අහනවා. Call කරන්න: {phone}", ta: "{hospital} இல் உள்ள {patient} க்கு {group} இரத்தம் தர முடியுமா என்று {name} கேட்கிறார். அழைக்கவும்: {phone}" },
+  note_help_ask_urgent: { en: "Urgent: {patient} at {hospital} needs {group} blood now. {name} asks you to call: {phone}", si: "හදිසියි: {hospital} එකේ ඉන්න {patient} ට දැන්ම {group} රුධිරය ඕන. {name} ඔබට call කරන්න කියනවා: {phone}", ta: "அவசரம்: {hospital} இல் உள்ள {patient} க்கு இப்போதே {group} இரத்தம் தேவை. {name} உங்களை அழைக்கச் சொல்கிறார்: {phone}" },
 };
+
 export function translate(key, lang) {
   const entry = dictionary[key];
   if (!entry) return key;

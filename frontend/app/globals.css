@@ -1438,3 +1438,6 @@ main{animation:fade .35s ease}
 .don-phone small{display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:2px}
 .dc-phone{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 0;font-size:.88rem;color:var(--muted)}
 .dir-phone a{font-weight:700;color:var(--green)}
+
+.ask-modal{max-width:500px}
+.ask-fields{margin-top:12px}
